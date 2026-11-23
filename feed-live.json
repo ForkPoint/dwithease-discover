@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-11-20T16:47:43.906Z",
+  "updatedAt": "2026-11-23T19:56:24.157Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,26 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "rhino-inquisitor-bulk-catalog-surgery-changing-slicing-and-variation-media-in-sfcc",
+      "type": "article",
+      "title": "Bulk Catalog Surgery: Changing Slicing and Variation Media in SFCC",
+      "summary": "Change variation slicing across hundreds of SFCC masters with a merge-mode catalog import, a reindex checklist and a pattern to avoid duplicate media.",
+      "url": "https://rhino-inquisitor.com/bulk-catalog-and-variation-updates-in-sfcc/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-11-04T05:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
