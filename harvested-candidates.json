@@ -1,4 +1,25 @@
 {
-  "harvestedAt": "2026-11-10T09:53:30.895Z",
-  "candidates": []
+  "harvestedAt": "2026-12-03T08:05:19.339Z",
+  "candidates": [
+    {
+      "id": "rhino-inquisitor-what-still-runs-on-the-sfcc-backend-in-storefront-next",
+      "type": "article",
+      "title": "What Still Runs on the SFCC Backend in Storefront Next",
+      "summary": "Find out which cartridges, script hooks, jobs, and site preferences still live on the SFCC instance in Storefront Next and how each reaches the storefront.",
+      "url": "https://rhino-inquisitor.com/what-still-runs-on-the-sfcc-backend-in-storefront-next/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/"
+      },
+      "publishedAt": "2026-11-30T09:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-11-30T19:39:56.274Z"
+    }
+  ]
 }
