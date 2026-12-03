@@ -21,6 +21,22 @@ const SFCC_KEYWORDS = [
     'managed runtime',
 ]
 
+// Terms that tie general ecommerce news to agentic or AI-driven commerce, the scope of the news sources.
+const AGENTIC_COMMERCE_KEYWORDS = [
+    'agentic',
+    'agentforce',
+    'ai agent',
+    'shopping agent',
+    'ai shopping',
+    'ai purchases',
+    'ai-powered commerce',
+    'conversational commerce',
+    'commerce protocol',
+    'chatgpt',
+    'salesforce',
+    'commerce cloud',
+]
+
 export function slugify(text) {
     return text
         .toLowerCase()
@@ -149,6 +165,12 @@ export function isSfccRelated(entry) {
     return matchesKeywords(text.replace(/agentic[\s-]storefronts?/gi, ''));
 }
 
+// For trade-press feeds: keep agentic and AI commerce news, drop earnings, logistics, and general retail stories.
+export function isAgenticCommerceNews(entry) {
+    const text = `${entry.title} ${entry.summary ?? ''}`;
+    return matchesKeywords(text, AGENTIC_COMMERCE_KEYWORDS);
+}
+
 // Real non-English text scores English near 0.65; misread English scores above 0.9.
 const ENGLISH_MIN_SCORE = 0.85;
 
@@ -182,7 +204,7 @@ export function isEnglish(entry) {
 export function normalizeCandidate(entry, source, defaultTags = ['sfcc', 'commerce']) {
     return {
         id: slugify(`${source.name}-${entry.title}`),
-        type: 'article',
+        type: source.itemType ?? 'article',
         title: entry.title.slice(0, 120),
         summary: (entry.summary || entry.title).slice(0, 280),
         url: entry.url,
@@ -292,6 +314,24 @@ const RSS_SOURCES = [
         type: 'rss',
         tags: ['sfcc', 'agentic-commerce'],
         filter: isSfccRelated,
+    },
+    {
+        // The commerce topic covers only commerce, so no term filter.
+        name: 'Salesforce News',
+        url: 'https://www.salesforce.com/news/topics/commerce/',
+        feedUrl: 'https://www.salesforce.com/news/topics/commerce/feed/',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['commerce', 'salesforce'],
+    },
+    {
+        name: 'Digital Commerce 360',
+        url: 'https://www.digitalcommerce360.com/topic/technology/',
+        feedUrl: 'https://www.digitalcommerce360.com/topic/technology/feed/',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['ecommerce', 'agentic-commerce'],
+        filter: isAgenticCommerceNews,
     },
 ];
 

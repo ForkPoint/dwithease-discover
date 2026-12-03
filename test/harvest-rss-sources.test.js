@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import {
     cleanText,
     harvestFromSources,
+    isAgenticCommerceNews,
     isEnglish,
     isSfccRelated,
     loadRejectedUrls,
@@ -104,6 +105,15 @@ test('normalizeCandidate forms valid candidate shape', () => {
     assert.equal(candidate.url, 'https://example.com/guide');
     assert.deepEqual(candidate.tags, ['sfcc', 'pwa-kit']);
     assert.equal(candidate.cta.label, 'Read update');
+});
+
+test('normalizeCandidate uses the source item type', () => {
+    const candidate = normalizeCandidate(
+        { title: 'Retailers Add Agent Checkout', url: 'https://example.com/news', publishedAt: '2026-11-20T00:00:00Z' },
+        { name: 'Digital Commerce 360', url: 'https://www.digitalcommerce360.com/', itemType: 'news' },
+    );
+
+    assert.equal(candidate.type, 'news');
 });
 
 test('mergeCandidates deduplicates by URL and ID', () => {
@@ -345,4 +355,20 @@ test('the harvester command runs --trusted-only end to end without deadlocking',
     } finally {
         await rm(directory, { recursive: true, force: true });
     }
+});
+
+test('isAgenticCommerceNews keeps agentic and AI commerce news and drops other retail stories', () => {
+    const keep = [
+        { title: 'OpenAI launches ChatGPT Wallet for AI purchases through retailer checkouts', summary: '' },
+        { title: 'Walmart unveils AI agent shopping controls, spending limits', summary: '' },
+        { title: 'Salesforce to acquire Braze for $5.66 billion to expand AI-powered marketing', summary: '' },
+        { title: 'ESW Launches Integration With Microsoft Copilot', summary: 'The agentic commerce integration lets shoppers buy in chat.' },
+    ];
+    const drop = [
+        { title: 'Gap Q3 earnings: Online sales rise 3% as holiday outlook weakens', summary: '' },
+        { title: 'Asics uses AI-powered drones to recover misplaced inventory 60% faster', summary: '' },
+    ];
+
+    for (const entry of keep) assert.equal(isAgenticCommerceNews(entry), true, entry.title);
+    for (const entry of drop) assert.equal(isAgenticCommerceNews(entry), false, entry.title);
 });

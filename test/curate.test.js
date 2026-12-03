@@ -52,6 +52,13 @@ test('normalizeCuratedItem produces a schema-valid article shape', () => {
     assert.equal(item.cta.label, 'Read update');
 });
 
+test('normalizeCuratedItem keeps the news type and defaults anything else to article', () => {
+    const base = { title: 'Retail News', url: 'https://example.com/news', publishedAt: '2026-11-20T00:00:00.000Z' };
+
+    assert.equal(normalizeCuratedItem({ ...base, type: 'news' }).type, 'news');
+    assert.equal(normalizeCuratedItem({ ...base, type: 'promotion' }).type, 'article');
+});
+
 test('normalizeCuratedItem rejects invalid URLs', () => {
     assert.throws(
         () => normalizeCuratedItem({ title: 'Test', url: 'http://insecure.example.com' }),

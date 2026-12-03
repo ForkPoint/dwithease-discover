@@ -58,7 +58,8 @@ export function normalizeCuratedItem(candidate, overrides = {}) {
 
     return withSourceIcon({
         id,
-        type: 'article',
+        // News sources harvest `news` items; everything else is an article.
+        type: candidate.type === 'news' ? 'news' : 'article',
         title: cleanTitle,
         summary: cleanSummary,
         url,

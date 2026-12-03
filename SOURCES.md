@@ -20,7 +20,7 @@ This file records the inputs for `feed-dev.json`.
 
 | Source | Source URL | Method | Cycle result on 2026-09-01 |
 | --- | --- | --- | --- |
-| Salesforce News | https://www.salesforce.com/news/topics/commerce/ | HTML | Working. The old `/stories/category/commerce/feed/` URL returned HTTP 404. `/news/topics/commerce/feed/` works, but on 2026-11-10 none of its posts passed the SFCC term filter, so the harvester does not read it. |
+| Salesforce News | https://www.salesforce.com/news/topics/commerce/ | RSS | Daily CI harvest from `/news/topics/commerce/feed/` as `news` items. The topic covers only commerce, so no term filter. The old `/stories/category/commerce/feed/` URL returned HTTP 404. |
 | Salesforce Commerce Blog | https://www.salesforce.com/blog/category/ecommerce/ | HTML or RSS | Working. The commerce RSS feed also returned HTTP 200. Apply the SFCC term filter and skip `/small-business/` posts. |
 | Salesforce Developers Blog | https://developer.salesforce.com/blogs/feed | RSS | Working. Apply the SFCC term filter (B2C Commerce, Commerce Cloud, SFRA, PWA Kit, storefront, eCDN, SCAPI, OCAPI, Managed Runtime). General Salesforce posts are out of scope. |
 | PWA Kit Releases | https://api.github.com/repos/SalesforceCommerceCloud/pwa-kit/releases | GitHub Releases API | Working. The Atom feed lists only the 10 newest releases, which are nightly builds, so stable releases never appeared there. The harvester reads the Releases API, skips prereleases and nightly builds, and queues stable releases from the last 60 days straight into `feed-dev.json` without review. |
@@ -28,7 +28,7 @@ This file records the inputs for `feed-dev.json`.
 | Agentic Storefront | https://agenticstorefront.com/categories/agentic-commerce/ | RSS | Daily CI harvest from `/rss.xml`. Apply the SFCC term filter. The "agentic storefront" brand name does not count as a match. |
 | ForkPoint | https://forkpoint.com/articles/ | RSS | Daily CI harvest from `/rss.xml`, which carries real publication dates. Apply the SFCC term filter. |
 | Salesforce Ben | https://www.salesforceben.com/category/commerce/ | Manual | Blocked. On 2026-11-10 every page and feed returned HTTP 403 with a JavaScript browser check, so it cannot be harvested automatically. Add posts by hand. |
-| Digital Commerce 360 | https://www.digitalcommerce360.com/topic/technology/ | HTML | Working. `/topic/technology/feed/` works, but on 2026-11-10 none of its posts passed the SFCC term filter, so the harvester does not read it. |
+| Digital Commerce 360 | https://www.digitalcommerce360.com/topic/technology/ | RSS | Daily CI harvest from `/topic/technology/feed/` as `news` items. Apply the agentic commerce filter (agentic, Agentforce, AI agents, AI shopping, ChatGPT, Salesforce, and similar terms). It drops earnings, logistics, and general retail stories. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
 ## Product sources
