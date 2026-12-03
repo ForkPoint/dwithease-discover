@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-03T12:57:11.451Z",
+  "updatedAt": "2026-12-03T13:54:46.253Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -147,6 +147,66 @@
       }
     },
     {
+      "id": "salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales",
+      "type": "news",
+      "title": "Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales",
+      "summary": "Retailers with shopper agents set to score big as consumers turn to AI and personal agents to find deals this holiday season",
+      "url": "https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-11-19T13:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "digital-commerce-360-openai-launches-chatgpt-wallet-for-ai-purchases-through-retailer-checkouts",
+      "type": "news",
+      "title": "OpenAI launches ChatGPT Wallet for AI purchases through retailer checkouts",
+      "summary": "OpenAI is giving its artificial intelligence (AI) shopping agents a way to pay through retailers’ checkout systems, marking another shift in the ChatGPT maker’s evolving agentic commerce strategy. Launched Nov. 13 in partnership with American Express, Chase, M",
+      "url": "https://www.digitalcommerce360.com/2026/11/16/openai-chatgpt-wallet-for-ai-purchases-through-retailer-checkouts/",
+      "source": {
+        "name": "Digital Commerce 360",
+        "url": "https://www.digitalcommerce360.com/topic/technology/",
+        "icon": "https://discover.dwithease.com/assets/sources/digital-commerce-360.svg"
+      },
+      "publishedAt": "2026-11-16T20:20:22.000Z",
+      "tags": [
+        "ecommerce",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "salesforce-news-new-data-holiday-shoppers-will-rely-on-agents-retailers-must-be-ready",
+      "type": "news",
+      "title": "New Data: Holiday Shoppers Will Rely on Agents. Retailers Must Be Ready.",
+      "summary": "A Salesforce survey shows that holiday shoppers are using AI agents for research and advice — almost 20% of shoppers now say that AI is their first stop on the way to the store — but most aren’t ready to let AI click Buy Now.",
+      "url": "https://www.salesforce.com/news/stories/ai-first-holiday/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-11-12T18:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "pwa-kit-releases-pwa-kit-v3-22-0",
       "type": "article",
       "title": "PWA Kit v3.22.0",
@@ -245,6 +305,46 @@
         "sfcc",
         "strategy",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "digital-commerce-360-walmart-unveils-ai-agent-shopping-controls-spending-limits",
+      "type": "news",
+      "title": "Walmart unveils AI agent shopping controls, spending limits",
+      "summary": "Walmart wants its shoppers to stay in control as artificial intelligence (AI) agents take on a bigger role across ecommerce. The retailer is rolling out new tools designed to let customers oversee AI agent purchases, streamline how agents shop and set boundari",
+      "url": "https://www.digitalcommerce360.com/2026/10/23/walmart-unveils-ai-agent-shopping-controls-spending-limits/",
+      "source": {
+        "name": "Digital Commerce 360",
+        "url": "https://www.digitalcommerce360.com/topic/technology/",
+        "icon": "https://discover.dwithease.com/assets/sources/digital-commerce-360.svg"
+      },
+      "publishedAt": "2026-10-23T19:12:33.000Z",
+      "tags": [
+        "ecommerce",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "salesforce-news-salesforce-named-a-leader-in-2026-gartner-magic-quadrant-for-digital-commerce-for-th",
+      "type": "news",
+      "title": "Salesforce Named a Leader in 2026 Gartner® Magic Quadrant™ for Digital Commerce for the 11th Consecutive Year",
+      "summary": "Salesforce today announced it was positioned as a Leader in the 2026 Gartner® Magic Quadrant™ for Digital Commerce, marking the 11th consecutive year the company has been recognized for its vision and execution in the space. Salesforce was positioned furthest",
+      "url": "https://www.salesforce.com/news/stories/gartner-magic-quadrant-digital-commerce-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-10-22T15:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
       ],
       "cta": {
         "label": "Read update"
