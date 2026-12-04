@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-11-25T18:30:23.855Z",
+  "updatedAt": "2026-12-04T16:41:45.162Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -225,6 +225,26 @@
         "sfcc",
         "strategy",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "salesforce-news-salesforce-named-a-leader-in-2026-gartner-magic-quadrant-for-digital-commerce-for-th",
+      "type": "news",
+      "title": "Salesforce Named a Leader in 2026 Gartner® Magic Quadrant™ for Digital Commerce for the 11th Consecutive Year",
+      "summary": "Salesforce today announced it was positioned as a Leader in the 2026 Gartner® Magic Quadrant™ for Digital Commerce, marking the 11th consecutive year the company has been recognized for its vision and execution in the space. Salesforce was positioned furthest",
+      "url": "https://www.salesforce.com/news/stories/gartner-magic-quadrant-digital-commerce-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-10-22T15:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
       ],
       "cta": {
         "label": "Read update"
