@@ -1,4 +1,25 @@
 {
-  "harvestedAt": "2026-12-03T13:54:46.749Z",
-  "candidates": []
+  "harvestedAt": "2026-12-06T15:54:52.821Z",
+  "candidates": [
+    {
+      "id": "salesforce-news-the-first-agentic-holiday-season-how-shoppers-and-brands-teamed-up-with-ai-agents-to",
+      "type": "news",
+      "title": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week",
+      "summary": "Key Takeaways This year’s Cyber Week kicked off the first-ever agentic holiday shopping season. Instead of browsing gift ideas, scrolling through site after site, and hunting around for promo codes, consumers this year turned to AI agents to help them find gif",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/"
+      },
+      "publishedAt": "2026-12-03T13:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-04T15:16:12.851Z"
+    }
+  ]
 }
