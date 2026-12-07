@@ -431,3 +431,30 @@ test('harvestFromSources formats release titles and caps items per source', asyn
 
     assert.deepEqual(candidates.map(({ title }) => title), ['B2C CLI 2.16.0']);
 });
+
+test('research source filters keep agent, performance, and commerce search posts only', () => {
+    const source = (name) => RSS_SOURCES.find((entry) => entry.name === name);
+    const keeps = (name, title, url = 'https://example.com/post') => source(name).filter({ title, summary: '', url });
+
+    assert.equal(keeps('Constructor', 'Agentic Commerce Optimization: AI-Readable Catalogs | Constructor'), true);
+    assert.equal(keeps('Constructor', 'Best Agentic Commerce Platforms: An Enterprise Buyer’s Guide'), false);
+    assert.equal(source('Constructor').formatTitle({ title: 'Why Ecommerce Needs Its Own AEO | Constructor' }), 'Why Ecommerce Needs Its Own AEO');
+
+    assert.equal(keeps('PaymentsJournal', 'OpenAI Takes Another Step Toward Agent-Led Shopping'), true);
+    assert.equal(keeps('PaymentsJournal', 'FedNow Opens Up Cross-Border Payments'), false);
+
+    assert.equal(keeps('Next.js', 'Next.js 16.5'), true);
+    assert.equal(keeps('Next.js', 'Ship less JavaScript in Next.js with your AI agent'), true);
+    assert.equal(keeps('Next.js', 'Upcoming Next.js December Security Release'), false);
+
+    assert.equal(keeps('Cloudflare', 'Introducing Search for Agents'), true);
+    assert.equal(keeps('Cloudflare', 'Probing DNS at Cloudflare'), false);
+
+    assert.equal(keeps('Search Engine Journal', 'Google Explains Where Structured Data Fits In AI Mode via @sejournal, @MattGSouthern'), true);
+    assert.equal(keeps('Search Engine Journal', 'Before You Finalize Your 2027 Search Plan, Join Us [Free Event]'), false);
+    assert.equal(keeps('Search Engine Journal', 'Google Is Gradually Sunsetting Classic Explore In Google Trends'), false);
+    assert.equal(
+        source('Search Engine Journal').formatTitle({ title: 'Google Explains Where Structured Data Fits In AI Mode via @sejournal, @MattGSouthern' }),
+        'Google Explains Where Structured Data Fits In AI Mode',
+    );
+});

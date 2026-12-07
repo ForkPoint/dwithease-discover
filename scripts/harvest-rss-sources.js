@@ -202,6 +202,13 @@ export function isStorefrontSearchPost(entry) {
     return matchesKeywords(`${entry.title} ${entry.summary ?? ''}`, STOREFRONT_SEARCH_KEYWORDS);
 }
 
+// Title-only agent commerce check for high-volume feeds where summaries mention AI in passing.
+const AGENT_COMMERCE_TITLE = /agentic|ai agents?|shopping agents?|agent-led|ai shopping|agent payments|x402/i;
+
+export function hasAgentCommerceTitle(entry) {
+    return AGENT_COMMERCE_TITLE.test(entry.title);
+}
+
 // Real non-English text scores English near 0.65; misread English scores above 0.9.
 const ENGLISH_MIN_SCORE = 0.85;
 
@@ -446,6 +453,59 @@ export const RSS_SOURCES = [
         type: 'rss',
         tags: ['seo', 'ai-search'],
         filter: isStorefrontSearchPost,
+    },
+    {
+        name: 'Constructor',
+        url: 'https://constructor.com/blog',
+        feedUrl: 'https://constructor.com/blog/rss.xml',
+        type: 'rss',
+        tags: ['search', 'agentic-commerce'],
+        // Buyer's guides and per-vertical solution pages are vendor marketing.
+        filter: (entry) => (isAgenticCommerceNews(entry) || isStorefrontSearchPost(entry))
+            && !/buyer.?s guide|best .*platforms|ideal search and discovery solution/i.test(entry.title),
+        formatTitle: (entry) => entry.title.replace(/\s*\|\s*Constructor$/i, ''),
+    },
+    {
+        name: 'PaymentsJournal',
+        url: 'https://www.paymentsjournal.com/',
+        feedUrl: 'https://www.paymentsjournal.com/feed/',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['payments', 'agentic-commerce'],
+        // The feed carries about 60 posts a month of general banking news, so match titles only.
+        filter: hasAgentCommerceTitle,
+    },
+    {
+        name: 'Next.js',
+        url: 'https://nextjs.org/blog',
+        feedUrl: 'https://nextjs.org/feed.xml',
+        type: 'rss',
+        tags: ['nextjs', 'performance', 'storefront'],
+        // Keep minor releases and performance posts; security notices are advisories, not articles.
+        filter: (entry) => !/security/i.test(entry.title)
+            && (/^next\.js \d+\.\d+$/i.test(entry.title)
+                || /javascript|navigation|performance|caching|rendering|bundle|hydration/i.test(entry.title)),
+    },
+    {
+        name: 'Cloudflare',
+        url: 'https://blog.cloudflare.com/',
+        feedUrl: 'https://blog.cloudflare.com/rss/',
+        type: 'rss',
+        tags: ['agentic-commerce', 'bots', 'cdn'],
+        // Most posts cover security and networking; storefront teams need the agent and bot posts.
+        filter: (entry) => /\bagents?\b|\bbots?\b|crawl/i.test(entry.title),
+    },
+    {
+        name: 'Search Engine Journal',
+        url: 'https://www.searchenginejournal.com/',
+        feedUrl: 'https://www.searchenginejournal.com/feed/',
+        type: 'rss',
+        tags: ['seo', 'ai-search', 'ecommerce'],
+        filter: (entry) => /structured data|shopping|ecommerce|e-commerce|retailer|merchant|product (?:page|feed)|store/i.test(entry.title)
+            && !/\[(?:free event|webinar|sponsored)\]/i.test(entry.title)
+            && !entry.url.includes('/sponsored'),
+        // Titles end with author handles such as "via @sejournal, @MattGSouthern".
+        formatTitle: (entry) => entry.title.replace(/\s+via @sejournal.*$/i, ''),
     },
 ];
 

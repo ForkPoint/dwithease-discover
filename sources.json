@@ -116,6 +116,31 @@
       "name": "Google Search Central",
       "url": "https://developers.google.com/search/blog",
       "icon": "assets/sources/google-search-central.svg"
+    },
+    {
+      "name": "Constructor",
+      "url": "https://constructor.com/blog",
+      "icon": "assets/sources/constructor.svg"
+    },
+    {
+      "name": "PaymentsJournal",
+      "url": "https://www.paymentsjournal.com/",
+      "icon": "assets/sources/paymentsjournal.svg"
+    },
+    {
+      "name": "Next.js",
+      "url": "https://nextjs.org/blog",
+      "icon": "assets/sources/nextjs.svg"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://blog.cloudflare.com/",
+      "icon": "assets/sources/cloudflare.svg"
+    },
+    {
+      "name": "Search Engine Journal",
+      "url": "https://www.searchenginejournal.com/",
+      "icon": "assets/sources/search-engine-journal.svg"
     }
   ]
 }

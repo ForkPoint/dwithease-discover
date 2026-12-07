@@ -38,8 +38,16 @@ This file records the inputs for `feed-dev.json`.
 | Baymard Institute | https://baymard.com/blog | RSS | Daily CI harvest from `/blog/feed.xml`. Skip "... With Baymard" customer case studies, which advertise the service. |
 | Payments Dive | https://www.paymentsdive.com/ | RSS | Daily CI harvest from `/feeds/news/` as `news` items. Apply the agentic commerce filter and skip sponsored posts under `/spons/`. |
 | Google Search Central | https://developers.google.com/search/blog | RSS | Daily CI harvest from `/search/blog/feed.xml`. Keep AI search, crawling, CDN, structured data, and shopping posts; skip event and community news. |
+| Constructor | https://constructor.com/blog | RSS | Daily CI harvest from `/blog/rss.xml`. Keep agentic commerce and storefront search posts; skip buyer's guides and per-vertical solution pages. The " \| Constructor" title suffix is removed. |
+| PaymentsJournal | https://www.paymentsjournal.com/ | RSS | Daily CI harvest from `/feed/` as `news` items. The feed is mostly general banking news, so only titles about agentic commerce, AI or shopping agents, agent payments, or x402 pass. |
+| Next.js | https://nextjs.org/blog | RSS | Daily CI harvest from `/feed.xml`. Keep `Next.js x.y` releases and posts about JavaScript size, navigation, performance, caching, rendering, or hydration; skip security notices. |
+| Cloudflare | https://blog.cloudflare.com/ | RSS | Daily CI harvest from `/rss/`. Keep only titles about agents, bots, or crawling. |
+| Search Engine Journal | https://www.searchenginejournal.com/ | RSS | Daily CI harvest from `/feed/`. Keep titles about structured data, shopping, ecommerce, retailers, merchants, product pages or feeds, and stores; skip events, webinars, and sponsored posts. The "via @sejournal" author suffix is removed. |
 | Retail Dive, Modern Retail | https://www.retaildive.com/, https://www.modernretail.co/ | Not harvested | Checked on 2026-12-03. Retail business news (earnings, brands) is off topic, and the SFCC term filter falsely matches most Retail Dive posts. |
 | Retail TouchPoints, Retail Brew, eMarketer | — | Not harvested | Feeds returned HTTP 403 on 2026-12-03. |
+| CXL, Ecommerce Times, Search Engine Land, Finextra | — | Not harvested | Feeds returned HTTP 403 on 2026-12-07. |
+| PYMNTS, Internet Retailing, Ecommerce News EU, Nielsen Norman Group, Vercel | — | Not harvested | Checked on 2026-12-07. Mostly general finance, retail business, UX training, or vendor news. |
+| Retail Technology Innovation Hub, ChannelX, Web Performance Calendar, Contentful, Smashing Magazine, WebKit | — | Not yet harvested | Working feeds checked on 2026-12-07. Held back until the review load from the sources added in December is clear. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
 ## Product sources
