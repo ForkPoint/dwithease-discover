@@ -2,7 +2,7 @@
 
 This file records the inputs for `feed-dev.json`.
 
-`sources.json` maps each canonical source URL to checked-in SVG icons under `assets/sources/` (`icon` and optional `iconDark`). Only SVG images are accepted. When `iconDark` is provided, the feed alternates between variants based on the theme. When only one icon is configured, the feed renders it with a high-contrast tile on dark surfaces. The page uses the local fallback icon when a feed source has no exact URL match.
+`sources.json` maps each canonical source URL to checked-in SVG icons under `assets/sources/` (`icon` and optional `iconDark`). Only SVG images are accepted. When `iconDark` is provided, the feed alternates between variants based on the theme. When only one icon is configured, the feed renders it with a high-contrast tile on dark surfaces. The page uses the local fallback icon when a feed source has no exact URL match. Every feed source and every harvested source needs an entry, so the registry can list harvested sources before their first item is published.
 
 ## Curation rules
 
@@ -29,6 +29,17 @@ This file records the inputs for `feed-dev.json`.
 | ForkPoint | https://forkpoint.com/articles/ | RSS | Daily CI harvest from `/rss.xml`, which carries real publication dates. Apply the SFCC term filter. |
 | Salesforce Ben | https://www.salesforceben.com/category/commerce/ | Manual | Blocked. On 2026-11-10 every page and feed returned HTTP 403 with a JavaScript browser check, so it cannot be harvested automatically. Add posts by hand. |
 | Digital Commerce 360 | https://www.digitalcommerce360.com/topic/technology/ | RSS | Daily CI harvest from `/topic/technology/feed/` as `news` items. Apply the agentic commerce filter (agentic, Agentforce, AI agents, AI shopping, ChatGPT, Salesforce, and similar terms). It drops earnings, logistics, and general retail stories. |
+| Storefront Next Releases | https://github.com/SalesforceCommerceCloud/storefront-next-template/releases | GitHub Releases API | Daily CI harvest for review. Keeps monthly `x.y.0` template releases and skips patch releases. |
+| Commerce SDK Isomorphic Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
+| Commerce SDK Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
+| B2C Developer Tooling Releases | https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases | GitHub Releases API | Daily CI harvest for review. The repo tags every package, so keep only `@salesforce/b2c-cli@x.y.0` tags, titled `B2C CLI x.y.0`. The CLI ships a minor release about twice a week, so each run takes only the newest one. |
+| Universal Commerce Protocol Releases | https://github.com/Universal-Commerce-Protocol/ucp/releases | GitHub Releases API | Daily CI harvest for review. Spec releases, a few each year. No filter. |
+| Practical Ecommerce | https://www.practicalecommerce.com/ | RSS | Daily CI harvest from `/feed`. Skip the weekly "New Ecommerce Tools" and monthly "Content Marketing Ideas" listings. Reject interviews and generic marketing posts during review. |
+| Baymard Institute | https://baymard.com/blog | RSS | Daily CI harvest from `/blog/feed.xml`. Skip "... With Baymard" customer case studies, which advertise the service. |
+| Payments Dive | https://www.paymentsdive.com/ | RSS | Daily CI harvest from `/feeds/news/` as `news` items. Apply the agentic commerce filter and skip sponsored posts under `/spons/`. |
+| Google Search Central | https://developers.google.com/search/blog | RSS | Daily CI harvest from `/search/blog/feed.xml`. Keep AI search, crawling, CDN, structured data, and shopping posts; skip event and community news. |
+| Retail Dive, Modern Retail | https://www.retaildive.com/, https://www.modernretail.co/ | Not harvested | Checked on 2026-12-03. Retail business news (earnings, brands) is off topic, and the SFCC term filter falsely matches most Retail Dive posts. |
+| Retail TouchPoints, Retail Brew, eMarketer | — | Not harvested | Feeds returned HTTP 403 on 2026-12-03. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
 ## Product sources

@@ -75,6 +75,9 @@ jobs:
       - name: Harvest
         id: harvest
         continue-on-error: true
+        env:
+          # Release sources read the GitHub API, which limits anonymous requests.
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run harvest:rss-sources -- --previous "$RUNNER_TEMP/previous.json"
 
       # PRs opened with GITHUB_TOKEN do not run PR checks, so check the data here.

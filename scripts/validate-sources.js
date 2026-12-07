@@ -26,14 +26,15 @@ try {
         }
     }
 
-    if (registry.size !== feedSources.size) {
-        throw new TypeError('Source registry does not match the public feeds');
+    // The registry may also list harvested sources that have no published item yet.
+    const registeredNames = new Map(rawRegistry.sources.map((source) => [source.url, source.name]));
+    for (const [url, name] of feedSources) {
+        if (registeredNames.get(url) !== name) {
+            throw new TypeError(`Missing source registry entry for ${url}`);
+        }
     }
 
     for (const source of rawRegistry.sources) {
-        if (feedSources.get(source.url) !== source.name) {
-            throw new TypeError(`Missing source registry entry for ${source.url}`);
-        }
         if (!source.icon.endsWith('.svg')) {
             throw new TypeError(`Source icon must be an SVG image: ${source.icon}`);
         }

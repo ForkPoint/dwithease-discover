@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { access, readFile } from 'node:fs/promises';
 
 import { buildSourceRegistry } from '../assets/feed-model.js';
+import { RSS_SOURCES } from '../scripts/harvest-rss-sources.js';
 
 const PAGE_URL = 'https://discover.dwithease.com/';
 const REGISTRY_URL = `${PAGE_URL}sources.json`;
@@ -18,17 +19,17 @@ test('validates the published source registry from the command line', () => {
     assert.match(result.stdout, /sources\.json: valid/);
 });
 
-test('covers each feed source with a local checked-in icon', async () => {
+test('covers each feed and harvested source with a local checked-in icon', async () => {
     const rawRegistry = JSON.parse(await readFile('sources.json', 'utf8'));
     const feed = JSON.parse(await readFile('feed-dev.json', 'utf8'));
     const registry = buildSourceRegistry(rawRegistry, REGISTRY_URL, PAGE_URL);
     const feedSources = new Map(feed.items.map(({ source }) => [source.url, source.name]));
 
-    assert.equal(rawRegistry.sources.length, feedSources.size);
-    assert.deepEqual([...registry.keys()].sort(), [...feedSources.keys()].sort());
+    for (const [url, name] of feedSources) {
+        assert.equal(rawRegistry.sources.find((source) => source.url === url)?.name, name, url);
+    }
 
     for (const source of rawRegistry.sources) {
-        assert.equal(source.name, feedSources.get(source.url));
         assert.ok(source.icon.endsWith('.svg'), `${source.icon} must be an svg`);
         assert.equal(registry.get(source.url).icon, new URL(source.icon, REGISTRY_URL).href);
         await access(source.icon);
@@ -37,6 +38,11 @@ test('covers each feed source with a local checked-in icon', async () => {
             assert.equal(registry.get(source.url).iconDark, new URL(source.iconDark, REGISTRY_URL).href);
             await access(source.iconDark);
         }
+    }
+
+    for (const source of RSS_SOURCES) {
+        const entry = rawRegistry.sources.find(({ url }) => url === source.url);
+        assert.equal(entry?.name, source.name, `${source.name} needs a registry entry`);
     }
 
     await access('assets/sources/source-fallback.svg');

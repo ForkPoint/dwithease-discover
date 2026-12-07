@@ -8,6 +8,10 @@ import {
     cleanText,
     harvestFromSources,
     isAgenticCommerceNews,
+    isB2cCliMinorRelease,
+    isMinorRelease,
+    isStorefrontSearchPost,
+    RSS_SOURCES,
     isEnglish,
     isSfccRelated,
     loadRejectedUrls,
@@ -371,4 +375,59 @@ test('isAgenticCommerceNews keeps agentic and AI commerce news and drops other r
 
     for (const entry of keep) assert.equal(isAgenticCommerceNews(entry), true, entry.title);
     for (const entry of drop) assert.equal(isAgenticCommerceNews(entry), false, entry.title);
+});
+
+test('release filters keep minor releases and only the B2C CLI tag from the tooling repo', () => {
+    const tag = (name) => ({ url: `https://github.com/o/r/releases/tag/${encodeURIComponent(name)}` });
+
+    assert.equal(isMinorRelease(tag('v5.8.0')), true);
+    assert.equal(isMinorRelease(tag('v2026.11.0')), true);
+    assert.equal(isMinorRelease(tag('v5.8.1')), false);
+    assert.equal(isMinorRelease(tag('v2026.9.2')), false);
+
+    assert.equal(isB2cCliMinorRelease(tag('@salesforce/b2c-cli@2.16.0')), true);
+    assert.equal(isB2cCliMinorRelease(tag('@salesforce/b2c-cli@2.16.2')), false);
+    assert.equal(isB2cCliMinorRelease(tag('b2c-vs-extension@1.11.0')), false);
+    assert.equal(isB2cCliMinorRelease(tag('@salesforce/b2c-tooling-sdk@2.17.0')), false);
+});
+
+test('isStorefrontSearchPost keeps AI search and crawl posts and drops event news', () => {
+    assert.equal(isStorefrontSearchPost({ title: 'How to be heard within the AI search conversation', summary: '' }), true);
+    assert.equal(isStorefrontSearchPost({ title: 'Moving to a CDN without overwhelming your origin (or blocking Googlebot)', summary: '' }), true);
+    assert.equal(isStorefrontSearchPost({ title: 'Search Central Live in Zurich is back!', summary: '' }), false);
+});
+
+test('publication source filters drop listings, case studies, and sponsored posts', () => {
+    const filterFor = (name) => RSS_SOURCES.find((source) => source.name === name).filter;
+    const practical = filterFor('Practical Ecommerce');
+    const baymard = filterFor('Baymard Institute');
+    const paymentsDive = filterFor('Payments Dive');
+
+    assert.equal(practical({ title: 'Lessons from AI Shopping Thus Far', url: 'https://www.practicalecommerce.com/a' }), true);
+    assert.equal(practical({ title: 'New Ecommerce Tools: December 1, 2026', url: 'https://www.practicalecommerce.com/b' }), false);
+    assert.equal(practical({ title: '5 Content Marketing Ideas for January 2027', url: 'https://www.practicalecommerce.com/c' }), false);
+
+    assert.equal(baymard({ title: 'Cart Abandonment Rate: 50 Statistics', url: 'https://baymard.com/blog/a' }), true);
+    assert.equal(baymard({ title: 'Online Retailer Doubles Checkout Conversion With Baymard', url: 'https://baymard.com/blog/b' }), false);
+
+    assert.equal(paymentsDive({ title: 'Agentic fraud creeps into holidays', summary: '', url: 'https://www.paymentsdive.com/news/agentic-fraud/1/' }), true);
+    assert.equal(paymentsDive({ title: 'When AI agents shop, the payment moment belongs to the customer', summary: '', url: 'https://www.paymentsdive.com/spons/ai-agents-shop/2/' }), false);
+    assert.equal(paymentsDive({ title: 'Illinois fights for interchange law', summary: '', url: 'https://www.paymentsdive.com/news/illinois/3/' }), false);
+});
+
+test('harvestFromSources formats release titles and caps items per source', async () => {
+    const releases = JSON.stringify(['2.16.0', '2.15.0'].map((version, index) => ({
+        name: `Version Packages — b2c-cli ${version},b2c-tooling-sdk ${version}`,
+        tag_name: `@salesforce/b2c-cli@${version}`,
+        prerelease: false,
+        draft: false,
+        html_url: `https://github.com/o/r/releases/tag/${encodeURIComponent(`@salesforce/b2c-cli@${version}`)}`,
+        published_at: daysAgo(index + 1),
+        body: 'CLI changes.',
+    })));
+    const source = RSS_SOURCES.find(({ name }) => name === 'B2C Developer Tooling Releases');
+
+    const candidates = await harvestFromSources([source], async () => new Response(releases));
+
+    assert.deepEqual(candidates.map(({ title }) => title), ['B2C CLI 2.16.0']);
 });

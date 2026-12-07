@@ -171,6 +171,37 @@ export function isAgenticCommerceNews(entry) {
     return matchesKeywords(text, AGENTIC_COMMERCE_KEYWORDS);
 }
 
+// Keeps x.y.0 releases. Patch releases are too frequent and too small for the feed.
+export function isMinorRelease(entry) {
+    return /\d+\.\d+\.0$/.test(decodeURIComponent(entry.url));
+}
+
+// The B2C tooling repo tags every package; only the CLI release covers the whole toolchain.
+export function isB2cCliMinorRelease(entry) {
+    return /@salesforce\/b2c-cli@\d+\.\d+\.0$/.test(decodeURIComponent(entry.url));
+}
+
+// Search posts that matter to storefront teams: AI search, crawling, structured data, and shopping.
+const STOREFRONT_SEARCH_KEYWORDS = [
+    'ai search',
+    'ai mode',
+    'ai overviews',
+    'generative ai',
+    'crawl',
+    'googlebot',
+    'cdn',
+    'structured data',
+    'merchant',
+    'shopping',
+    'product',
+    'ecommerce',
+    'core web vitals',
+]
+
+export function isStorefrontSearchPost(entry) {
+    return matchesKeywords(`${entry.title} ${entry.summary ?? ''}`, STOREFRONT_SEARCH_KEYWORDS);
+}
+
 // Real non-English text scores English near 0.65; misread English scores above 0.9.
 const ENGLISH_MIN_SCORE = 0.85;
 
@@ -263,7 +294,7 @@ export function mergeCandidates(existingCandidates = [], newEntries = [], knownU
 // The extension hides items whose publishedAt is older than this, so older items are never harvested.
 export const EXTENSION_WINDOW_DAYS = 60;
 
-const RSS_SOURCES = [
+export const RSS_SOURCES = [
     {
         name: 'PWA Kit Releases',
         url: 'https://github.com/SalesforceCommerceCloud/pwa-kit/releases.atom',
@@ -333,6 +364,89 @@ const RSS_SOURCES = [
         tags: ['ecommerce', 'agentic-commerce'],
         filter: isAgenticCommerceNews,
     },
+    {
+        name: 'Storefront Next Releases',
+        url: 'https://github.com/SalesforceCommerceCloud/storefront-next-template/releases',
+        feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/storefront-next-template/releases?per_page=30',
+        type: 'github-releases',
+        tags: ['storefront-next', 'release-notes', 'sfcc'],
+        filter: isMinorRelease,
+        titlePrefix: 'Storefront Next ',
+    },
+    {
+        name: 'Commerce SDK Isomorphic Releases',
+        url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases',
+        feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases?per_page=30',
+        type: 'github-releases',
+        tags: ['scapi', 'release-notes', 'sfcc'],
+        filter: isMinorRelease,
+        titlePrefix: 'Commerce SDK Isomorphic ',
+    },
+    {
+        name: 'Commerce SDK Releases',
+        url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk/releases',
+        feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk/releases?per_page=30',
+        type: 'github-releases',
+        tags: ['scapi', 'release-notes', 'sfcc'],
+        filter: isMinorRelease,
+        titlePrefix: 'Commerce SDK ',
+    },
+    {
+        name: 'B2C Developer Tooling Releases',
+        url: 'https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases',
+        feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/b2c-developer-tooling/releases?per_page=60',
+        type: 'github-releases',
+        tags: ['developer-tools', 'release-notes', 'sfcc'],
+        filter: isB2cCliMinorRelease,
+        // The CLI ships a minor release about twice a week, so take only the newest one.
+        maxPerRun: 1,
+        // Release names list every package; the tag carries the CLI version.
+        formatTitle: (entry) => `B2C CLI ${decodeURIComponent(entry.url).match(/b2c-cli@([\d.]+)$/)[1]}`,
+    },
+    {
+        name: 'Universal Commerce Protocol Releases',
+        url: 'https://github.com/Universal-Commerce-Protocol/ucp/releases',
+        feedUrl: 'https://api.github.com/repos/Universal-Commerce-Protocol/ucp/releases?per_page=30',
+        type: 'github-releases',
+        tags: ['agentic-commerce', 'ucp', 'release-notes'],
+        formatTitle: (entry) => `Universal Commerce Protocol ${entry.title.replace(/^Release\s+/i, '')}`,
+    },
+    {
+        name: 'Practical Ecommerce',
+        url: 'https://www.practicalecommerce.com/',
+        feedUrl: 'https://www.practicalecommerce.com/feed',
+        type: 'rss',
+        tags: ['ecommerce', 'strategy'],
+        // Weekly tool roundups and monthly content-idea lists are listings, not articles.
+        filter: (entry) => !/new ecommerce tools|content marketing ideas/i.test(entry.title),
+    },
+    {
+        name: 'Baymard Institute',
+        url: 'https://baymard.com/blog',
+        feedUrl: 'https://baymard.com/blog/feed.xml',
+        type: 'rss',
+        tags: ['ecommerce', 'ux', 'research'],
+        // "... With Baymard" posts are customer case studies that advertise the service.
+        filter: (entry) => !/with baymard/i.test(entry.title),
+    },
+    {
+        name: 'Payments Dive',
+        url: 'https://www.paymentsdive.com/',
+        feedUrl: 'https://www.paymentsdive.com/feeds/news/',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['payments', 'agentic-commerce'],
+        // Paths under /spons/ are sponsored content.
+        filter: (entry) => !entry.url.includes('/spons/') && isAgenticCommerceNews(entry),
+    },
+    {
+        name: 'Google Search Central',
+        url: 'https://developers.google.com/search/blog',
+        feedUrl: 'https://developers.google.com/search/blog/feed.xml',
+        type: 'rss',
+        tags: ['seo', 'ai-search'],
+        filter: isStorefrontSearchPost,
+    },
 ];
 
 // Failed fetches and feeds with no parsable entries are pushed to `failures`
@@ -361,10 +475,12 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
             }
             const englishEntries = entries.filter((entry) => isEnglish(entry) && Date.parse(entry.publishedAt) >= oldest);
             const filtered = source.filter ? englishEntries.filter(source.filter) : englishEntries;
-            for (const entry of filtered.slice(0, 5)) {
-                const title = source.titlePrefix && !entry.title.startsWith(source.titlePrefix)
-                    ? `${source.titlePrefix}${entry.title}`
-                    : entry.title;
+            for (const entry of filtered.slice(0, source.maxPerRun ?? 5)) {
+                const title = source.formatTitle
+                    ? source.formatTitle(entry)
+                    : source.titlePrefix && !entry.title.startsWith(source.titlePrefix)
+                        ? `${source.titlePrefix}${entry.title}`
+                        : entry.title;
                 harvested.push(normalizeCandidate({ ...entry, title }, source, source.tags));
             }
         } catch (err) {

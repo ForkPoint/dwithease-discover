@@ -66,6 +66,56 @@
       "name": "Salesforce Ben",
       "url": "https://www.salesforceben.com/category/commerce/",
       "icon": "assets/sources/salesforce-ben.svg"
+    },
+    {
+      "name": "Storefront Next Releases",
+      "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases",
+      "icon": "assets/sources/github.svg",
+      "iconDark": "assets/sources/github-dark.svg"
+    },
+    {
+      "name": "Commerce SDK Isomorphic Releases",
+      "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases",
+      "icon": "assets/sources/github.svg",
+      "iconDark": "assets/sources/github-dark.svg"
+    },
+    {
+      "name": "Commerce SDK Releases",
+      "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk/releases",
+      "icon": "assets/sources/github.svg",
+      "iconDark": "assets/sources/github-dark.svg"
+    },
+    {
+      "name": "B2C Developer Tooling Releases",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases",
+      "icon": "assets/sources/github.svg",
+      "iconDark": "assets/sources/github-dark.svg"
+    },
+    {
+      "name": "Universal Commerce Protocol Releases",
+      "url": "https://github.com/Universal-Commerce-Protocol/ucp/releases",
+      "icon": "assets/sources/github.svg",
+      "iconDark": "assets/sources/github-dark.svg"
+    },
+    {
+      "name": "Practical Ecommerce",
+      "url": "https://www.practicalecommerce.com/",
+      "icon": "assets/sources/practical-ecommerce.svg"
+    },
+    {
+      "name": "Baymard Institute",
+      "url": "https://baymard.com/blog",
+      "icon": "assets/sources/baymard.svg"
+    },
+    {
+      "name": "Payments Dive",
+      "url": "https://www.paymentsdive.com/",
+      "icon": "assets/sources/payments-dive.svg"
+    },
+    {
+      "name": "Google Search Central",
+      "url": "https://developers.google.com/search/blog",
+      "icon": "assets/sources/google-search-central.svg"
     }
   ]
 }
