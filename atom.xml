@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-04T16:41:45.162Z</updated>
+  <updated>2026-12-07T21:30:36.704Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -139,6 +139,20 @@
     <category term="sfcc"/>
     <category term="strategy"/>
     <category term="ecommerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#digital-commerce-360-walmart-unveils-ai-agent-shopping-controls-spending-limits</id>
+    <title>Walmart unveils AI agent shopping controls, spending limits</title>
+    <link href="https://www.digitalcommerce360.com/2026/10/23/walmart-unveils-ai-agent-shopping-controls-spending-limits/" rel="alternate"/>
+    <published>2026-10-23T19:12:33.000Z</published>
+    <updated>2026-10-23T19:12:33.000Z</updated>
+    <summary>Walmart wants its shoppers to stay in control as artificial intelligence (AI) agents take on a bigger role across ecommerce. The retailer is rolling out new tools designed to let customers oversee AI agent purchases, streamline how agents shop and set boundari</summary>
+    <author>
+      <name>Digital Commerce 360</name>
+      <uri>https://www.digitalcommerce360.com/topic/technology/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="agentic-commerce"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-news-salesforce-named-a-leader-in-2026-gartner-magic-quadrant-for-digital-commerce-for-th</id>

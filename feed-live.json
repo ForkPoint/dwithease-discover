@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-04T16:41:45.162Z",
+  "updatedAt": "2026-12-07T21:30:36.704Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -225,6 +225,26 @@
         "sfcc",
         "strategy",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "digital-commerce-360-walmart-unveils-ai-agent-shopping-controls-spending-limits",
+      "type": "news",
+      "title": "Walmart unveils AI agent shopping controls, spending limits",
+      "summary": "Walmart wants its shoppers to stay in control as artificial intelligence (AI) agents take on a bigger role across ecommerce. The retailer is rolling out new tools designed to let customers oversee AI agent purchases, streamline how agents shop and set boundari",
+      "url": "https://www.digitalcommerce360.com/2026/10/23/walmart-unveils-ai-agent-shopping-controls-spending-limits/",
+      "source": {
+        "name": "Digital Commerce 360",
+        "url": "https://www.digitalcommerce360.com/topic/technology/",
+        "icon": "https://discover.dwithease.com/assets/sources/digital-commerce-360.svg"
+      },
+      "publishedAt": "2026-10-23T19:12:33.000Z",
+      "tags": [
+        "ecommerce",
+        "agentic-commerce"
       ],
       "cta": {
         "label": "Read update"

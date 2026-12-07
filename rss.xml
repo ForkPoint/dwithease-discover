@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 16:41:45 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 21:30:36 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -104,6 +104,16 @@
       <category>sfcc</category>
       <category>strategy</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>Walmart unveils AI agent shopping controls, spending limits</title>
+      <link>https://www.digitalcommerce360.com/2026/10/23/walmart-unveils-ai-agent-shopping-controls-spending-limits/</link>
+      <guid isPermaLink="false">digital-commerce-360-walmart-unveils-ai-agent-shopping-controls-spending-limits</guid>
+      <pubDate>Fri, 23 Oct 2026 19:12:33 GMT</pubDate>
+      <description>Walmart wants its shoppers to stay in control as artificial intelligence (AI) agents take on a bigger role across ecommerce. The retailer is rolling out new tools designed to let customers oversee AI agent purchases, streamline how agents shop and set boundari</description>
+      <source url="https://www.digitalcommerce360.com/topic/technology/">Digital Commerce 360</source>
+      <category>ecommerce</category>
+      <category>agentic-commerce</category>
     </item>
     <item>
       <title>Salesforce Named a Leader in 2026 Gartner® Magic Quadrant™ for Digital Commerce for the 11th Consecutive Year</title>
