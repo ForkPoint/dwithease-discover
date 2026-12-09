@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 21:30:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 23:10:58 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,16 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>New Data: Holiday Shoppers Will Rely on Agents. Retailers Must Be Ready.</title>
+      <link>https://www.salesforce.com/news/stories/ai-first-holiday/</link>
+      <guid isPermaLink="false">salesforce-news-new-data-holiday-shoppers-will-rely-on-agents-retailers-must-be-ready</guid>
+      <pubDate>Thu, 12 Nov 2026 18:00:00 GMT</pubDate>
+      <description>A Salesforce survey shows that holiday shoppers are using AI agents for research and advice — almost 20% of shoppers now say that AI is their first stop on the way to the store — but most aren’t ready to let AI click Buy Now.</description>
+      <source url="https://www.salesforce.com/news/topics/commerce/">Salesforce News</source>
+      <category>commerce</category>
+      <category>salesforce</category>
     </item>
     <item>
       <title>PWA Kit v3.22.0</title>

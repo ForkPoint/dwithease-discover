@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-07T21:30:36.704Z",
+  "updatedAt": "2026-12-09T23:10:58.768Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,26 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "salesforce-news-new-data-holiday-shoppers-will-rely-on-agents-retailers-must-be-ready",
+      "type": "news",
+      "title": "New Data: Holiday Shoppers Will Rely on Agents. Retailers Must Be Ready.",
+      "summary": "A Salesforce survey shows that holiday shoppers are using AI agents for research and advice — almost 20% of shoppers now say that AI is their first stop on the way to the store — but most aren’t ready to let AI click Buy Now.",
+      "url": "https://www.salesforce.com/news/stories/ai-first-holiday/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-11-12T18:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
