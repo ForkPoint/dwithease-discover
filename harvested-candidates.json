@@ -1,4 +1,1066 @@
 {
-  "harvestedAt": "2026-12-03T13:54:46.749Z",
-  "candidates": []
+  "harvestedAt": "2026-12-11T23:51:43.258Z",
+  "candidates": [
+    {
+      "id": "salesforce-news-the-first-agentic-holiday-season-how-shoppers-and-brands-teamed-up-with-ai-agents-to",
+      "type": "news",
+      "title": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week",
+      "summary": "Key Takeaways This year’s Cyber Week kicked off the first-ever agentic holiday shopping season. Instead of browsing gift ideas, scrolling through site after site, and hunting around for promo codes, consumers this year turned to AI agents to help them find gif",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/"
+      },
+      "publishedAt": "2026-12-03T13:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-04T15:16:12.851Z"
+    },
+    {
+      "id": "storefront-next-releases-storefront-next-1-5-0-sdk-november-2026-template",
+      "type": "article",
+      "title": "Storefront Next 1.5.0 SDK / November 2026 template",
+      "summary": "@salesforce/storefront-next-dev 1.5.0 Patch Changes - Generate Page Designer PDP and PLP routes using configured SEO prefixes. Use --site-id to select a site and --cartridge-name to generate a separate cartridge. - Add a site-audit rule that identifies excessi",
+      "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.11.0",
+      "source": {
+        "name": "Storefront Next Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases"
+      },
+      "publishedAt": "2026-11-11T22:31:22.000Z",
+      "tags": [
+        "storefront-next",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "storefront-next-releases-storefront-next-1-4-0-sdk-october-2026-template",
+      "type": "article",
+      "title": "Storefront Next 1.4.0 SDK / October 2026 template",
+      "summary": "@salesforce/storefront-next-dev 1.4.0 Minor Changes - Upgrade @salesforce/b2c-tooling-sdk to 2.x. sfnext push and config inspect accept --mrt-backend legacy scapi auto (env MRT BACKEND , default legacy ) for SCAPI Managed Runtime APIs. MRT ENVIRONMENT replaces",
+      "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.10.0",
+      "source": {
+        "name": "Storefront Next Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases"
+      },
+      "publishedAt": "2026-10-13T20:16:51.000Z",
+      "tags": [
+        "storefront-next",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "commerce-sdk-isomorphic-releases-commerce-sdk-isomorphic-v5-8-0",
+      "type": "article",
+      "title": "Commerce SDK Isomorphic v5.8.0",
+      "summary": "API Versions API Name API Version ---------- ------------- shopper-login 1.51.0 shopper-availability 1.4.2 shopper-baskets 1.12.2 shopper-baskets 2.13.4 shopper-configurations 1.4.2 shopper-consents 1.2.2 shopper-context 1.1.4 shopper-customers 1.10.1 shopper-",
+      "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases/tag/v5.8.0",
+      "source": {
+        "name": "Commerce SDK Isomorphic Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases"
+      },
+      "publishedAt": "2026-11-06T14:40:20.000Z",
+      "tags": [
+        "scapi",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "b2c-developer-tooling-releases-b2c-cli-2-16-0",
+      "type": "article",
+      "title": "B2C CLI 2.16.0",
+      "summary": "@salesforce/b2c-cli@2.16.0 Minor Changes - 861 84956d1 - Add --[no-]delete-mrt-env , --[no-]delete-am-slas-clients , and --[no-]delete-ecdn-routing to b2c mrt project delete (SCAPI backend only). All three default to true , so the storefront and every downstre",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.16.0",
+      "source": {
+        "name": "B2C Developer Tooling Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases"
+      },
+      "publishedAt": "2026-11-17T14:45:20.000Z",
+      "tags": [
+        "developer-tools",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-ai-agents-blur-ecommerce-authorization",
+      "type": "article",
+      "title": "AI Agents Blur Ecommerce Authorization",
+      "summary": "With agentic commerce, authentication is not the same as authorization. The post AI Agents Blur Ecommerce Authorization appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/ai-agents-blur-ecommerce-authorization",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-06T12:51:43.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-marketer-climbs-off-the-corporate-ladder",
+      "type": "article",
+      "title": "Marketer Climbs Off the Corporate Ladder",
+      "summary": "Kevin Dahlstrom, a C-suite executive turned rock climber, says time, not money, is what matters. The post Marketer Climbs Off the Corporate Ladder appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/marketer-climbs-off-the-corporate-ladder",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-04T14:49:24.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-find-and-manage-ecommerce-404-pages",
+      "type": "article",
+      "title": "Find and Manage Ecommerce 404 Pages",
+      "summary": "Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-02T11:49:46.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-use-ai-to-rewrite-supplier-product-copy",
+      "type": "article",
+      "title": "Use AI to Rewrite Supplier Product Copy",
+      "summary": "Suppliers send the same titles, descriptions, and images to multiple stores. AI can help make yours unique. The post Use AI to Rewrite Supplier Product Copy appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/use-ai-to-rewrite-supplier-product-copy",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-11-30T11:42:38.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-lessons-from-ai-shopping-thus-far",
+      "type": "article",
+      "title": "Lessons from AI Shopping Thus Far",
+      "summary": "Ecommerce pros share learnings from AI-influenced demand, shelf space, retail media, affiliates, and more. The post Lessons from AI Shopping Thus Far appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/lessons-from-ai-shopping-thus-far",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-11-29T10:00:30.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "baymard-institute-the-baymard-ecommerce-ux-awards-2026-recognizing-the-top-1-of-sites",
+      "type": "article",
+      "title": "The Baymard Ecommerce UX Awards 2026 - Recognizing the Top 1% of Sites",
+      "summary": "As 2026 comes to a close, we’re showcasing the top 1% of ecommerce sites in the Baymard Ecommerce UX Awards 2026. View the list of this year's winners.",
+      "url": "https://baymard.com/blog/ux-awards-2026",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-12-07T11:00:00.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "baymard-institute-ux-tips-to-help-reduce-ecommerce-return-rates-pre-purchase-best-practices",
+      "type": "article",
+      "title": "UX Tips to Help Reduce Ecommerce Return Rates: Pre-Purchase Best Practices",
+      "summary": "How to slash return rates with pre-purchase UX best practices for imagery, descriptions, sizing, and delivery communication.",
+      "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-11-27T14:46:29.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "baymard-institute-progress-indicators-for-ui-ux-definition-ecommerce-best-practices",
+      "type": "article",
+      "title": "Progress Indicators for UI/UX: Definition & Ecommerce Best Practices",
+      "summary": "Research-backed best practices for steppers and loading states to keep shoppers oriented and moving toward purchase.",
+      "url": "https://baymard.com/blog/progress-indicator-ui-ux",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-11-12T15:10:47.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "baymard-institute-cart-abandonment-rate-50-statistics-why-people-abandon-2026",
+      "type": "article",
+      "title": "Cart Abandonment Rate: 50 Statistics & Why People Abandon (2026)",
+      "summary": "A comprehensive list of 50 different ecommerce cart abandonment rate statistics, and large-scale qualitative survey results on why people abandon.",
+      "url": "https://baymard.com/blog/cart-abandonment-rate",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-10-28T12:00:00.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "baymard-institute-dark-patterns-in-ux-the-hidden-cost-to-ecommerce-conversion-and-the-deceptive-prac",
+      "type": "article",
+      "title": "Dark Patterns in UX: The Hidden Cost to Ecommerce Conversion (and the Deceptive Practices to Avoid)",
+      "summary": "Deceptive UX patterns may produce short-term growth metrics, but they carry high long-term costs.",
+      "url": "https://baymard.com/blog/dark-deceptive-patterns-ecommerce-ux",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-10-20T08:07:16.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "payments-dive-agentic-fraud-creeps-into-holidays",
+      "type": "news",
+      "title": "Agentic fraud creeps into holidays",
+      "summary": "<figure><div><img src=\"https://imgproxy.divecdn.com/UDnTBozrglIMubBnWICp1Z1RG0-1p0v9Evq4mXkJBlw/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMzUxNTQyMTkwLmpwZw==.webp\"/></div></figure><p>For consumers eager to try agentic",
+      "url": "https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/",
+      "source": {
+        "name": "Payments Dive",
+        "url": "https://www.paymentsdive.com/"
+      },
+      "publishedAt": "2026-12-01T15:50:00.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "google-search-central-how-to-be-heard-within-the-ai-search-conversation",
+      "type": "article",
+      "title": "How to be heard within the AI search conversation",
+      "summary": "As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI ",
+      "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog"
+      },
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "google-search-central-deeper-insights-into-your-search-generative-ai-and-property-group-performance-",
+      "type": "article",
+      "title": "Deeper insights into your Search generative AI and property group performance in Search Console",
+      "summary": "With AI in Search, people are bringing more nuanced and specific questions to Google, while increasingly seeking out content across a range of media formats and from sources they trust. To help publishers, brands, and creators get discovered, we have been buil",
+      "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog"
+      },
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "google-search-central-moving-to-a-cdn-without-overwhelming-your-origin-or-blocking-googlebot",
+      "type": "article",
+      "title": "Moving to a CDN without overwhelming your origin (or blocking Googlebot)",
+      "summary": "Deploying a Content Delivery Network (CDN) to distribute your site's assets across fast, globally distributed edge servers closer to users can be a major upgrade for any growing site: it lowers visitor latency and shields your origin server (the backend source",
+      "url": "https://developers.google.com/search/blog/2026/11/crawling-cdn",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog"
+      },
+      "publishedAt": "2026-11-11T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T11:17:56.062Z"
+    },
+    {
+      "id": "practical-ecommerce-track-google-ai-traffic-to-your-store",
+      "type": "article",
+      "title": "Track Google AI Traffic to Your Store",
+      "summary": "Search Console's Generative AI report now includes clicks from AI Overviews and AI Mode. The post Track Google AI Traffic to Your Store appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-07T14:38:53.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "constructor-how-to-prepare-for-agentic-commerce-8-step-checklist",
+      "type": "article",
+      "title": "How to Prepare for Agentic Commerce: 8-Step Checklist",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/how-to-prepare-for-agentic-commerce\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp\" alt=\"how to prepare",
+      "url": "https://constructor.com/blog/how-to-prepare-for-agentic-commerce",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-12-01T19:58:45.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "constructor-agentic-commerce-optimization-ai-readable-catalogs",
+      "type": "article",
+      "title": "Agentic Commerce Optimization: AI-Readable Catalogs",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/agentic-commerce-optimization\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/agentic-commerce-optimization@2x.webp\" alt=\"agentic commerce optimizat",
+      "url": "https://constructor.com/blog/agentic-commerce-optimization",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-11-20T21:06:24.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "constructor-what-is-agentic-commerce-how-ai-shopping-agents-work",
+      "type": "article",
+      "title": "What is Agentic Commerce? How AI Shopping Agents Work",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/what-is-agentic-commerce\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/what-is-agentic-commerce@2x.webp\" alt=\"what is agentic commerce\" class=\"hs-",
+      "url": "https://constructor.com/blog/what-is-agentic-commerce",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-11-12T16:00:00.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "constructor-why-ecommerce-needs-its-own-aeo",
+      "type": "article",
+      "title": "Why Ecommerce Needs Its Own AEO",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/ecommerce-aeo-convert-shoppers-from-ai-traffic\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/aeo-blog-hero@2.jpg\" alt=\"Why Ecommerce Needs Its Own",
+      "url": "https://constructor.com/blog/ecommerce-aeo-convert-shoppers-from-ai-traffic",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-10-30T22:26:27.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "constructor-how-to-optimize-ecommerce-health-and-beauty-site-conversions",
+      "type": "article",
+      "title": "How to Optimize Ecommerce Health and Beauty Site Conversions",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/health-and-beauty-ecommerce-optimization-playbook\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/how-to-optimize-ecommerce-beauty-site@2x.webp\" alt",
+      "url": "https://constructor.com/blog/health-and-beauty-ecommerce-optimization-playbook",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-10-15T12:15:00.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-the-evolution-of-commerce-getting-ready-for-a-fluid-agentic-future",
+      "type": "news",
+      "title": "The Evolution of Commerce: Getting Ready for a Fluid, Agentic Future",
+      "summary": "Commerce has traditionally been tied to a destination: a physical store, a website, an app, or a checkout page. But those boundaries are beginning to disappear. Transactions are moving beyond conventional points of purchase and becoming part of everyday intera",
+      "url": "https://www.paymentsjournal.com/the-evolution-of-commerce-getting-ready-for-a-fluid-agentic-future/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-11-20T14:00:00.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-openai-takes-another-step-toward-agent-led-shopping",
+      "type": "news",
+      "title": "OpenAI Takes Another Step Toward Agent-Led Shopping",
+      "summary": "OpenAI is jumping back into the agentic commerce race with ChatGPT Wallet, which allows its AI agents, known as “dots,” to make purchases on users’ behalf without exposing their payment card details to merchants or the agents themselves. The wallet is being bi",
+      "url": "https://www.paymentsjournal.com/openai-takes-another-step-toward-agent-led-shopping/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-11-16T18:04:18.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-united-bars-ai-agents-from-booking-flights",
+      "type": "news",
+      "title": "United Bars AI Agents from Booking Flights",
+      "summary": "United Airlines is drawing a line in the sand when it comes to agentic commerce, prohibiting AI agents from booking flights on its platform. The airline is citing data and security concerns, but the move also raises a bigger question as AI reshapes travel—who ",
+      "url": "https://www.paymentsjournal.com/united-bars-ai-agents-from-booking-flights/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-11-12T20:20:42.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-from-know-your-agent-to-govern-your-agent-building-the-control-layer-for-b2b-agentic",
+      "type": "news",
+      "title": "From Know Your Agent to Govern Your Agent: Building the Control Layer for B2B Agentic Payments",
+      "summary": "AI agents are moving from recommending financial actions to actually executing them. They can reconcile invoices, trigger procurement workflows, interact with APIs and increasingly initiate payments under predefined conditions. This means the instruction to mo",
+      "url": "https://www.paymentsjournal.com/from-know-your-agent-to-govern-your-agent-building-the-control-layer-for-b2b-agentic-payments/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-11-10T14:00:00.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-accelerating-agentic-ai-in-the-commercial-space",
+      "type": "news",
+      "title": "Accelerating Agentic AI in the Commercial Space",
+      "summary": "Asia’s commercial payments landscape is evolving quickly, with cross-border payments, FX, and compliance all playing an increasingly important role. TN Global takes a closer look at some of these developments, including an announcement from Hong Kong FinTech W",
+      "url": "https://www.paymentsjournal.com/accelerating-agentic-ai-in-the-commercial-space/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-11-04T17:57:23.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "next-js-next-js-16-5",
+      "type": "article",
+      "title": "Next.js 16.5",
+      "summary": "Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.",
+      "url": "https://nextjs.org/blog/next-16-5",
+      "source": {
+        "name": "Next.js",
+        "url": "https://nextjs.org/blog"
+      },
+      "publishedAt": "2026-12-02T18:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "performance",
+        "storefront"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "next-js-ship-less-javascript-in-next-js-with-your-ai-agent",
+      "type": "article",
+      "title": "Ship less JavaScript in Next.js with your AI agent",
+      "summary": "Optimize your Next.js app's bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.",
+      "url": "https://nextjs.org/blog/ship-less-javascript-with-ai",
+      "source": {
+        "name": "Next.js",
+        "url": "https://nextjs.org/blog"
+      },
+      "publishedAt": "2026-10-28T20:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "performance",
+        "storefront"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "next-js-improving-navigation-experience-in-v0-with-next-js-16-4",
+      "type": "article",
+      "title": "Improving navigation experience in v0 with Next.js 16.4",
+      "summary": "How we used Partial Prefetching and a coding agent to improve navigation across v0 with Next.js 16.4.",
+      "url": "https://nextjs.org/blog/improving-navigation-experience-in-v0-with-nextjs-16-4",
+      "source": {
+        "name": "Next.js",
+        "url": "https://nextjs.org/blog"
+      },
+      "publishedAt": "2026-10-16T15:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "performance",
+        "storefront"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "cloudflare-introducing-search-for-agents",
+      "type": "article",
+      "title": "Introducing Search for Agents",
+      "summary": "Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.",
+      "url": "https://blog.cloudflare.com/search-for-agents/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/"
+      },
+      "publishedAt": "2026-11-25T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "cloudflare-agents-aren-t-humans-but-they-kinda-are",
+      "type": "article",
+      "title": "Agents aren’t humans (but they kinda are)",
+      "summary": "AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this automated traffic.",
+      "url": "https://blog.cloudflare.com/trusted-agent-delegation/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/"
+      },
+      "publishedAt": "2026-11-05T17:03:04.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "cloudflare-see-the-agents-set-the-terms-new-visibility-and-control-for-personal-agents",
+      "type": "article",
+      "title": "See the agents, set the terms: New visibility and control for personal agents",
+      "summary": "Personal AI agents have changed how users interact with the web, blurring the lines between automated and human traffic. Learn how Cloudflare gives site owners visibility and control to manage personal agent access.",
+      "url": "https://blog.cloudflare.com/personal-agents-visibility-control/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/"
+      },
+      "publishedAt": "2026-11-04T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "search-engine-journal-the-week-after-christmas-splits-retailers-2-years-of-data-from-4-brands",
+      "type": "article",
+      "title": "The Week After Christmas Splits Retailers – 2 Years Of Data From 4 Brands",
+      "summary": "Should you cut or keep search spend after Christmas? Store data from four ecommerce brands shows what separates them, and how to set budgets. The post The Week After Christmas Splits Retailers – 2 Years Of Data From 4 Brands appeared first on Search Engine Jou",
+      "url": "https://www.searchenginejournal.com/the-week-after-christmas-splits-retailers-2-years-of-data-from-4-brands/596276/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-07T13:00:26.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "search-engine-journal-google-explains-where-structured-data-fits-in-ai-mode",
+      "type": "article",
+      "title": "Google Explains Where Structured Data Fits In AI Mode",
+      "summary": "A Google slide at Search Central Live says AI Mode doesn't read raw JSON-LD at query time. It shows markup going into indexed entities first. The post Google Explains Where Structured Data Fits In AI Mode appeared first on Search Engine Journal .",
+      "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-04T17:08:08.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "search-engine-journal-adding-black-friday-to-prompts-lifted-store-mentions-from-9-to-64",
+      "type": "article",
+      "title": "Adding ‘Black Friday’ To Prompts Lifted Store Mentions From 9% To 64%",
+      "summary": "Adding \"Black Friday\" to shopping questions led AI answers to name stores more often in LLMtel's tests, and brand changes were most consistent in software. The post Adding ‘Black Friday’ To Prompts Lifted Store Mentions From 9% To 64% appeared first on Search ",
+      "url": "https://www.searchenginejournal.com/ai-answers-named-stores-far-more-often-on-black-friday-questions/600149/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-04T13:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "search-engine-journal-your-ai-shopping-assistant-chooses-from-what-the-store-hands-it",
+      "type": "article",
+      "title": "Your AI Shopping Assistant Chooses From What The Store Hands It",
+      "summary": "Advertisers pay Walmart for sales, and Walmart helps choose what customers see. It has not said that changes for Meta's Muse. The post Your AI Shopping Assistant Chooses From What The Store Hands It appeared first on Search Engine Journal .",
+      "url": "https://www.searchenginejournal.com/your-ai-shopping-assistant-chooses-from-what-the-store-hands-it/599622/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-03T20:00:57.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T18:01:28.112Z"
+    },
+    {
+      "id": "paymentsjournal-regulators-balk-as-banks-shift-ai-agent-liability-to-consumers",
+      "type": "news",
+      "title": "Regulators Balk as Banks Shift AI Agent Liability to Consumers",
+      "summary": "Not long after major U.S. banks detected unauthorized third-party artificial intelligence agents operating within customer accounts, several have updated their terms of services to address the potential risks associated with AI. According to Reuters, major ‌le",
+      "url": "https://www.paymentsjournal.com/regulators-balk-as-banks-shift-ai-agent-liability-to-consumers/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-12-07T18:05:17.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-07T20:06:58.363Z"
+    },
+    {
+      "id": "rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls",
+      "type": "article",
+      "title": "SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs",
+      "summary": "Learn how the SFCC sitemap job picks hostnames, how aliases and alternate URLs fit in, and why Page Designer SEO URLs end up with a doubled path.",
+      "url": "https://rhino-inquisitor.com/sfcc-seo-setup-done-right/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/"
+      },
+      "publishedAt": "2026-12-07T09:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-08T18:57:55.723Z"
+    },
+    {
+      "id": "salesforce-news-smb-leaders-say-ai-helps-them-stay-competitive-and-lean-even-as-54-lack-in-house-age",
+      "type": "news",
+      "title": "SMB Leaders Say AI Helps Them Stay Competitive and Lean, Even as 54% Lack In-House Agent-Building Expertise",
+      "summary": "A survey of 3,100 SMB leaders across 18 markets finds most say AI lets their small teams do more, and 89% expect to increase their AI investment.",
+      "url": "https://www.salesforce.com/news/stories/smb-ai-trends/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/"
+      },
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-08T18:57:55.723Z"
+    },
+    {
+      "id": "b2c-developer-tooling-releases-b2c-cli-2-17-0",
+      "type": "article",
+      "title": "B2C CLI 2.17.0",
+      "summary": "@salesforce/b2c-cli@2.17.0 Minor Changes - 889 f94fd5f - Search up to 15 days of application logs on the server with the Logs API. New b2c logs search , b2c logs entry , and b2c logs stack-trace commands and matching MCP tools find entries by words or a LogCen",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.17.0",
+      "source": {
+        "name": "B2C Developer Tooling Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases"
+      },
+      "publishedAt": "2026-12-08T00:22:34.000Z",
+      "tags": [
+        "developer-tools",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-08T18:57:55.723Z"
+    },
+    {
+      "id": "payments-dive-how-to-trust-ai-agent-payments",
+      "type": "news",
+      "title": "How to trust AI agent payments",
+      "summary": "<figure><div><img src=\"https://imgproxy.divecdn.com/mhvd7Mq8IL5-aDI31jzppEucGsHEpTwrKrCvMfp8zlQ/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNDQwMzE0NDA5LmpwZw==.webp\"/></div></figure><p>Merchants, issuers and consumers a",
+      "url": "https://www.paymentsdive.com/news/how-to-trust-ai-agent-payments/876660/",
+      "source": {
+        "name": "Payments Dive",
+        "url": "https://www.paymentsdive.com/"
+      },
+      "publishedAt": "2026-12-08T15:08:00.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-08T18:57:55.723Z"
+    },
+    {
+      "id": "search-engine-journal-google-ads-to-pause-shopping-ads-in-italy-on-december-16",
+      "type": "article",
+      "title": "Google Ads To Pause Shopping Ads In Italy On December 16",
+      "summary": "Google will pause Shopping ads in Italy on December 16. See which placements are affected and what retailers can still run before Christmas. The post Google Ads To Pause Shopping Ads In Italy On December 16 appeared first on Search Engine Journal .",
+      "url": "https://www.searchenginejournal.com/google-ads-to-pause-shopping-ads-in-italy-on-december-16/600529/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-07T20:58:04.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-08T18:57:55.723Z"
+    },
+    {
+      "id": "practical-ecommerce-how-to-partner-with-youtube-creators",
+      "type": "article",
+      "title": "How to Partner with YouTube Creators",
+      "summary": "Advertisers can feature their brands and products on targeted channels with strong engagement. The post How to Partner with YouTube Creators appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/how-to-partner-with-youtube-creators",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-09T14:46:56.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-09T21:34:31.154Z"
+    },
+    {
+      "id": "google-search-central-generative-ai-performance-data-and-platform-properties-in-the-search-console-a",
+      "type": "article",
+      "title": "Generative AI performance data and platform properties in the Search Console API",
+      "summary": "Today, we're bringing generative AI performance data and platform properties to the Search Console API. Following last week's Search Console reporting updates, this release brings two of the most requested capabilities from the Search ecosystem into the API so",
+      "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog"
+      },
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-09T21:34:31.154Z"
+    },
+    {
+      "id": "paymentsjournal-chainalysis-acquires-ai-startup-gen-labs-to-monitor-agentic-payments",
+      "type": "news",
+      "title": "Chainalysis Acquires AI Startup Gen Labs to Monitor Agentic Payments",
+      "summary": "Before artificial intelligence agents can take on a greater role in retail environments, they must earn the trust of consumers, merchants, and payments providers. Addressing potential vulnerabilities in agentic commerce is one of the key objectives behind bloc",
+      "url": "https://www.paymentsjournal.com/chainalysis-acquires-ai-startup-gen-labs-to-monitor-agentic-payments/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/"
+      },
+      "publishedAt": "2026-12-08T19:04:09.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-09T21:34:31.154Z"
+    },
+    {
+      "id": "salesforce-news-as-shopping-goes-ai-brand-agents-step-up-as-stores-star-associates",
+      "type": "news",
+      "title": "As Shopping Goes AI, Brand Agents Step up as Stores’ Star Associates",
+      "summary": "Personal agents can automate the shopping list — but brands looking to provide a premium shopping experience need agents of their own.",
+      "url": "https://www.salesforce.com/news/stories/ai-shopping-brand-agents/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/"
+      },
+      "publishedAt": "2026-12-10T18:30:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-10T23:24:12.598Z"
+    },
+    {
+      "id": "practical-ecommerce-email-marketing-faces-an-ai-gatekeeper",
+      "type": "article",
+      "title": "Email Marketing Faces an AI Gatekeeper",
+      "summary": "An agent such as Gmail's AI Inbox can read, interpret, and act on a message for shoppers without ever showing it to them. The post Email Marketing Faces an AI Gatekeeper appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-10T13:31:45.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-10T23:24:12.598Z"
+    },
+    {
+      "id": "practical-ecommerce-noah-kagan-s-toughest-year",
+      "type": "article",
+      "title": "Noah Kagan’s Toughest Year",
+      "summary": "AppSumo's founder has had to rethink almost everything about the discount software site, from staffing to sales. The post Noah Kagan’s Toughest Year appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/noah-kagans-toughest-year",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-11T16:53:44.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-11T23:51:43.258Z"
+    }
+  ]
 }
