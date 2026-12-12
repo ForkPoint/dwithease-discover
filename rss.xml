@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 23:10:58 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 01:16:15 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,16 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>OpenAI launches ChatGPT Wallet for AI purchases through retailer checkouts</title>
+      <link>https://www.digitalcommerce360.com/2026/11/16/openai-chatgpt-wallet-for-ai-purchases-through-retailer-checkouts/</link>
+      <guid isPermaLink="false">digital-commerce-360-openai-launches-chatgpt-wallet-for-ai-purchases-through-retailer-checkouts</guid>
+      <pubDate>Mon, 16 Nov 2026 20:20:22 GMT</pubDate>
+      <description>OpenAI is giving its artificial intelligence (AI) shopping agents a way to pay through retailers’ checkout systems, marking another shift in the ChatGPT maker’s evolving agentic commerce strategy. Launched Nov. 13 in partnership with American Express, Chase, M</description>
+      <source url="https://www.digitalcommerce360.com/topic/technology/">Digital Commerce 360</source>
+      <category>ecommerce</category>
+      <category>agentic-commerce</category>
     </item>
     <item>
       <title>New Data: Holiday Shoppers Will Rely on Agents. Retailers Must Be Ready.</title>
