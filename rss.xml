@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 01:16:15 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 04:39:46 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,16 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales</title>
+      <link>https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/</link>
+      <guid isPermaLink="false">salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales</guid>
+      <pubDate>Thu, 19 Nov 2026 13:00:00 GMT</pubDate>
+      <description>Retailers with shopper agents set to score big as consumers turn to AI and personal agents to find deals this holiday season</description>
+      <source url="https://www.salesforce.com/news/topics/commerce/">Salesforce News</source>
+      <category>commerce</category>
+      <category>salesforce</category>
     </item>
     <item>
       <title>OpenAI launches ChatGPT Wallet for AI purchases through retailer checkouts</title>

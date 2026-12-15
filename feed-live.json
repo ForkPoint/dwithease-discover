@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-12T01:16:15.906Z",
+  "updatedAt": "2026-12-15T04:39:46.698Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,26 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales",
+      "type": "news",
+      "title": "Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales",
+      "summary": "Retailers with shopper agents set to score big as consumers turn to AI and personal agents to find deals this holiday season",
+      "url": "https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/",
+      "source": {
+        "name": "Salesforce News",
+        "url": "https://www.salesforce.com/news/topics/commerce/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-11-19T13:00:00.000Z",
+      "tags": [
+        "commerce",
+        "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
