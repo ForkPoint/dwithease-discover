@@ -49,7 +49,7 @@ npm run validate:feed -- feed-live.json feed-dev.json
 
 If the push fails because `main` moved, the job rebuilds the batch from the newest `main` and tries again, up to 3 times. When any scheduled job (harvest, publish, or deploy) fails, it opens an `Automation failed: <workflow>` issue, or comments on the open one.
 
-The harvest jobs rebuild their bot branch from `main` on every run and carry over candidates from an unmerged PR. A source that returns an error or no entries fails the run after the PR is updated.
+The harvest jobs rebuild their bot branch from `main` on every run and carry over candidates from an unmerged PR. The RSS harvest adds at most 3 new candidates per run and pauses while 15 wait for review, so the review PR grows gradually. A source that returns an error or no entries fails the run after the PR is updated.
 
 Stable PWA Kit releases skip review: the RSS harvest job queues them in `feed-dev.json` on `main`. Every weekday at 07:00 UTC, the `Curation reminder` workflow opens a `Curation needed` issue when candidates or bot PRs have waited longer than 3 days, or when the publish queue is empty. It closes the issue when the backlog is clear.
 

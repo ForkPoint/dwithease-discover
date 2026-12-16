@@ -6,6 +6,9 @@ import { join } from 'node:path';
 
 import {
     cleanText,
+    DAILY_CANDIDATE_LIMIT,
+    interleaveBySource,
+    MAX_PENDING_CANDIDATES,
     harvestFromSources,
     isAgenticCommerceNews,
     isB2cCliMinorRelease,
@@ -457,4 +460,82 @@ test('research source filters keep agent, performance, and commerce search posts
         source('Search Engine Journal').formatTitle({ title: 'Google Explains Where Structured Data Fits In AI Mode via @sejournal, @MattGSouthern' }),
         'Google Explains Where Structured Data Fits In AI Mode',
     );
+});
+
+const rssFeed = (posts) => `<rss><channel>${posts.map(({ title, url, date }) => `<item><title>${title}</title><link>${url}</link><pubDate>${new Date(date).toUTCString()}</pubDate><description>${title} for B2C Commerce storefront teams.</description></item>`).join('')}</channel></rss>`;
+
+test('harvestFromSources skips posts published before the source was added', async () => {
+    const source = {
+        name: 'New Source', url: 'https://example.com/', feedUrl: 'https://example.com/feed', type: 'rss',
+        addedAt: daysAgo(5),
+    };
+    const feed = rssFeed([
+        { title: 'Fresh storefront release notes', url: 'https://example.com/fresh', date: daysAgo(2) },
+        { title: 'Older storefront backlog post', url: 'https://example.com/old', date: daysAgo(20) },
+    ]);
+
+    const candidates = await harvestFromSources([source], async () => new Response(feed));
+
+    assert.deepEqual(candidates.map(({ url }) => url), ['https://example.com/fresh']);
+});
+
+test('every review source records the day it was added', () => {
+    for (const source of RSS_SOURCES.filter(({ autoAccept }) => !autoAccept)) {
+        assert.match(source.addedAt ?? '', /^\d{4}-\d{2}-\d{2}$/, `${source.name} needs addedAt`);
+    }
+});
+
+test('interleaveBySource takes the newest post from each source in turn', () => {
+    const post = (name, days) => ({ id: `${name}-${days}`, source: { name }, publishedAt: daysAgo(days) });
+    const ordered = interleaveBySource([post('A', 1), post('A', 2), post('A', 3), post('B', 4), post('C', 5)]);
+
+    assert.deepEqual(ordered.map(({ id }) => id), ['A-1', 'B-4', 'C-5', 'A-2', 'A-3']);
+});
+
+async function runLimitedHarvest(pendingCount) {
+    const directory = await mkdtemp(join(tmpdir(), 'discover-limit-'));
+    try {
+        const candidatesPath = join(directory, 'harvested-candidates.json');
+        const pending = Array.from({ length: pendingCount }, (_, index) => ({
+            id: `pending-${index}`, title: `Pending ${index}`, url: `https://example.com/pending-${index}`,
+        }));
+        await writeFile(candidatesPath, JSON.stringify({ candidates: pending }));
+        const sources = ['one', 'two'].map((name) => ({
+            name, url: `https://${name}.example.com/`, feedUrl: `https://${name}.example.com/feed`, type: 'rss',
+        }));
+        const fetchImpl = async (url) => {
+            const host = new URL(url).hostname;
+            return new Response(rssFeed([1, 2, 3].map((days) => ({
+                title: `Storefront post ${days} from ${host}`, url: `https://${host}/post-${days}`, date: daysAgo(days),
+            }))));
+        };
+        const logs = [];
+        const result = await runHarvestCli([candidatesPath], { sources, fetchImpl, log: (line) => logs.push(line) });
+        const saved = JSON.parse(await readFile(candidatesPath, 'utf8')).candidates;
+        return { result, saved, logs };
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+}
+
+test('runHarvestCli adds at most the daily limit of new candidates, spread across sources', async () => {
+    const { result, saved, logs } = await runLimitedHarvest(0);
+
+    assert.equal(result.additions.length, DAILY_CANDIDATE_LIMIT);
+    assert.deepEqual(saved.map(({ url }) => url), [
+        'https://one.example.com/post-1',
+        'https://two.example.com/post-1',
+        'https://one.example.com/post-2',
+    ]);
+    assert.match(logs.join('\n'), /Held back 3 new candidate/);
+});
+
+test('runHarvestCli stops adding candidates while the review list is full', async () => {
+    const full = await runLimitedHarvest(MAX_PENDING_CANDIDATES);
+    assert.equal(full.result.additions.length, 0);
+    assert.equal(full.saved.length, MAX_PENDING_CANDIDATES);
+
+    const almostFull = await runLimitedHarvest(MAX_PENDING_CANDIDATES - 1);
+    assert.equal(almostFull.result.additions.length, 1);
+    assert.equal(almostFull.saved.length, MAX_PENDING_CANDIDATES);
 });

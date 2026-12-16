@@ -301,6 +301,30 @@ export function mergeCandidates(existingCandidates = [], newEntries = [], knownU
 // The extension hides items whose publishedAt is older than this, so older items are never harvested.
 export const EXTENSION_WINDOW_DAYS = 60;
 
+// Review candidates arrive gradually: at most this many new ones per run, and none while
+// the review list already holds MAX_PENDING_CANDIDATES.
+export const DAILY_CANDIDATE_LIMIT = 3;
+export const MAX_PENDING_CANDIDATES = 15;
+
+// Newest first, taking one item from each source in turn, so one busy source cannot fill the day.
+export function interleaveBySource(candidates) {
+    const groups = new Map();
+    const newestFirst = [...candidates].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    for (const candidate of newestFirst) {
+        const name = candidate.source?.name ?? '';
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(candidate);
+    }
+    const queues = [...groups.values()];
+    const ordered = [];
+    while (queues.some((queue) => queue.length > 0)) {
+        for (const queue of queues) {
+            if (queue.length > 0) ordered.push(queue.shift());
+        }
+    }
+    return ordered;
+}
+
 export const RSS_SOURCES = [
     {
         name: 'PWA Kit Releases',
@@ -315,6 +339,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Salesforce Developers Blog',
+        addedAt: '2026-09-17',
         url: 'https://developer.salesforce.com/blogs/feed',
         feedUrl: 'https://developer.salesforce.com/blogs/feed',
         type: 'rss',
@@ -323,6 +348,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Salesforce Commerce Blog',
+        addedAt: '2026-09-16',
         url: 'https://www.salesforce.com/blog/category/ecommerce/',
         feedUrl: 'https://www.salesforce.com/blog/category/ecommerce/feed/',
         type: 'rss',
@@ -332,6 +358,7 @@ export const RSS_SOURCES = [
     {
         // Every post covers SFCC, so no term filter.
         name: 'Rhino Inquisitor',
+        addedAt: '2026-11-10',
         url: 'https://rhino-inquisitor.com/archive/',
         feedUrl: 'https://rhino-inquisitor.com/index.xml',
         type: 'rss',
@@ -339,6 +366,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'ForkPoint',
+        addedAt: '2026-11-10',
         url: 'https://forkpoint.com/articles/',
         feedUrl: 'https://forkpoint.com/rss.xml',
         type: 'rss',
@@ -347,6 +375,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Agentic Storefront',
+        addedAt: '2026-11-10',
         url: 'https://agenticstorefront.com/categories/agentic-commerce/',
         feedUrl: 'https://agenticstorefront.com/rss.xml',
         type: 'rss',
@@ -356,6 +385,7 @@ export const RSS_SOURCES = [
     {
         // The commerce topic covers only commerce, so no term filter.
         name: 'Salesforce News',
+        addedAt: '2026-12-03',
         url: 'https://www.salesforce.com/news/topics/commerce/',
         feedUrl: 'https://www.salesforce.com/news/topics/commerce/feed/',
         type: 'rss',
@@ -364,6 +394,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Digital Commerce 360',
+        addedAt: '2026-12-03',
         url: 'https://www.digitalcommerce360.com/topic/technology/',
         feedUrl: 'https://www.digitalcommerce360.com/topic/technology/feed/',
         type: 'rss',
@@ -373,6 +404,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Storefront Next Releases',
+        addedAt: '2026-12-07',
         url: 'https://github.com/SalesforceCommerceCloud/storefront-next-template/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/storefront-next-template/releases?per_page=30',
         type: 'github-releases',
@@ -382,6 +414,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Commerce SDK Isomorphic Releases',
+        addedAt: '2026-12-07',
         url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases?per_page=30',
         type: 'github-releases',
@@ -391,6 +424,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Commerce SDK Releases',
+        addedAt: '2026-12-07',
         url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk/releases?per_page=30',
         type: 'github-releases',
@@ -400,6 +434,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'B2C Developer Tooling Releases',
+        addedAt: '2026-12-07',
         url: 'https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/b2c-developer-tooling/releases?per_page=60',
         type: 'github-releases',
@@ -412,6 +447,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Universal Commerce Protocol Releases',
+        addedAt: '2026-12-07',
         url: 'https://github.com/Universal-Commerce-Protocol/ucp/releases',
         feedUrl: 'https://api.github.com/repos/Universal-Commerce-Protocol/ucp/releases?per_page=30',
         type: 'github-releases',
@@ -420,6 +456,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Practical Ecommerce',
+        addedAt: '2026-12-07',
         url: 'https://www.practicalecommerce.com/',
         feedUrl: 'https://www.practicalecommerce.com/feed',
         type: 'rss',
@@ -429,6 +466,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Baymard Institute',
+        addedAt: '2026-12-07',
         url: 'https://baymard.com/blog',
         feedUrl: 'https://baymard.com/blog/feed.xml',
         type: 'rss',
@@ -438,6 +476,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Payments Dive',
+        addedAt: '2026-12-07',
         url: 'https://www.paymentsdive.com/',
         feedUrl: 'https://www.paymentsdive.com/feeds/news/',
         type: 'rss',
@@ -448,6 +487,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Google Search Central',
+        addedAt: '2026-12-07',
         url: 'https://developers.google.com/search/blog',
         feedUrl: 'https://developers.google.com/search/blog/feed.xml',
         type: 'rss',
@@ -456,6 +496,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Constructor',
+        addedAt: '2026-12-07',
         url: 'https://constructor.com/blog',
         feedUrl: 'https://constructor.com/blog/rss.xml',
         type: 'rss',
@@ -467,6 +508,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'PaymentsJournal',
+        addedAt: '2026-12-07',
         url: 'https://www.paymentsjournal.com/',
         feedUrl: 'https://www.paymentsjournal.com/feed/',
         type: 'rss',
@@ -477,6 +519,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Next.js',
+        addedAt: '2026-12-07',
         url: 'https://nextjs.org/blog',
         feedUrl: 'https://nextjs.org/feed.xml',
         type: 'rss',
@@ -488,6 +531,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Cloudflare',
+        addedAt: '2026-12-07',
         url: 'https://blog.cloudflare.com/',
         feedUrl: 'https://blog.cloudflare.com/rss/',
         type: 'rss',
@@ -497,6 +541,7 @@ export const RSS_SOURCES = [
     },
     {
         name: 'Search Engine Journal',
+        addedAt: '2026-12-07',
         url: 'https://www.searchenginejournal.com/',
         feedUrl: 'https://www.searchenginejournal.com/feed/',
         type: 'rss',
@@ -533,7 +578,9 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
                 failures.push(`${source.name}: no entries parsed`);
                 continue;
             }
-            const englishEntries = entries.filter((entry) => isEnglish(entry) && Date.parse(entry.publishedAt) >= oldest);
+            // A new source starts from the day it was added, so it does not flood review with its backlog.
+            const since = Math.max(oldest, source.addedAt ? Date.parse(source.addedAt) : 0);
+            const englishEntries = entries.filter((entry) => isEnglish(entry) && Date.parse(entry.publishedAt) >= since);
             const filtered = source.filter ? englishEntries.filter(source.filter) : englishEntries;
             for (const entry of filtered.slice(0, source.maxPerRun ?? 5)) {
                 const title = source.formatTitle
@@ -620,8 +667,20 @@ export async function runHarvestCli(
     const harvestedAt = new Date().toISOString();
     const newCandidates = (await harvestFromSources(sources.filter(({ autoAccept }) => !autoAccept), fetchImpl, failures))
         .map((candidate) => ({ ...candidate, harvestedAt }));
-    const result = mergeCandidates(existingData.candidates, [...previous, ...newCandidates], knownUrls);
 
+    // Carried-over candidates are always kept; only new ones are limited.
+    const pending = mergeCandidates(existingData.candidates, previous, knownUrls);
+    const room = Math.max(0, Math.min(DAILY_CANDIDATE_LIMIT, MAX_PENDING_CANDIDATES - pending.candidates.length));
+    const fresh = interleaveBySource(mergeCandidates(pending.candidates, newCandidates, knownUrls).additions);
+    const picked = fresh.slice(0, room);
+    const result = {
+        additions: [...picked, ...pending.additions],
+        candidates: [...picked, ...pending.candidates],
+    };
+
+    if (fresh.length > picked.length) {
+        log(`RSS Harvester: Held back ${fresh.length - picked.length} new candidate(s): ${pending.candidates.length} already wait for review (limit ${DAILY_CANDIDATE_LIMIT} a day, ${MAX_PENDING_CANDIDATES} waiting).`);
+    }
     if (result.additions.length === 0) {
         log('RSS Harvester: No new candidate articles found.');
     } else {

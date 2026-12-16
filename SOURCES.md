@@ -14,6 +14,8 @@ This file records the inputs for `feed-dev.json`.
 - Sort editorial items by `publishedAt`, newest first.
 - Review every item before it moves to `feed-live.json`.
 - The RSS harvester skips posts older than 60 days, because the extension hides them.
+- Candidates arrive gradually. Each run adds at most 3 new review candidates, newest first and one source at a time, and adds none while 15 candidates already wait for review. Posts held back are picked up on a later run while they are still in their source's feed.
+- Each review source has an `addedAt` date in `scripts/harvest-rss-sources.js`. The harvester skips posts published before it, so a new source does not flood review with its backlog. Set it to the day you add the source.
 - `npm run curate -- --reject <id>` records the URL in `rejected-candidates.json`. The RSS harvester skips these URLs, so rejected items do not return.
 
 ## Editorial sources
