@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 import {
     cleanText,
+    fetchWithRetry,
     DAILY_CANDIDATE_LIMIT,
     interleaveBySource,
     MAX_PENDING_CANDIDATES,
@@ -249,7 +250,7 @@ test('harvestFromSources reports failed and empty sources', async () => {
     const failures = [];
     const fetchImpl = (url) => responses[url.split('/').pop()]();
 
-    assert.deepEqual(await harvestFromSources(sources, fetchImpl, failures), []);
+    assert.deepEqual(await harvestFromSources(sources, fetchImpl, failures, 0), []);
     assert.deepEqual(failures, ['Down: HTTP 503', 'Empty: no entries parsed', 'Broken: socket hang up']);
 });
 
@@ -266,7 +267,7 @@ test('runHarvestCli saves results, then fails when a source failed', async () =>
 
         await assert.rejects(
             runHarvestCli([candidatesPath, '--previous', previousPath], {
-                sources: [source], fetchImpl: async () => new Response('', { status: 500 }), log() {},
+                sources: [source], fetchImpl: async () => new Response('', { status: 500 }), log() {}, retryDelayMs: 0,
             }),
             /1 source\(s\) failed:\nDown: HTTP 500/,
         );
@@ -538,4 +539,33 @@ test('runHarvestCli stops adding candidates while the review list is full', asyn
     const almostFull = await runLimitedHarvest(MAX_PENDING_CANDIDATES - 1);
     assert.equal(almostFull.result.additions.length, 1);
     assert.equal(almostFull.saved.length, MAX_PENDING_CANDIDATES);
+});
+
+test('fetchWithRetry retries once after a network error or a 403, but not after a 404', async () => {
+    const respond = (outcomes) => {
+        const calls = [];
+        const fetchImpl = async (url) => {
+            calls.push(url);
+            const outcome = outcomes[calls.length - 1];
+            if (outcome === 'error') throw new TypeError('fetch failed');
+            return new Response('ok', { status: outcome });
+        };
+        return { calls, fetchImpl };
+    };
+
+    const afterError = respond(['error', 200]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, afterError.fetchImpl, 0)).status, 200);
+    assert.equal(afterError.calls.length, 2);
+
+    const afterBlock = respond([403, 200]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, afterBlock.fetchImpl, 0)).status, 200);
+    assert.equal(afterBlock.calls.length, 2);
+
+    const twice = respond([403, 403]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, twice.fetchImpl, 0)).status, 403);
+    assert.equal(twice.calls.length, 2);
+
+    const missing = respond([404]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, missing.fetchImpl, 0)).status, 404);
+    assert.equal(missing.calls.length, 1);
 });

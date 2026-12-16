@@ -554,9 +554,23 @@ export const RSS_SOURCES = [
     },
 ];
 
+// One retry absorbs short network errors and brief 403/5xx responses from busy sites.
+export const FETCH_RETRY_DELAY_MS = 5_000;
+
+export async function fetchWithRetry(url, options, fetchImpl = fetch, retryDelayMs = FETCH_RETRY_DELAY_MS) {
+    try {
+        const res = await fetchImpl(url, options);
+        if (res.ok || res.status === 404) return res;
+    } catch {
+        // Fall through to the single retry below.
+    }
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    return fetchImpl(url, options);
+}
+
 // Failed fetches and feeds with no parsable entries are pushed to `failures`
 // so the caller can fail the run instead of silently harvesting nothing.
-export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetch, failures = []) {
+export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetch, failures = [], retryDelayMs = FETCH_RETRY_DELAY_MS) {
     const harvested = [];
     const oldest = Date.now() - EXTENSION_WINDOW_DAYS * 86_400_000;
 
@@ -566,7 +580,7 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
             if (source.type === 'github-releases' && process.env.GITHUB_TOKEN) {
                 headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
             }
-            const res = await fetchImpl(source.feedUrl, { headers });
+            const res = await fetchWithRetry(source.feedUrl, { headers }, fetchImpl, retryDelayMs);
             if (!res.ok) {
                 failures.push(`${source.name}: HTTP ${res.status}`);
                 continue;
@@ -606,11 +620,11 @@ async function readJson(filePath, fallback) {
     }
 }
 
-async function queueTrustedItems({ feedPath, sources, fetchImpl, knownUrls, log }) {
+async function queueTrustedItems({ feedPath, sources, fetchImpl, knownUrls, log, retryDelayMs }) {
     // Imported lazily because curate.js imports this module.
     const { addItemToFeed, normalizeCuratedItem } = await import('./curate.js');
     const failures = [];
-    const items = (await harvestFromSources(sources, fetchImpl, failures)).filter(({ url }) => !knownUrls.has(url));
+    const items = (await harvestFromSources(sources, fetchImpl, failures, retryDelayMs)).filter(({ url }) => !knownUrls.has(url));
 
     if (items.length === 0) {
         log('RSS Harvester: No new trusted items to queue.');
@@ -629,7 +643,7 @@ async function queueTrustedItems({ feedPath, sources, fetchImpl, knownUrls, log 
 
 export async function runHarvestCli(
     args = process.argv.slice(2),
-    { sources = RSS_SOURCES, fetchImpl = fetch, log = console.log } = {},
+    { sources = RSS_SOURCES, fetchImpl = fetch, log = console.log, retryDelayMs = FETCH_RETRY_DELAY_MS } = {},
 ) {
     let candidatesPath = 'harvested-candidates.json';
     let previousPath = null;
@@ -657,6 +671,7 @@ export async function runHarvestCli(
             fetchImpl,
             knownUrls,
             log,
+            retryDelayMs,
         });
     }
 
@@ -665,7 +680,7 @@ export async function runHarvestCli(
 
     const failures = [];
     const harvestedAt = new Date().toISOString();
-    const newCandidates = (await harvestFromSources(sources.filter(({ autoAccept }) => !autoAccept), fetchImpl, failures))
+    const newCandidates = (await harvestFromSources(sources.filter(({ autoAccept }) => !autoAccept), fetchImpl, failures, retryDelayMs))
         .map((candidate) => ({ ...candidate, harvestedAt }));
 
     // Carried-over candidates are always kept; only new ones are limited.

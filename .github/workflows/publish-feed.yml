@@ -1,11 +1,11 @@
 name: Publish queued feed items
 
-# Releases one curated item from feed-dev.json to feed-live.json on Monday,
-# Wednesday, and Friday. That matches the roughly 3 SFCC articles the sources
-# produce each week, so extension users get a steady trickle and the queue lasts.
+# Releases two curated items from feed-dev.json to feed-live.json every weekday.
+# About 10 items a week matches what the sources produce and stays within the
+# 20 items the extension keeps, so weekly readers still see every item.
 on:
   schedule:
-    - cron: '0 8 * * 1,3,5'
+    - cron: '0 8 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ concurrency:
 
 env:
   # Override with the FEED_PUBLISH_LIMIT repository variable.
-  PUBLISH_LIMIT: ${{ vars.FEED_PUBLISH_LIMIT || '1' }}
+  PUBLISH_LIMIT: ${{ vars.FEED_PUBLISH_LIMIT || '2' }}
 
 jobs:
   publish:
