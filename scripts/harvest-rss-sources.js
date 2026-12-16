@@ -554,18 +554,28 @@ export const RSS_SOURCES = [
     },
 ];
 
-// One retry absorbs short network errors and brief 403/5xx responses from busy sites.
+// Retries absorb short network errors and brief 403/5xx responses from busy or rate-limiting
+// sites. Each wait is longer than the last: 5 s, then 15 s with the default delay.
 export const FETCH_RETRY_DELAY_MS = 5_000;
+export const FETCH_RETRIES = 2;
 
-export async function fetchWithRetry(url, options, fetchImpl = fetch, retryDelayMs = FETCH_RETRY_DELAY_MS) {
-    try {
-        const res = await fetchImpl(url, options);
-        if (res.ok || res.status === 404) return res;
-    } catch {
-        // Fall through to the single retry below.
+export async function fetchWithRetry(url, options, fetchImpl = fetch, retryDelayMs = FETCH_RETRY_DELAY_MS, retries = FETCH_RETRIES) {
+    for (let attempt = 0; ; attempt++) {
+        try {
+            const res = await fetchImpl(url, options);
+            if (res.ok || res.status === 404 || attempt === retries) return res;
+        } catch (error) {
+            if (attempt === retries) throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs * (2 * attempt + 1)));
     }
-    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
-    return fetchImpl(url, options);
+}
+
+// Node reports network failures as "fetch failed" and keeps the reason in `cause`.
+export function describeFetchError(error) {
+    const cause = error?.cause;
+    const detail = cause?.code ?? cause?.message;
+    return detail ? `${error.message} (${detail})` : error.message;
 }
 
 // Failed fetches and feeds with no parsable entries are pushed to `failures`
@@ -605,7 +615,7 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
                 harvested.push(normalizeCandidate({ ...entry, title }, source, source.tags));
             }
         } catch (err) {
-            failures.push(`${source.name}: ${err.message}`);
+            failures.push(`${source.name}: ${describeFetchError(err)}`);
         }
     }
 

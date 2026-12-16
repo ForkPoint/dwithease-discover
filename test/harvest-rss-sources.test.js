@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 import {
     cleanText,
+    describeFetchError,
     fetchWithRetry,
     DAILY_CANDIDATE_LIMIT,
     interleaveBySource,
@@ -541,29 +542,35 @@ test('runHarvestCli stops adding candidates while the review list is full', asyn
     assert.equal(almostFull.saved.length, MAX_PENDING_CANDIDATES);
 });
 
-test('fetchWithRetry retries once after a network error or a 403, but not after a 404', async () => {
+test('fetchWithRetry retries network errors and 403s, but not 404s', async () => {
     const respond = (outcomes) => {
         const calls = [];
         const fetchImpl = async (url) => {
             calls.push(url);
             const outcome = outcomes[calls.length - 1];
-            if (outcome === 'error') throw new TypeError('fetch failed');
+            if (outcome === 'error') throw new TypeError('fetch failed', { cause: { code: 'ECONNRESET' } });
             return new Response('ok', { status: outcome });
         };
         return { calls, fetchImpl };
     };
 
-    const afterError = respond(['error', 200]);
-    assert.equal((await fetchWithRetry('https://example.com/feed', {}, afterError.fetchImpl, 0)).status, 200);
-    assert.equal(afterError.calls.length, 2);
+    const afterErrors = respond(['error', 'error', 200]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, afterErrors.fetchImpl, 0)).status, 200);
+    assert.equal(afterErrors.calls.length, 3);
 
     const afterBlock = respond([403, 200]);
     assert.equal((await fetchWithRetry('https://example.com/feed', {}, afterBlock.fetchImpl, 0)).status, 200);
     assert.equal(afterBlock.calls.length, 2);
 
-    const twice = respond([403, 403]);
-    assert.equal((await fetchWithRetry('https://example.com/feed', {}, twice.fetchImpl, 0)).status, 403);
-    assert.equal(twice.calls.length, 2);
+    const blocked = respond([403, 403, 403]);
+    assert.equal((await fetchWithRetry('https://example.com/feed', {}, blocked.fetchImpl, 0)).status, 403);
+    assert.equal(blocked.calls.length, 3);
+
+    const down = respond(['error', 'error', 'error']);
+    await assert.rejects(fetchWithRetry('https://example.com/feed', {}, down.fetchImpl, 0), (error) => {
+        assert.equal(describeFetchError(error), 'fetch failed (ECONNRESET)');
+        return true;
+    });
 
     const missing = respond([404]);
     assert.equal((await fetchWithRetry('https://example.com/feed', {}, missing.fetchImpl, 0)).status, 404);
