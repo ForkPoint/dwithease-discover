@@ -1,4 +1,67 @@
 {
-  "harvestedAt": "2026-12-16T15:14:07.207Z",
-  "candidates": []
+  "harvestedAt": "2026-12-16T17:30:08.911Z",
+  "candidates": [
+    {
+      "id": "search-engine-journal-google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches",
+      "type": "article",
+      "title": "Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches",
+      "summary": "In one comparison of 64 U.S. software searches, Google's AI Overviews almost stopped linking \"best\" lists that name their publisher's own product. The post Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches appeared first on Search Engine J",
+      "url": "https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-16T16:03:28.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-16T17:30:08.911Z"
+    },
+    {
+      "id": "cloudflare-so-much-crawling-goes-to-waste-we-looked-at-how-to-make-it-smarter",
+      "type": "article",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/"
+      },
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-16T15:15:45.776Z"
+    },
+    {
+      "id": "constructor-how-agentic-ai-is-changing-product-discovery",
+      "type": "article",
+      "title": "How Agentic AI Is Changing Product Discovery",
+      "summary": "<div class=\"hs-featured-image-wrapper\"> <a href=\"https://constructor.com/blog/how-agentic-ai-is-changing-product-discovery\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://constructor.com/hubfs/agentic-ai-changes-product-discovery@2x.webp\" alt=\"agen",
+      "url": "https://constructor.com/blog/how-agentic-ai-is-changing-product-discovery",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-12-15T16:17:13.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-16T15:15:45.776Z"
+    }
+  ]
 }
