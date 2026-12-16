@@ -1,7 +1,15 @@
 {
   "source": "https://ideas.salesforce.com/s/insights",
-  "harvestedAt": "2026-10-02T12:27:53.918Z",
+  "harvestedAt": "2026-12-04T14:54:56.120Z",
   "ideas": [
+    {
+      "id": "a0B8W00000GdakBUAR",
+      "title": "schedule re-directs",
+      "availability": "Summer '26",
+      "points": 150,
+      "ideaUrl": "https://ideas.salesforce.com/s/idea/a0B8W00000GdakBUAR",
+      "releaseNotesUrl": "https://help.salesforce.com/s/articleView?id=release-notes.rn_b2c_scheduled_url_redirects.htm&release=262&type=5"
+    },
     {
       "id": "a0BHp000019Okl7MAC",
       "title": "Tax Display on Product Lines for Receipts",
