@@ -1,5 +1,10 @@
 {
   "urls": [
+    "https://baymard.com/blog/cart-abandonment-rate",
+    "https://baymard.com/blog/dark-deceptive-patterns-ecommerce-ux",
+    "https://baymard.com/blog/ux-awards-2026",
+    "https://constructor.com/blog/health-and-beauty-ecommerce-optimization-playbook",
+    "https://constructor.com/blog/what-is-agentic-commerce",
     "https://developer.salesforce.com/blogs/2026/08/shift-left-natively-testing-and-quality-gates-in-devops-center",
     "https://developer.salesforce.com/blogs/2026/09/pro-code-chunking-of-data-360-search-indexes-for-agentforce",
     "https://developer.salesforce.com/blogs/2026/10/agentforce-voice-for-agent-script-route-real-phone-calls-to-your-agent",
@@ -7,11 +12,26 @@
     "https://developer.salesforce.com/blogs/2026/10/building-interactive-ui-with-hxl",
     "https://developer.salesforce.com/blogs/2026/10/headless-experience-layer-widget-formulas-math-and-logic-with-json",
     "https://developer.salesforce.com/blogs/2026/10/whats-new-in-salesforce-multi-framework-angular-is-now-ga",
+    "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+    "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.16.0",
+    "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.10.0",
+    "https://nextjs.org/blog/improving-navigation-experience-in-v0-with-nextjs-16-4",
     "https://www.digitalcommerce360.com/2026/10/22/salesforce-to-acquire-braze-for-5-66-billion-to-expand-ai-powered-marketing/",
     "https://www.digitalcommerce360.com/2026/11/11/lowes-partners-with-bilt-to-expand-loyalty-rewards-ai-powered-commerce/",
     "https://www.digitalcommerce360.com/article/shopify-revenue-gmv/",
+    "https://www.paymentsjournal.com/accelerating-agentic-ai-in-the-commercial-space/",
+    "https://www.paymentsjournal.com/from-know-your-agent-to-govern-your-agent-building-the-control-layer-for-b2b-agentic-payments/",
+    "https://www.paymentsjournal.com/the-evolution-of-commerce-getting-ready-for-a-fluid-agentic-future/",
+    "https://www.paymentsjournal.com/united-bars-ai-agents-from-booking-flights/",
+    "https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper",
+    "https://www.practicalecommerce.com/how-to-partner-with-youtube-creators",
+    "https://www.practicalecommerce.com/marketer-climbs-off-the-corporate-ladder",
+    "https://www.practicalecommerce.com/noah-kagans-toughest-year",
     "https://www.salesforce.com/blog/small-business/consignment-process/",
     "https://www.salesforce.com/blog/small-business/how-to-price-your-products/",
-    "https://www.salesforce.com/blog/small-business/online-business-ideas-for-commerce/"
+    "https://www.salesforce.com/blog/small-business/online-business-ideas-for-commerce/",
+    "https://www.salesforce.com/news/stories/smb-ai-trends/",
+    "https://www.searchenginejournal.com/ai-answers-named-stores-far-more-often-on-black-friday-questions/600149/",
+    "https://www.searchenginejournal.com/google-ads-to-pause-shopping-ads-in-italy-on-december-16/600529/"
   ]
 }
