@@ -263,3 +263,35 @@ test('runCurateCli records rejected URLs next to the candidates file', async () 
 test('loadRejectedUrls returns an empty set when no file exists', async () => {
     assert.deepEqual(await loadRejectedUrls(join(tmpdir(), 'missing-rejected-candidates.json')), new Set());
 });
+
+test('runCurateCli never rewrites the ideas file and hides ideas already accepted or rejected', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'discover-ideas-'));
+    try {
+        const ideasPath = join(directory, 'salesforce-ideas.json');
+        const feedPath = join(directory, 'feed.json');
+        const idea = (title, slug) => ({
+            title, availability: "Winter '26", points: 100,
+            ideaUrl: `https://ideas.salesforce.com/s/idea/${slug}`,
+        });
+        const ideasFile = `${JSON.stringify({ ideas: [idea('Page Designer optional subcategories', 'a'), idea('Nickel rounding', 'b'), idea('Storefront shortcut', 'c')] }, null, 2)}\n`;
+        await writeFile(ideasPath, ideasFile);
+        await writeFile(feedPath, JSON.stringify({ locale: 'en', updatedAt: '2026-09-01T00:00:00Z', items: [] }));
+        const run = async (...args) => {
+            let output = '';
+            await runCurateCli(['--candidates', ideasPath, '--feed', feedPath, ...args], {
+                stdin: { isTTY: false }, stdout: { write: (text) => { output += text; } },
+            });
+            return output;
+        };
+
+        await run('--accept', 'https://ideas.salesforce.com/s/idea/a');
+        await run('--reject', 'https://ideas.salesforce.com/s/idea/b');
+
+        assert.equal(await readFile(ideasPath, 'utf8'), ideasFile);
+        const listed = await run('--list');
+        assert.match(listed, /Found 1 candidate/);
+        assert.match(listed, /Storefront shortcut/);
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
+});

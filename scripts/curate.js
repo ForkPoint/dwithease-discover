@@ -146,6 +146,13 @@ export function ageWarning(item, nowMs = Date.now()) {
 }
 
 export async function saveCandidates(filePath, candidates) {
+    // salesforce-ideas.json is the ideas harvester's record of ideas it has seen, so curating
+    // never rewrites it. Accepted and rejected ideas are hidden by URL instead.
+    try {
+        if (Array.isArray(JSON.parse(await readFile(filePath, 'utf8')).ideas)) return;
+    } catch {
+        // A missing or unreadable file is written fresh below.
+    }
     const output = {
         harvestedAt: new Date().toISOString(),
         candidates,
@@ -215,6 +222,13 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
     let candidates = await loadCandidates(candidatesPath);
     const feedContent = await readFile(feedPath, 'utf8');
     let feed = JSON.parse(feedContent);
+
+    // Skip anything already queued or rejected, which matters for the ideas file that is never rewritten.
+    const handledUrls = new Set([
+        ...feed.items.map(({ url }) => url),
+        ...await loadRejectedUrls(rejectedPathFor(candidatesPath)),
+    ]);
+    candidates = candidates.filter(({ url }) => !handledUrls.has(url));
 
     if (listOnly) {
         stdout.write(`Found ${candidates.length} candidate(s) in ${candidatesPath}:\n\n`);
