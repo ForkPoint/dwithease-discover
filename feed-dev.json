@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-16T15:13:55.372Z",
+  "updatedAt": "2026-12-16T21:54:53.465Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -127,6 +127,69 @@
       }
     },
     {
+      "id": "salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional",
+      "type": "article",
+      "title": "Page Designer: Category Dynamic Pages - Subcategories should be optional",
+      "summary": "Delivered Salesforce Commerce Idea (Winter '26, 1060 points).",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.b2c_rn_25_10_category_assignments.htm&type=5",
+      "source": {
+        "name": "Salesforce IdeaExchange",
+        "url": "https://ideas.salesforce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-12-16T21:54:53.463Z",
+      "tags": [
+        "sfcc",
+        "ideaexchange",
+        "commerce"
+      ],
+      "cta": {
+        "label": "View idea"
+      }
+    },
+    {
+      "id": "search-engine-journal-google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches",
+      "type": "article",
+      "title": "Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches",
+      "summary": "In one comparison of 64 U.S. software searches, Google's AI Overviews almost stopped linking \"best\" lists that name their publisher's own product. The post Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches appeared first on Search Engine J",
+      "url": "https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/search-engine-journal.svg"
+      },
+      "publishedAt": "2026-12-16T16:03:28.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "cloudflare-so-much-crawling-goes-to-waste-we-looked-at-how-to-make-it-smarter",
+      "type": "article",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/cloudflare.svg"
+      },
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "salesforce-news-salesforce-in-claude-expands-to-marketing-revenue-and-commerce-teams-now-generally-a",
       "type": "news",
       "title": "Salesforce in Claude Expands to Marketing, Revenue, and Commerce Teams, Now Generally Available",
@@ -182,6 +245,26 @@
         "seo",
         "ai-search",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "constructor-how-agentic-ai-is-changing-product-discovery",
+      "type": "article",
+      "title": "How Agentic AI Is Changing Product Discovery",
+      "summary": "<img src=\"https://constructor.com/hubfs/agentic-ai-changes-product-discovery@2x.webp\" alt=\"agen",
+      "url": "https://constructor.com/blog/how-agentic-ai-is-changing-product-discovery",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/constructor.svg"
+      },
+      "publishedAt": "2026-12-15T16:17:13.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
       ],
       "cta": {
         "label": "Read update"

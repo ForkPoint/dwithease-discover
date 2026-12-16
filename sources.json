@@ -141,6 +141,11 @@
       "name": "Search Engine Journal",
       "url": "https://www.searchenginejournal.com/",
       "icon": "assets/sources/search-engine-journal.svg"
+    },
+    {
+      "name": "Salesforce IdeaExchange",
+      "url": "https://ideas.salesforce.com/",
+      "icon": "assets/sources/salesforce.svg"
     }
   ]
 }
