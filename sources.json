@@ -110,7 +110,8 @@
     {
       "name": "Payments Dive",
       "url": "https://www.paymentsdive.com/",
-      "icon": "assets/sources/payments-dive.svg"
+      "icon": "assets/sources/payments-dive.svg",
+      "iconDark": "assets/sources/payments-dive-dark.svg"
     },
     {
       "name": "Google Search Central",
@@ -130,7 +131,8 @@
     {
       "name": "Next.js",
       "url": "https://nextjs.org/blog",
-      "icon": "assets/sources/nextjs.svg"
+      "icon": "assets/sources/nextjs.svg",
+      "iconDark": "assets/sources/nextjs-dark.svg"
     },
     {
       "name": "Cloudflare",
