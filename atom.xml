@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-15T04:39:46.698Z</updated>
+  <updated>2026-12-17T14:52:19.635Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -151,6 +151,35 @@
     <category term="sfcc"/>
     <category term="developer-tools"/>
     <category term="salesforce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#constructor-why-ecommerce-needs-its-own-aeo</id>
+    <title>Why Ecommerce Needs Its Own AEO</title>
+    <link href="https://constructor.com/blog/ecommerce-aeo-convert-shoppers-from-ai-traffic" rel="alternate"/>
+    <published>2026-10-30T22:26:27.000Z</published>
+    <updated>2026-10-30T22:26:27.000Z</updated>
+    <summary>&lt;img src=&quot;https://constructor.com/hubfs/aeo-blog-hero@2.jpg&quot; alt=&quot;Why Ecommerce Needs Its Own</summary>
+    <author>
+      <name>Constructor</name>
+      <uri>https://constructor.com/blog</uri>
+    </author>
+    <category term="search"/>
+    <category term="agentic-commerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#next-js-ship-less-javascript-in-next-js-with-your-ai-agent</id>
+    <title>Ship less JavaScript in Next.js with your AI agent</title>
+    <link href="https://nextjs.org/blog/ship-less-javascript-with-ai" rel="alternate"/>
+    <published>2026-10-28T20:00:00.000Z</published>
+    <updated>2026-10-28T20:00:00.000Z</updated>
+    <summary>Optimize your Next.js app&apos;s bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.</summary>
+    <author>
+      <name>Next.js</name>
+      <uri>https://nextjs.org/blog</uri>
+    </author>
+    <category term="nextjs"/>
+    <category term="performance"/>
+    <category term="storefront"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-developers-blog-explore-the-headless-toolkit-with-the-pronto-sample-app</id>

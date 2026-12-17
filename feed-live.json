@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-15T04:39:46.698Z",
+  "updatedAt": "2026-12-17T14:52:19.635Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -243,6 +243,47 @@
         "sfcc",
         "developer-tools",
         "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "constructor-why-ecommerce-needs-its-own-aeo",
+      "type": "article",
+      "title": "Why Ecommerce Needs Its Own AEO",
+      "summary": "<img src=\"https://constructor.com/hubfs/aeo-blog-hero@2.jpg\" alt=\"Why Ecommerce Needs Its Own",
+      "url": "https://constructor.com/blog/ecommerce-aeo-convert-shoppers-from-ai-traffic",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/constructor.svg"
+      },
+      "publishedAt": "2026-10-30T22:26:27.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "next-js-ship-less-javascript-in-next-js-with-your-ai-agent",
+      "type": "article",
+      "title": "Ship less JavaScript in Next.js with your AI agent",
+      "summary": "Optimize your Next.js app's bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.",
+      "url": "https://nextjs.org/blog/ship-less-javascript-with-ai",
+      "source": {
+        "name": "Next.js",
+        "url": "https://nextjs.org/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/nextjs.svg"
+      },
+      "publishedAt": "2026-10-28T20:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "performance",
+        "storefront"
       ],
       "cta": {
         "label": "Read update"

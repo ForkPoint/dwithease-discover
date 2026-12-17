@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 04:39:46 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 14:52:19 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -112,6 +112,27 @@
       <category>sfcc</category>
       <category>developer-tools</category>
       <category>salesforce</category>
+    </item>
+    <item>
+      <title>Why Ecommerce Needs Its Own AEO</title>
+      <link>https://constructor.com/blog/ecommerce-aeo-convert-shoppers-from-ai-traffic</link>
+      <guid isPermaLink="false">constructor-why-ecommerce-needs-its-own-aeo</guid>
+      <pubDate>Fri, 30 Oct 2026 22:26:27 GMT</pubDate>
+      <description>&lt;img src=&quot;https://constructor.com/hubfs/aeo-blog-hero@2.jpg&quot; alt=&quot;Why Ecommerce Needs Its Own</description>
+      <source url="https://constructor.com/blog">Constructor</source>
+      <category>search</category>
+      <category>agentic-commerce</category>
+    </item>
+    <item>
+      <title>Ship less JavaScript in Next.js with your AI agent</title>
+      <link>https://nextjs.org/blog/ship-less-javascript-with-ai</link>
+      <guid isPermaLink="false">next-js-ship-less-javascript-in-next-js-with-your-ai-agent</guid>
+      <pubDate>Wed, 28 Oct 2026 20:00:00 GMT</pubDate>
+      <description>Optimize your Next.js app&apos;s bundles with the next-bundle-optimizer agent skill, or explore them yourself with new Bundle Analyzer tools.</description>
+      <source url="https://nextjs.org/blog">Next.js</source>
+      <category>nextjs</category>
+      <category>performance</category>
+      <category>storefront</category>
     </item>
     <item>
       <title>Explore the Headless Toolkit with the Pronto Sample App</title>
