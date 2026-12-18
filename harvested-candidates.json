@@ -1,4 +1,25 @@
 {
-  "harvestedAt": "2026-12-16T21:54:53.034Z",
-  "candidates": []
+  "harvestedAt": "2026-12-17T13:40:47.865Z",
+  "candidates": [
+    {
+      "id": "practical-ecommerce-learn-from-holiday-ecommerce-fulfillment",
+      "type": "article",
+      "title": "Learn from Holiday Ecommerce Fulfillment",
+      "summary": "Use 2026 holiday fulfillment metrics as benchmarks to measure progress before the 2027 season begins. The post Learn from Holiday Ecommerce Fulfillment appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/learn-from-holiday-ecommerce-fulfillment",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-17T13:11:56.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-17T13:40:47.865Z"
+    }
+  ]
 }
