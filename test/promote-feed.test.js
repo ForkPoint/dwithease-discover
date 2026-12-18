@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { getPromotableItems, mergeAndSortFeed, runPromoteCli, selectBatch } from '../scripts/promote-feed.js';
+import { getPromotableItems, liveWindow, mergeAndSortFeed, runPromoteCli, selectBatch } from '../scripts/promote-feed.js';
 
 const mockLiveFeed = {
     locale: 'en',
@@ -195,4 +195,17 @@ test('runPromoteCli --limit publishes only one batch per run', async () => {
 
 test('runPromoteCli rejects a limit that is not a positive integer', async () => {
     await assert.rejects(runPromoteCli(['--limit', '0', '--dry-run'], { stdout: { write() {} } }), /--limit/);
+});
+
+test('liveWindow keeps promotions however old their publishedAt is', () => {
+    const now = Date.parse('2026-12-18T00:00:00Z');
+    const feed = {
+        items: [
+            { type: 'promotion', publishedAt: '2025-01-01T00:00:00Z' },
+            { type: 'article', publishedAt: '2025-01-01T00:00:00Z' },
+            { type: 'article', publishedAt: '2026-12-01T00:00:00Z' },
+        ],
+    };
+    const types = liveWindow(feed, now).items.map((item) => `${item.type}:${item.publishedAt.slice(0, 4)}`);
+    assert.deepEqual(types, ['promotion:2025', 'article:2026']);
 });
