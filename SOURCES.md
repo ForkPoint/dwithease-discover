@@ -31,7 +31,7 @@ This file records the inputs for `feed-dev.json`.
 | ForkPoint | https://forkpoint.com/articles/ | RSS | Daily CI harvest from `/rss.xml`, which carries real publication dates. Apply the SFCC term filter. |
 | Salesforce Ben | https://www.salesforceben.com/category/commerce/ | Manual | Blocked. On 2026-11-10 every page and feed returned HTTP 403 with a JavaScript browser check, so it cannot be harvested automatically. Add posts by hand. |
 | Digital Commerce 360 | https://www.digitalcommerce360.com/topic/technology/ | RSS | Daily CI harvest from `/topic/technology/feed/` as `news` items. Apply the agentic commerce filter (agentic, Agentforce, AI agents, AI shopping, ChatGPT, Salesforce, and similar terms). It drops earnings, logistics, and general retail stories. |
-| Storefront Next Releases | https://github.com/SalesforceCommerceCloud/storefront-next-template/releases | GitHub Releases API | Daily CI harvest for review. Keeps monthly `x.y.0` template releases and skips patch releases. |
+| Storefront Next Releases | https://github.com/SalesforceCommerceCloud/storefront-next-template/releases | GitHub Releases API | Daily CI harvest. Keeps monthly `x.y.0` template releases, skips patch releases, and queues them straight into `feed-dev.json` without review, like PWA Kit. |
 | Commerce SDK Isomorphic Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
 | Commerce SDK Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
 | B2C Developer Tooling Releases | https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases | GitHub Releases API | Daily CI harvest for review. The repo tags every package, so keep only `@salesforce/b2c-cli@x.y.0` tags, titled `B2C CLI x.y.0`. The CLI ships a minor release about twice a week, so each run takes only the newest one. |
@@ -45,11 +45,16 @@ This file records the inputs for `feed-dev.json`.
 | Next.js | https://nextjs.org/blog | RSS | Daily CI harvest from `/feed.xml`. Keep `Next.js x.y` releases and posts about JavaScript size, navigation, performance, caching, rendering, or hydration; skip security notices. |
 | Cloudflare | https://blog.cloudflare.com/ | RSS | Daily CI harvest from `/rss/`. Keep only titles about agents, bots, or crawling. |
 | Search Engine Journal | https://www.searchenginejournal.com/ | RSS | Daily CI harvest from `/feed/`. Keep titles about structured data, shopping, ecommerce, retailers, merchants, product pages or feeds, and stores; skip events, webinars, and sponsored posts. The "via @sejournal" author suffix is removed. |
+| Retail Technology Innovation Hub | https://retailtechinnovationhub.com/ | RSS | Daily CI harvest from `/home?format=rss` as `news` items. Keep titles about agent shopping or AI search; skip weekly roundups. |
+| ChannelX | https://channelx.world/ | RSS | Daily CI harvest from `/feed/` as `news` items. Keep titles about agent shopping, AI orders, Alexa Shopping, or agent gateways. |
+| Web Performance Calendar | https://calendar.perfplanet.com/ | RSS | Daily CI harvest from `/feed/`, unfiltered. It publishes one practitioner post a day in December only. |
+| Smashing Magazine | https://www.smashingmagazine.com/ | RSS | Daily CI harvest from `/feed/`. Keep ecommerce, checkout, product page, performance, Core Web Vitals, cross-browser, and form posts; skip wallpapers and event announcements. |
+| WebKit | https://webkit.org/blog/ | RSS | Daily CI harvest from `/feed/`. Keep "WebKit Features in Safari" releases and privacy, payment, passkey, autofill, tracking, and identity posts; skip Technology Preview release notes. |
 | Retail Dive, Modern Retail | https://www.retaildive.com/, https://www.modernretail.co/ | Not harvested | Checked on 2026-12-03. Retail business news (earnings, brands) is off topic, and the SFCC term filter falsely matches most Retail Dive posts. |
 | Retail TouchPoints, Retail Brew, eMarketer | — | Not harvested | Feeds returned HTTP 403 on 2026-12-03. |
 | CXL, Ecommerce Times, Search Engine Land, Finextra | — | Not harvested | Feeds returned HTTP 403 on 2026-12-07. |
 | PYMNTS, Internet Retailing, Ecommerce News EU, Nielsen Norman Group, Vercel | — | Not harvested | Checked on 2026-12-07. Mostly general finance, retail business, UX training, or vendor news. |
-| Retail Technology Innovation Hub, ChannelX, Web Performance Calendar, Contentful, Smashing Magazine, WebKit | — | Not yet harvested | Working feeds checked on 2026-12-07. Held back until the review load from the sources added in December is clear. |
+| Contentful | https://www.contentful.com/blog/ | Not harvested | Checked on 2026-12-18. Most feed items, including the Salesforce Commerce Cloud posts, have no `pubDate`, so the harvester would date them on the day it finds them. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
 ## Product sources

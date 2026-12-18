@@ -37,6 +37,11 @@ const AGENTIC_COMMERCE_KEYWORDS = [
     'commerce cloud',
 ]
 
+// WordPress feeds append "The post <title> appeared first on <site>." to every description.
+export function stripFeedFooter(text) {
+    return text.replace(/\s*The post .+ appeared first on .+$/i, '').trim();
+}
+
 export function slugify(text) {
     return text
         .toLowerCase()
@@ -105,7 +110,7 @@ export function parseRssItems(xmlString) {
         } catch {
             publishedAt = new Date().toISOString();
         }
-        const rawSummary = cleanText(descMatch ? descMatch[1] : '');
+        const rawSummary = stripFeedFooter(cleanText(descMatch ? descMatch[1] : ''));
         const summary = rawSummary.slice(0, 260) || title;
 
         if (title && url) {
@@ -411,6 +416,8 @@ export const RSS_SOURCES = [
         tags: ['storefront-next', 'release-notes', 'sfcc'],
         filter: isMinorRelease,
         titlePrefix: 'Storefront Next ',
+        // Official SFCC template releases skip review and go straight to the publish queue.
+        autoAccept: true,
     },
     {
         name: 'Commerce SDK Isomorphic Releases',
@@ -551,6 +558,58 @@ export const RSS_SOURCES = [
             && !entry.url.includes('/sponsored'),
         // Titles end with author handles such as "via @sejournal, @MattGSouthern".
         formatTitle: (entry) => entry.title.replace(/\s+via @sejournal.*$/i, ''),
+    },
+    {
+        name: 'Retail Technology Innovation Hub',
+        addedAt: '2026-12-18',
+        url: 'https://retailtechinnovationhub.com/',
+        feedUrl: 'https://retailtechinnovationhub.com/home?format=rss',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['retail', 'agentic-commerce'],
+        // Named merchant deployments of agent shopping and AI search; skip weekly roundups.
+        filter: (entry) => (hasAgentCommerceTitle(entry) || /\bAI search\b/i.test(entry.title))
+            && !/biggest retail technology stories|week in numbers|innovation week/i.test(entry.title),
+    },
+    {
+        name: 'ChannelX',
+        addedAt: '2026-12-18',
+        url: 'https://channelx.world/',
+        feedUrl: 'https://channelx.world/feed/',
+        type: 'rss',
+        itemType: 'news',
+        tags: ['marketplaces', 'agentic-commerce'],
+        filter: (entry) => hasAgentCommerceTitle(entry) || /\bAI (?:orders|shopping|does (?:the )?shopping)\b|Alexa Shopping|Agent Gateway/i.test(entry.title),
+    },
+    {
+        name: 'Web Performance Calendar',
+        addedAt: '2026-12-18',
+        url: 'https://calendar.perfplanet.com/',
+        feedUrl: 'https://calendar.perfplanet.com/feed/',
+        type: 'rss',
+        tags: ['performance', 'core-web-vitals'],
+        // Every post is a practitioner write-up on web performance; it publishes daily in December only.
+    },
+    {
+        name: 'Smashing Magazine',
+        addedAt: '2026-12-18',
+        url: 'https://www.smashingmagazine.com/',
+        feedUrl: 'https://www.smashingmagazine.com/feed/',
+        type: 'rss',
+        tags: ['frontend', 'ux'],
+        filter: (entry) => /e-?commerce|checkout|shopping|product (?:page|listing)|core web vitals|\bINP\b|\bLCP\b|performance|cross-browser|form (?:design|validation)/i.test(entry.title)
+            && !/wallpapers|^meet /i.test(entry.title),
+    },
+    {
+        name: 'WebKit',
+        addedAt: '2026-12-18',
+        url: 'https://webkit.org/blog/',
+        feedUrl: 'https://webkit.org/feed/',
+        type: 'rss',
+        tags: ['safari', 'browsers', 'privacy'],
+        // Safari feature releases and privacy changes affect storefronts; Technology Preview notes do not.
+        filter: (entry) => /WebKit Features in Safari|privacy|payment|passkey|autofill|tracking|identity/i.test(entry.title)
+            && !/Technology Preview/i.test(entry.title),
     },
 ];
 

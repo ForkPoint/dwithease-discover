@@ -26,6 +26,7 @@ import {
     parseGithubReleases,
     parseRssItems,
     recordRejection,
+    stripFeedFooter,
     rejectedPathFor,
     runHarvestCli,
     slugify,
@@ -462,6 +463,44 @@ test('research source filters keep agent, performance, and commerce search posts
         source('Search Engine Journal').formatTitle({ title: 'Google Explains Where Structured Data Fits In AI Mode via @sejournal, @MattGSouthern' }),
         'Google Explains Where Structured Data Fits In AI Mode',
     );
+});
+
+test('December 2026 source filters keep agent shopping, performance, and privacy posts only', () => {
+    const source = (name) => RSS_SOURCES.find((entry) => entry.name === name);
+    const keeps = (name, title) => source(name).filter({ title, summary: '', url: 'https://example.com/post' });
+
+    assert.equal(keeps('Retail Technology Innovation Hub', "Agentic commerce meets made-to-order: how Printful lets sellers create products inside Shopify's AI assistant"), true);
+    assert.equal(keeps('Retail Technology Innovation Hub', 'Boots, John Lewis and Asos lead the way as UK brands make major AI search progress in 2026'), true);
+    assert.equal(keeps('Retail Technology Innovation Hub', "Pop Mart takes a bite out of the Big Apple: this week's biggest retail technology stories"), false);
+    assert.equal(keeps('Retail Technology Innovation Hub', 'Ingka Group announces plans to open more than 200 new Ikea Shops'), false);
+
+    assert.equal(keeps('ChannelX', 'Athena Vooght, Artefact – Who owns the customer when AI does the shopping?'), true);
+    assert.equal(keeps('ChannelX', 'Walmart Marketplace Growth and Walmart Agent Gateway for Muse'), true);
+    assert.equal(keeps('ChannelX', 'Amazon Autos expands UK marketplace with Nissan, Hendy and Lookers'), false);
+
+    assert.equal(source('Web Performance Calendar').filter, undefined);
+
+    assert.equal(keeps('Smashing Magazine', 'Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes'), true);
+    assert.equal(keeps('Smashing Magazine', 'A Little Magic In December’s Hustle (2026 Wallpapers Edition)'), false);
+    assert.equal(keeps('Smashing Magazine', 'Practical Guide To Naming Things'), false);
+
+    assert.equal(keeps('WebKit', 'Global Privacy Control (GPC) WebKit API'), true);
+    assert.equal(keeps('WebKit', 'WebKit Features in Safari 27.3'), true);
+    assert.equal(keeps('WebKit', 'Release Notes for Safari Technology Preview 259'), false);
+});
+
+test('Storefront Next releases skip review like PWA Kit releases', () => {
+    const source = RSS_SOURCES.find(({ name }) => name === 'Storefront Next Releases');
+    assert.equal(source.autoAccept, true);
+    assert.match(source.addedAt, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('stripFeedFooter removes the WordPress "appeared first on" line', () => {
+    assert.equal(
+        stripFeedFooter('Use 2026 holiday fulfillment metrics as benchmarks. The post Learn from Holiday Ecommerce Fulfillment appeared first on Practical Ecommerce .'),
+        'Use 2026 holiday fulfillment metrics as benchmarks.',
+    );
+    assert.equal(stripFeedFooter('A plain summary.'), 'A plain summary.');
 });
 
 const rssFeed = (posts) => `<rss><channel>${posts.map(({ title, url, date }) => `<item><title>${title}</title><link>${url}</link><pubDate>${new Date(date).toUTCString()}</pubDate><description>${title} for B2C Commerce storefront teams.</description></item>`).join('')}</channel></rss>`;

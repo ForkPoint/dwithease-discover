@@ -145,6 +145,31 @@
       "icon": "assets/sources/search-engine-journal.svg"
     },
     {
+      "name": "Retail Technology Innovation Hub",
+      "url": "https://retailtechinnovationhub.com/",
+      "icon": "assets/sources/retail-technology-innovation-hub.svg"
+    },
+    {
+      "name": "ChannelX",
+      "url": "https://channelx.world/",
+      "icon": "assets/sources/channelx.svg"
+    },
+    {
+      "name": "Web Performance Calendar",
+      "url": "https://calendar.perfplanet.com/",
+      "icon": "assets/sources/web-performance-calendar.svg"
+    },
+    {
+      "name": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/",
+      "icon": "assets/sources/smashing-magazine.svg"
+    },
+    {
+      "name": "WebKit",
+      "url": "https://webkit.org/blog/",
+      "icon": "assets/sources/webkit.svg"
+    },
+    {
       "name": "Salesforce IdeaExchange",
       "url": "https://ideas.salesforce.com/",
       "icon": "assets/sources/salesforce.svg"
