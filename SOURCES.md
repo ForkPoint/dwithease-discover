@@ -2,7 +2,7 @@
 
 This file records the inputs for `feed-dev.json`.
 
-`sources.json` maps each canonical source URL to checked-in SVG icons under `assets/sources/` (`icon` and optional `iconDark`). Only SVG images are accepted. When `iconDark` is provided, the feed alternates between variants based on the theme. When only one icon is configured, the feed renders it with a high-contrast tile on dark surfaces. The page uses the local fallback icon when a feed source has no exact URL match. Every feed source and every harvested source needs an entry, so the registry can list harvested sources before their first item is published.
+`sources.json` maps each canonical source URL to checked-in SVG icons under `assets/sources/`: `icon` for light surfaces and `iconDark` for dark ones. Both are required, and only SVG images are accepted. The page shows `iconDark` when the Dark theme is chosen, or when the theme follows the system and the system is dark. `iconDark` may point to the same file as `icon` when the logo already has its own background or bright colours. Dark marks on a transparent background need a lighter `-dark.svg` copy, such as `retailpace-dark.svg`. Check each new icon on the dark card before adding it. A source without `iconDark` still gets a white tile in dark mode as a fallback. The page uses the local fallback icon when a feed source has no exact URL match. Every feed source and every harvested source needs an entry, so the registry can list harvested sources before their first item is published.
 
 ## Curation rules
 

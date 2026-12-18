@@ -33,11 +33,9 @@ test('covers each feed and harvested source with a local checked-in icon', async
         assert.ok(source.icon.endsWith('.svg'), `${source.icon} must be an svg`);
         assert.equal(registry.get(source.url).icon, new URL(source.icon, REGISTRY_URL).href);
         await access(source.icon);
-        if (source.iconDark) {
-            assert.ok(source.iconDark.endsWith('.svg'), `${source.iconDark} must be an svg`);
-            assert.equal(registry.get(source.url).iconDark, new URL(source.iconDark, REGISTRY_URL).href);
-            await access(source.iconDark);
-        }
+        assert.ok(source.iconDark?.endsWith('.svg'), `${source.name} needs an svg iconDark`);
+        assert.equal(registry.get(source.url).iconDark, new URL(source.iconDark, REGISTRY_URL).href);
+        await access(source.iconDark);
     }
 
     for (const source of RSS_SOURCES) {

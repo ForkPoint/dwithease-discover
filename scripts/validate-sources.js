@@ -39,12 +39,12 @@ try {
             throw new TypeError(`Source icon must be an SVG image: ${source.icon}`);
         }
         await access(resolve(dirname(registryPath), source.icon));
-        if (source.iconDark) {
-            if (!source.iconDark.endsWith('.svg')) {
-                throw new TypeError(`Source dark icon must be an SVG image: ${source.iconDark}`);
-            }
-            await access(resolve(dirname(registryPath), source.iconDark));
+        // Every source needs a dark icon that reads on the dark card. It may be the same file as
+        // the light icon when that logo already has its own background or bright colours.
+        if (typeof source.iconDark !== 'string' || !source.iconDark.endsWith('.svg')) {
+            throw new TypeError(`Source dark icon must be an SVG image: ${source.name}`);
         }
+        await access(resolve(dirname(registryPath), source.iconDark));
     }
 
     console.log(`${basename(registryPath)}: valid`);

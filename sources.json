@@ -3,27 +3,32 @@
     {
       "name": "Agentic Storefront",
       "url": "https://agenticstorefront.com/categories/agentic-commerce/",
-      "icon": "assets/sources/agentic-storefront.svg"
+      "icon": "assets/sources/agentic-storefront.svg",
+      "iconDark": "assets/sources/agentic-storefront.svg"
     },
     {
       "name": "Agentic Storefront Audit",
       "url": "https://audit.agenticstorefront.com/",
-      "icon": "assets/sources/agentic-storefront-audit.svg"
+      "icon": "assets/sources/agentic-storefront-audit.svg",
+      "iconDark": "assets/sources/agentic-storefront-audit.svg"
     },
     {
       "name": "CatalogSpark",
       "url": "https://catalogspark.com/",
-      "icon": "assets/sources/catalogspark.svg"
+      "icon": "assets/sources/catalogspark.svg",
+      "iconDark": "assets/sources/catalogspark-dark.svg"
     },
     {
       "name": "Salesforce Developers Blog",
       "url": "https://developer.salesforce.com/blogs/feed",
-      "icon": "assets/sources/salesforce.svg"
+      "icon": "assets/sources/salesforce.svg",
+      "iconDark": "assets/sources/salesforce.svg"
     },
     {
       "name": "ForkPoint",
       "url": "https://forkpoint.com/articles/",
-      "icon": "assets/sources/forkpoint.svg"
+      "icon": "assets/sources/forkpoint.svg",
+      "iconDark": "assets/sources/forkpoint.svg"
     },
     {
       "name": "PWA Kit Releases",
@@ -40,32 +45,38 @@
     {
       "name": "RetailPace",
       "url": "https://retailpace.com/",
-      "icon": "assets/sources/retailpace.svg"
+      "icon": "assets/sources/retailpace.svg",
+      "iconDark": "assets/sources/retailpace-dark.svg"
     },
     {
       "name": "Rhino Inquisitor",
       "url": "https://rhino-inquisitor.com/archive/",
-      "icon": "assets/sources/rhino-inquisitor.svg"
+      "icon": "assets/sources/rhino-inquisitor.svg",
+      "iconDark": "assets/sources/rhino-inquisitor.svg"
     },
     {
       "name": "Digital Commerce 360",
       "url": "https://www.digitalcommerce360.com/topic/technology/",
-      "icon": "assets/sources/digital-commerce-360.svg"
+      "icon": "assets/sources/digital-commerce-360.svg",
+      "iconDark": "assets/sources/digital-commerce-360.svg"
     },
     {
       "name": "Salesforce Commerce Blog",
       "url": "https://www.salesforce.com/blog/category/ecommerce/",
-      "icon": "assets/sources/salesforce.svg"
+      "icon": "assets/sources/salesforce.svg",
+      "iconDark": "assets/sources/salesforce.svg"
     },
     {
       "name": "Salesforce News",
       "url": "https://www.salesforce.com/news/topics/commerce/",
-      "icon": "assets/sources/salesforce.svg"
+      "icon": "assets/sources/salesforce.svg",
+      "iconDark": "assets/sources/salesforce.svg"
     },
     {
       "name": "Salesforce Ben",
       "url": "https://www.salesforceben.com/category/commerce/",
-      "icon": "assets/sources/salesforce-ben.svg"
+      "icon": "assets/sources/salesforce-ben.svg",
+      "iconDark": "assets/sources/salesforce-ben.svg"
     },
     {
       "name": "Storefront Next Releases",
@@ -100,12 +111,14 @@
     {
       "name": "Practical Ecommerce",
       "url": "https://www.practicalecommerce.com/",
-      "icon": "assets/sources/practical-ecommerce.svg"
+      "icon": "assets/sources/practical-ecommerce.svg",
+      "iconDark": "assets/sources/practical-ecommerce.svg"
     },
     {
       "name": "Baymard Institute",
       "url": "https://baymard.com/blog",
-      "icon": "assets/sources/baymard.svg"
+      "icon": "assets/sources/baymard.svg",
+      "iconDark": "assets/sources/baymard-dark.svg"
     },
     {
       "name": "Payments Dive",
@@ -116,17 +129,20 @@
     {
       "name": "Google Search Central",
       "url": "https://developers.google.com/search/blog",
-      "icon": "assets/sources/google-search-central.svg"
+      "icon": "assets/sources/google-search-central.svg",
+      "iconDark": "assets/sources/google-search-central.svg"
     },
     {
       "name": "Constructor",
       "url": "https://constructor.com/blog",
-      "icon": "assets/sources/constructor.svg"
+      "icon": "assets/sources/constructor.svg",
+      "iconDark": "assets/sources/constructor.svg"
     },
     {
       "name": "PaymentsJournal",
       "url": "https://www.paymentsjournal.com/",
-      "icon": "assets/sources/paymentsjournal.svg"
+      "icon": "assets/sources/paymentsjournal.svg",
+      "iconDark": "assets/sources/paymentsjournal.svg"
     },
     {
       "name": "Next.js",
@@ -137,42 +153,50 @@
     {
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/",
-      "icon": "assets/sources/cloudflare.svg"
+      "icon": "assets/sources/cloudflare.svg",
+      "iconDark": "assets/sources/cloudflare.svg"
     },
     {
       "name": "Search Engine Journal",
       "url": "https://www.searchenginejournal.com/",
-      "icon": "assets/sources/search-engine-journal.svg"
+      "icon": "assets/sources/search-engine-journal.svg",
+      "iconDark": "assets/sources/search-engine-journal.svg"
     },
     {
       "name": "Retail Technology Innovation Hub",
       "url": "https://retailtechinnovationhub.com/",
-      "icon": "assets/sources/retail-technology-innovation-hub.svg"
+      "icon": "assets/sources/retail-technology-innovation-hub.svg",
+      "iconDark": "assets/sources/retail-technology-innovation-hub.svg"
     },
     {
       "name": "ChannelX",
       "url": "https://channelx.world/",
-      "icon": "assets/sources/channelx.svg"
+      "icon": "assets/sources/channelx.svg",
+      "iconDark": "assets/sources/channelx.svg"
     },
     {
       "name": "Web Performance Calendar",
       "url": "https://calendar.perfplanet.com/",
-      "icon": "assets/sources/web-performance-calendar.svg"
+      "icon": "assets/sources/web-performance-calendar.svg",
+      "iconDark": "assets/sources/web-performance-calendar.svg"
     },
     {
       "name": "Smashing Magazine",
       "url": "https://www.smashingmagazine.com/",
-      "icon": "assets/sources/smashing-magazine.svg"
+      "icon": "assets/sources/smashing-magazine.svg",
+      "iconDark": "assets/sources/smashing-magazine.svg"
     },
     {
       "name": "WebKit",
       "url": "https://webkit.org/blog/",
-      "icon": "assets/sources/webkit.svg"
+      "icon": "assets/sources/webkit.svg",
+      "iconDark": "assets/sources/webkit.svg"
     },
     {
       "name": "Salesforce IdeaExchange",
       "url": "https://ideas.salesforce.com/",
-      "icon": "assets/sources/salesforce.svg"
+      "icon": "assets/sources/salesforce.svg",
+      "iconDark": "assets/sources/salesforce.svg"
     }
   ]
 }
