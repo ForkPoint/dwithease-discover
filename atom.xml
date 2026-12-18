@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-17T14:52:19.635Z</updated>
+  <updated>2026-12-18T14:41:12.398Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -122,6 +122,51 @@
     <category term="pwa-kit"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#commerce-sdk-isomorphic-releases-commerce-sdk-isomorphic-v5-8-0</id>
+    <title>Commerce SDK Isomorphic v5.8.0</title>
+    <link href="https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases/tag/v5.8.0" rel="alternate"/>
+    <published>2026-11-06T14:40:20.000Z</published>
+    <updated>2026-11-06T14:40:20.000Z</updated>
+    <summary>API Versions API Name API Version ---------- ------------- shopper-login 1.51.0 shopper-availability 1.4.2 shopper-baskets 1.12.2 shopper-baskets 2.13.4 shopper-configurations 1.4.2 shopper-consents 1.2.2 shopper-context 1.1.4 shopper-customers 1.10.1 shopper-</summary>
+    <author>
+      <name>Commerce SDK Isomorphic Releases</name>
+      <uri>https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases</uri>
+    </author>
+    <category term="scapi"/>
+    <category term="release-notes"/>
+    <category term="sfcc"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#cloudflare-agents-aren-t-humans-but-they-kinda-are</id>
+    <title>Agents aren’t humans (but they kinda are)</title>
+    <link href="https://blog.cloudflare.com/trusted-agent-delegation/" rel="alternate"/>
+    <published>2026-11-05T17:03:04.000Z</published>
+    <updated>2026-11-05T17:03:04.000Z</updated>
+    <summary>AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this automated traffic.</summary>
+    <author>
+      <name>Cloudflare</name>
+      <uri>https://blog.cloudflare.com/</uri>
+    </author>
+    <category term="agentic-commerce"/>
+    <category term="bots"/>
+    <category term="cdn"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#cloudflare-see-the-agents-set-the-terms-new-visibility-and-control-for-personal-agents</id>
+    <title>See the agents, set the terms: New visibility and control for personal agents</title>
+    <link href="https://blog.cloudflare.com/personal-agents-visibility-control/" rel="alternate"/>
+    <published>2026-11-04T14:00:00.000Z</published>
+    <updated>2026-11-04T14:00:00.000Z</updated>
+    <summary>Personal AI agents have changed how users interact with the web, blurring the lines between automated and human traffic. Learn how Cloudflare gives site owners visibility and control to manage personal agent access.</summary>
+    <author>
+      <name>Cloudflare</name>
+      <uri>https://blog.cloudflare.com/</uri>
+    </author>
+    <category term="agentic-commerce"/>
+    <category term="bots"/>
+    <category term="cdn"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-bulk-catalog-surgery-changing-slicing-and-variation-media-in-sfcc</id>

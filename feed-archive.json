@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-17T14:52:19.635Z",
+  "updatedAt": "2026-12-18T14:41:12.398Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -202,6 +202,69 @@
         "pwa-kit",
         "release-notes",
         "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "commerce-sdk-isomorphic-releases-commerce-sdk-isomorphic-v5-8-0",
+      "type": "article",
+      "title": "Commerce SDK Isomorphic v5.8.0",
+      "summary": "API Versions API Name API Version ---------- ------------- shopper-login 1.51.0 shopper-availability 1.4.2 shopper-baskets 1.12.2 shopper-baskets 2.13.4 shopper-configurations 1.4.2 shopper-consents 1.2.2 shopper-context 1.1.4 shopper-customers 1.10.1 shopper-",
+      "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases/tag/v5.8.0",
+      "source": {
+        "name": "Commerce SDK Isomorphic Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases",
+        "icon": "https://discover.dwithease.com/assets/sources/github.svg"
+      },
+      "publishedAt": "2026-11-06T14:40:20.000Z",
+      "tags": [
+        "scapi",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "cloudflare-agents-aren-t-humans-but-they-kinda-are",
+      "type": "article",
+      "title": "Agents aren’t humans (but they kinda are)",
+      "summary": "AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this automated traffic.",
+      "url": "https://blog.cloudflare.com/trusted-agent-delegation/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/cloudflare.svg"
+      },
+      "publishedAt": "2026-11-05T17:03:04.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "cloudflare-see-the-agents-set-the-terms-new-visibility-and-control-for-personal-agents",
+      "type": "article",
+      "title": "See the agents, set the terms: New visibility and control for personal agents",
+      "summary": "Personal AI agents have changed how users interact with the web, blurring the lines between automated and human traffic. Learn how Cloudflare gives site owners visibility and control to manage personal agent access.",
+      "url": "https://blog.cloudflare.com/personal-agents-visibility-control/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/cloudflare.svg"
+      },
+      "publishedAt": "2026-11-04T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
       ],
       "cta": {
         "label": "Read update"
