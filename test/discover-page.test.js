@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 
 import {
+    applyTheme,
+    darkIconMedia,
     estimateReadingTime,
     generateMarkdownReadingList,
     generateOpml,
@@ -250,6 +252,29 @@ test('renders dual icon picture elements when iconDark is configured', async () 
     const darkSource = icon.parentElement.querySelector('source[media*="prefers-color-scheme: dark"]');
     assert.ok(darkSource);
     assert.equal(darkSource.getAttribute('srcset'), 'https://discover.example/assets/sources/example-dark.svg');
+});
+
+test('dark source icons follow the site theme switch, not only the OS colour scheme', () => {
+    assert.equal(darkIconMedia('dark'), 'all');
+    assert.equal(darkIconMedia('light'), 'not all');
+    assert.equal(darkIconMedia('system'), '(prefers-color-scheme: dark)');
+
+    const { document } = parseHTML(`
+        <html><body>
+            <picture class="source-icon-frame">
+                <source srcset="assets/sources/example-dark.svg" media="(prefers-color-scheme: dark)">
+                <img class="source-icon" src="assets/sources/example.svg" data-has-dual-icon="true">
+            </picture>
+        </body></html>
+    `);
+    const darkSource = document.querySelector('.source-icon-frame source');
+
+    applyTheme('dark', document);
+    assert.equal(darkSource.getAttribute('media'), 'all');
+    applyTheme('light', document);
+    assert.equal(darkSource.getAttribute('media'), 'not all');
+    applyTheme('system', document);
+    assert.equal(darkSource.getAttribute('media'), '(prefers-color-scheme: dark)');
 });
 
 test('keeps feed text when the source registry fails', async () => {

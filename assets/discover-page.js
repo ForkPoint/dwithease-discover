@@ -177,6 +177,18 @@ export function setThemePreference(theme, document) {
     applyTheme(theme, document);
 }
 
+// Media query for the dark icon <source> of a dual-icon source. It follows the site's theme
+// switch when one is chosen, and the OS colour scheme otherwise.
+export function darkIconMedia(theme) {
+    if (theme === 'dark') return 'all';
+    if (theme === 'light') return 'not all';
+    return '(prefers-color-scheme: dark)';
+}
+
+function currentTheme(doc) {
+    return doc?.documentElement?.getAttribute('data-theme') ?? 'system';
+}
+
 export function applyTheme(theme, doc = typeof document !== 'undefined' ? document : null) {
     if (!doc || !doc.documentElement) return;
     const root = doc.documentElement;
@@ -209,6 +221,10 @@ export function applyTheme(theme, doc = typeof document !== 'undefined' ? docume
         if (img) {
             img.src = logoSrc;
         }
+    }
+
+    for (const darkSource of doc.querySelectorAll('.source-icon-frame source')) {
+        darkSource.setAttribute('media', darkIconMedia(theme));
     }
 
     const themeColorMetas = doc.querySelectorAll('meta[name="theme-color"]');
@@ -693,7 +709,7 @@ function sourceIcon(document, source, sources) {
         image.dataset.hasDualIcon = 'true';
         const darkSource = node(document, 'source');
         darkSource.setAttribute('srcset', sourceData.iconDark);
-        darkSource.setAttribute('media', '(prefers-color-scheme: dark)');
+        darkSource.setAttribute('media', darkIconMedia(currentTheme(document)));
         frame.append(darkSource);
     }
     frame.append(image);
@@ -709,18 +725,18 @@ function applySourceIcons(root, sources) {
         if (sourceData.iconDark && sourceData.iconDark.endsWith('.svg')) {
             image.dataset.hasDualIcon = 'true';
             if (parent && parent.tagName.toLowerCase() === 'picture') {
-                let darkSource = parent.querySelector('source[media*="prefers-color-scheme: dark"]');
+                let darkSource = parent.querySelector('source');
                 if (!darkSource) {
                     darkSource = image.ownerDocument.createElement('source');
-                    darkSource.setAttribute('media', '(prefers-color-scheme: dark)');
                     parent.prepend(darkSource);
                 }
+                darkSource.setAttribute('media', darkIconMedia(currentTheme(image.ownerDocument)));
                 darkSource.setAttribute('srcset', sourceData.iconDark);
             }
         } else {
             delete image.dataset.hasDualIcon;
             if (parent && parent.tagName.toLowerCase() === 'picture') {
-                const darkSource = parent.querySelector('source[media*="prefers-color-scheme: dark"]');
+                const darkSource = parent.querySelector('source');
                 if (darkSource) darkSource.remove();
             }
         }
