@@ -35,9 +35,10 @@ const PROMOTION = {
 };
 
 test('selects the live feed unless the query asks for the dev feed', () => {
-    assert.equal(selectFeedName(''), 'live');
+    assert.equal(selectFeedName(''), 'archive');
     assert.equal(selectFeedName('?feed=dev'), 'dev');
-    assert.equal(selectFeedName('?feed=other'), 'live');
+    assert.equal(selectFeedName('?feed=live'), 'live');
+    assert.equal(selectFeedName('?feed=other'), 'archive');
 });
 
 test('builds the catalog with schema-valid offsets and sorted editorial items', () => {

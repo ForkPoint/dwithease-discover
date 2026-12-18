@@ -5,7 +5,8 @@ DWithEase Discover is the DWithEase news engine for ecommerce and Salesforce B2C
 ## Public links
 
 - [Discover](https://discover.dwithease.com/)
-- [Live feed](https://discover.dwithease.com/feed-live.json)
+- [Live feed](https://discover.dwithease.com/feed-live.json): the last 60 days, read by the extension
+- [Archive feed](https://discover.dwithease.com/feed-archive.json): every published item, shown on the Discover site
 - [Development feed](https://discover.dwithease.com/feed-dev.json)
 - [RSS 2.0 feed](https://discover.dwithease.com/rss.xml)
 - [Atom 1.0 feed](https://discover.dwithease.com/atom.xml)
@@ -45,7 +46,9 @@ npm run validate:feed -- feed-live.json feed-dev.json
 
 ### Publishing schedule
 
-`feed-dev.json` acts as the publish queue. Every weekday at 08:00 UTC, the `Publish queued feed items` workflow moves the 2 oldest unpublished editorial items to `feed-live.json`, regenerates `rss.xml` and `atom.xml`, commits to `main`, and deploys the site. That is about 10 items a week, which matches the roughly 1 to 2 good posts a day the sources produce. The extension keeps only 20 items, so more than about 10 a week would push items out before weekly readers see them.
+`feed-dev.json` acts as the publish queue. Every weekday at 08:00 UTC, the `Publish queued feed items` workflow moves the 3 oldest unpublished editorial items to `feed-archive.json`, rebuilds `feed-live.json` from the archive's last 60 days, regenerates `rss.xml` and `atom.xml` from the archive, commits to `main`, and deploys the site. That is about 15 items a week, which clears the backlog before queued items pass the 60-day limit. On days with nothing to publish, the run still drops items that have aged out of `feed-live.json`.
+
+`feed-archive.json` is the record of everything published, so an item that ages out of `feed-live.json` is never published again. The Discover site shows the archive by default. Add `?feed=live` to see what the extension receives, or `?feed=dev` to see the queue.
 
 If the push fails because `main` moved, the job rebuilds the batch from the newest `main` and tries again, up to 3 times. When any scheduled job (harvest, publish, or deploy) fails, it opens an `Automation failed: <workflow>` issue, or comments on the open one.
 

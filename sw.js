@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dwithease-discover-v1';
+const CACHE_NAME = 'dwithease-discover-v2';
 
 const STATIC_ASSETS = [
     './',

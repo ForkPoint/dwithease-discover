@@ -74,4 +74,4 @@ This file records the inputs for `feed-dev.json`.
 - 4 promotion items.
 - 51 items in total.
 
-`feed-live.json` contains the curated production feed with verified editorial items and active storefront tool promotions.
+`feed-archive.json` contains every published editorial item and the storefront tool promotions. `feed-live.json` holds the same promotions and the editorial items from the last 60 days. The publish job rebuilds it from the archive.

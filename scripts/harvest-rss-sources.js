@@ -727,7 +727,7 @@ export async function runHarvestCli(
     const directory = dirname(candidatesPath);
     const existingData = await readJson(candidatesPath, { candidates: [] });
     const knownUrls = new Set();
-    for (const feedFile of ['feed-dev.json', 'feed-live.json']) {
+    for (const feedFile of ['feed-dev.json', 'feed-live.json', 'feed-archive.json']) {
         const feed = await readJson(join(directory, feedFile), { items: [] });
         (feed.items || []).forEach((item) => knownUrls.add(item.url));
     }

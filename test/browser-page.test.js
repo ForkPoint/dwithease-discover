@@ -159,7 +159,7 @@ async function openDiscoverPage(context) {
     });
     context.after(() => browserContext.close());
     const page = await browserContext.newPage();
-    await page.route('**/feed-live.json', (route) => route.fulfill({
+    await page.route('**/feed-archive.json', (route) => route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify(TEST_FEED),
@@ -250,7 +250,7 @@ test('alternates dual icons and provides high-contrast tiles for single icons un
             },
         ],
     };
-    await page.route('**/feed-live.json', (route) => route.fulfill({
+    await page.route('**/feed-archive.json', (route) => route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify(testFeed),
@@ -309,7 +309,7 @@ test('renders feed text before a delayed source registry', async (context) => {
     let releaseSourceRoute;
     const sourceRoute = new Promise((resolveRoute) => { releaseSourceRoute = resolveRoute; });
 
-    await page.route('**/feed-live.json', (route) => route.fulfill({
+    await page.route('**/feed-archive.json', (route) => route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify(TEST_FEED),
@@ -513,7 +513,7 @@ test('renders filter pills, view toggles, and search input with high contrast un
     });
     context.after(() => browserContext.close());
     const page = await browserContext.newPage();
-    await page.route('**/feed-live.json', (route) => route.fulfill({
+    await page.route('**/feed-archive.json', (route) => route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
@@ -596,7 +596,7 @@ test('clicking filter pills in the browser visually hides non-matching cards', a
     });
     context.after(() => browserContext.close());
     const page = await browserContext.newPage();
-    await page.route('**/feed-live.json', (route) => route.fulfill({
+    await page.route('**/feed-archive.json', (route) => route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({

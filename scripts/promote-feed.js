@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { FeedSchema } from './feed-schema.ts';
 import { generateAtom, generateRss } from './write-syndication.ts';
@@ -20,6 +21,31 @@ export function selectBatch(items, limit = Infinity) {
     return [...items]
         .sort((a, b) => new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime())
         .slice(0, limit);
+}
+
+// The extension hides editorial items older than this, so the live feed drops them too.
+// feed-archive.json keeps every published item for the Discover site and RSS/Atom.
+export const LIVE_WINDOW_DAYS = 60;
+
+export function liveWindow(archiveFeed, now = Date.now()) {
+    const cutoff = now - LIVE_WINDOW_DAYS * 86_400_000;
+    return {
+        ...archiveFeed,
+        items: archiveFeed.items.filter((item) => item.type === 'promotion' || Date.parse(item.publishedAt) >= cutoff),
+    };
+}
+
+function sameItems(left, right) {
+    return JSON.stringify(left.items) === JSON.stringify(right.items);
+}
+
+async function readJsonOr(path, fallback) {
+    try {
+        return JSON.parse(await readFile(path, 'utf8'));
+    } catch (error) {
+        if (error.code === 'ENOENT') return fallback;
+        throw error;
+    }
 }
 
 export function mergeAndSortFeed(liveFeed, newItems, timestamp = new Date().toISOString()) {
@@ -56,9 +82,10 @@ export function mergeAndSortFeed(liveFeed, newItems, timestamp = new Date().toIS
     };
 }
 
-export async function runPromoteCli(args = process.argv.slice(2), { stdout = process.stdout } = {}) {
+export async function runPromoteCli(args = process.argv.slice(2), { stdout = process.stdout, now = Date.now() } = {}) {
     let fromPath = 'feed-dev.json';
     let toPath = 'feed-live.json';
+    let archivePath = null;
     let rssPath = 'rss.xml';
     let atomPath = 'atom.xml';
     let itemId = null;
@@ -69,6 +96,7 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--from' && args[i + 1]) fromPath = args[++i];
         else if (args[i] === '--to' && args[i + 1]) toPath = args[++i];
+        else if (args[i] === '--archive' && args[i + 1]) archivePath = args[++i];
         else if (args[i] === '--rss' && args[i + 1]) rssPath = args[++i];
         else if (args[i] === '--atom' && args[i + 1]) atomPath = args[++i];
         else if (args[i] === '--item' && args[i + 1]) itemId = args[++i];
@@ -76,6 +104,7 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
         else if (args[i] === '--dry-run') dryRun = true;
         else if (args[i] === '--list') listOnly = true;
     }
+    archivePath ??= join(dirname(toPath), 'feed-archive.json');
 
     if (!(limit === Infinity || (Number.isInteger(limit) && limit > 0))) {
         throw new Error('--limit must be a positive integer');
@@ -83,8 +112,10 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
 
     const devFeed = JSON.parse(await readFile(fromPath, 'utf8'));
     const liveFeed = JSON.parse(await readFile(toPath, 'utf8'));
+    // The archive is the record of everything published. Before it exists, the live feed is that record.
+    const archiveFeed = await readJsonOr(archivePath, liveFeed);
 
-    const promotable = getPromotableItems(devFeed, liveFeed);
+    const promotable = getPromotableItems(devFeed, archiveFeed);
 
     if (listOnly) {
         stdout.write(`Found ${promotable.length} promotable editorial item(s) in ${fromPath}:\n\n`);
@@ -109,6 +140,13 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
 
     if (itemsToPromote.length === 0) {
         stdout.write(`No new items to promote from ${fromPath} to ${toPath}.\n`);
+        // Items still age out of the live window on days with nothing to publish.
+        const trimmed = liveWindow(archiveFeed, now);
+        if (!dryRun && !sameItems(trimmed, liveFeed)) {
+            const timestamp = new Date(now).toISOString();
+            await writeFeeds({ ...trimmed, updatedAt: timestamp }, { ...archiveFeed, updatedAt: timestamp });
+            stdout.write(`✓ Dropped items older than ${LIVE_WINDOW_DAYS} days from ${toPath}.\n`);
+        }
         return;
     }
 
@@ -122,20 +160,22 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
         return;
     }
 
-    const { feed: updatedFeed, addedCount } = mergeAndSortFeed(liveFeed, itemsToPromote);
-    updatedFeed.items = updatedFeed.items.map(withSourceIcon);
-    FeedSchema.parse(updatedFeed);
+    const { feed: updatedArchive, addedCount } = mergeAndSortFeed(archiveFeed, itemsToPromote, new Date(now).toISOString());
+    updatedArchive.items = updatedArchive.items.map(withSourceIcon);
+    FeedSchema.parse(updatedArchive);
+    await writeFeeds(liveWindow(updatedArchive, now), updatedArchive);
 
-    await writeFile(toPath, `${JSON.stringify(updatedFeed, null, 2)}\n`);
-
-    // Synchronize RSS and Atom feeds
-    const rssContent = generateRss(updatedFeed);
-    const atomContent = generateAtom(updatedFeed);
-    await writeFile(rssPath, rssContent);
-    await writeFile(atomPath, atomContent);
-
-    stdout.write(`\n✓ Successfully promoted ${addedCount} item(s) to ${toPath}.\n`);
+    stdout.write(`\n✓ Successfully promoted ${addedCount} item(s) to ${toPath} and ${archivePath}.\n`);
     stdout.write(`✓ Synchronized ${rssPath} and ${atomPath}.\n`);
+
+    async function writeFeeds(live, archive) {
+        FeedSchema.parse(live);
+        await writeFile(toPath, `${JSON.stringify(live, null, 2)}\n`);
+        await writeFile(archivePath, `${JSON.stringify(archive, null, 2)}\n`);
+        // RSS and Atom readers get the full archive, like the Discover site.
+        await writeFile(rssPath, generateRss(archive));
+        await writeFile(atomPath, generateAtom(archive));
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

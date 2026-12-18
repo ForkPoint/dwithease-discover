@@ -38,10 +38,21 @@ const document = {
             get: {
                 operationId: 'getLiveDiscoverFeed',
                 summary: 'Get the live Discover feed',
-                description: 'Returns approved editorial items and active or scheduled product promotions.',
+                description: 'Returns approved editorial items from the last 60 days and active or scheduled product promotions. Discover clients such as the browser extension read this feed.',
                 tags: ['Feeds'],
                 responses: {
                     '200': feedResponse('The public Discover feed.'),
+                },
+            },
+        },
+        '/feed-archive.json': {
+            get: {
+                operationId: 'getArchiveDiscoverFeed',
+                summary: 'Get the Discover archive feed',
+                description: 'Returns every published editorial item, whatever its age, and the same promotions as the live feed. The Discover site and the RSS and Atom feeds use it.',
+                tags: ['Feeds'],
+                responses: {
+                    '200': feedResponse('Every published Discover item.'),
                 },
             },
         },

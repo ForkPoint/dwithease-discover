@@ -6,7 +6,7 @@ import { buildSourceRegistry } from '../assets/feed-model.js';
 const [registryPath = 'sources.json', ...requestedFeedPaths] = process.argv.slice(2);
 const feedPaths = requestedFeedPaths.length
     ? requestedFeedPaths
-    : ['feed-live.json', 'feed-dev.json'];
+    : ['feed-live.json', 'feed-archive.json', 'feed-dev.json'];
 const pageUrl = 'https://discover.dwithease.com/';
 
 try {

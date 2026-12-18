@@ -170,8 +170,11 @@ export function buildSourceRegistry(raw, registryUrl, pageUrl = registryUrl) {
     return sources;
 }
 
+// The site shows the full archive by default. ?feed=live shows what the extension receives,
+// and ?feed=dev shows the publish queue.
 export function selectFeedName(search = '') {
-    return new URLSearchParams(search).get('feed') === 'dev' ? 'dev' : 'live';
+    const name = new URLSearchParams(search).get('feed');
+    return name === 'dev' || name === 'live' ? name : 'archive';
 }
 
 export function buildCatalog(raw, now = Date.now()) {

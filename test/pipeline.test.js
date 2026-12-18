@@ -104,3 +104,84 @@ test('harvest, curate, and publish move only reviewed SFCC items to the live fee
         await rm(dir, { recursive: true, force: true });
     }
 });
+
+test('the live feed keeps the last 60 days of the archive, and publishing never repeats archived items', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'discover-window-'));
+    try {
+        const paths = {
+            dev: join(dir, 'feed-dev.json'),
+            live: join(dir, 'feed-live.json'),
+            archive: join(dir, 'feed-archive.json'),
+            rss: join(dir, 'rss.xml'),
+            atom: join(dir, 'atom.xml'),
+        };
+        const now = Date.parse('2026-12-18T12:00:00Z');
+        const item = (slug, days) => ({
+            id: slug,
+            type: 'article',
+            title: `Post ${slug}`,
+            summary: `Summary for ${slug}.`,
+            url: `https://example.com/${slug}`,
+            source: { name: 'Example', url: 'https://example.com/' },
+            publishedAt: new Date(now - days * 86_400_000).toISOString(),
+            tags: ['sfcc'],
+            cta: { label: 'Read update' },
+        });
+        const old = item('old', 90);
+        const fresh = item('fresh', 10);
+        const queued = item('queued', 5);
+        // Before the archive exists, the live feed is the record of what was published.
+        await writeFile(paths.live, JSON.stringify({ locale: 'en', updatedAt: '2026-12-01T00:00:00Z', items: [old, fresh] }));
+        await writeFile(paths.dev, JSON.stringify({ locale: 'en', updatedAt: '2026-12-01T00:00:00Z', items: [old, fresh, queued] }));
+
+        const publish = () => runPromoteCli(
+            ['--from', paths.dev, '--to', paths.live, '--rss', paths.rss, '--atom', paths.atom, '--limit', '3'],
+            { stdout: quiet, now },
+        );
+        await publish();
+
+        const archive = await readJson(paths.archive);
+        const live = await readJson(paths.live);
+        assert.deepEqual(archive.items.map(({ id }) => id), ['queued', 'fresh', 'old']);
+        assert.deepEqual(live.items.map(({ id }) => id), ['queued', 'fresh']);
+        assert.match(await readFile(paths.rss, 'utf8'), /Post old/);
+
+        // The old item left the live feed but stays in the archive, so it is not published again.
+        await publish();
+        assert.deepEqual((await readJson(paths.archive)).items.map(({ id }) => id), ['queued', 'fresh', 'old']);
+    } finally {
+        await rm(dir, { recursive: true, force: true });
+    }
+});
+
+test('a run with nothing to publish still drops items that aged out of the live window', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'discover-age-'));
+    try {
+        const now = Date.parse('2026-12-18T12:00:00Z');
+        const post = {
+            id: 'aging',
+            type: 'article',
+            title: 'Aging post',
+            summary: 'A post that ages out.',
+            url: 'https://example.com/aging',
+            source: { name: 'Example', url: 'https://example.com/' },
+            publishedAt: new Date(now - 61 * 86_400_000).toISOString(),
+            tags: ['sfcc'],
+            cta: { label: 'Read update' },
+        };
+        const feed = { locale: 'en', updatedAt: '2026-12-01T00:00:00Z', items: [post] };
+        for (const name of ['feed-dev.json', 'feed-live.json', 'feed-archive.json']) {
+            await writeFile(join(dir, name), JSON.stringify(feed));
+        }
+
+        await runPromoteCli(
+            ['--from', join(dir, 'feed-dev.json'), '--to', join(dir, 'feed-live.json'), '--rss', join(dir, 'rss.xml'), '--atom', join(dir, 'atom.xml')],
+            { stdout: quiet, now },
+        );
+
+        assert.equal((await readJson(join(dir, 'feed-live.json'))).items.length, 0);
+        assert.equal((await readJson(join(dir, 'feed-archive.json'))).items.length, 1);
+    } finally {
+        await rm(dir, { recursive: true, force: true });
+    }
+});

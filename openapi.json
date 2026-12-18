@@ -16,13 +16,35 @@
       "get": {
         "operationId": "getLiveDiscoverFeed",
         "summary": "Get the live Discover feed",
-        "description": "Returns approved editorial items and active or scheduled product promotions.",
+        "description": "Returns approved editorial items from the last 60 days and active or scheduled product promotions. Discover clients such as the browser extension read this feed.",
         "tags": [
           "Feeds"
         ],
         "responses": {
           "200": {
             "description": "The public Discover feed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoverFeed"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed-archive.json": {
+      "get": {
+        "operationId": "getArchiveDiscoverFeed",
+        "summary": "Get the Discover archive feed",
+        "description": "Returns every published editorial item, whatever its age, and the same promotions as the live feed. The Discover site and the RSS and Atom feeds use it.",
+        "tags": [
+          "Feeds"
+        ],
+        "responses": {
+          "200": {
+            "description": "Every published Discover item.",
             "content": {
               "application/json": {
                 "schema": {

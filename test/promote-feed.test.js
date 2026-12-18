@@ -184,11 +184,11 @@ test('runPromoteCli --limit publishes only one batch per run', async () => {
     await writeFile(toPath, JSON.stringify(live));
 
     const args = ['--from', fromPath, '--to', toPath, '--rss', rssPath, '--atom', atomPath, '--limit', '2'];
-    await runPromoteCli(args, { stdout: { write() {} } });
+    await runPromoteCli(args, { stdout: { write() {} }, now: Date.parse('2026-10-05T00:00:00Z') });
     let published = JSON.parse(await readFile(toPath, 'utf8'));
     assert.deepEqual(published.items.map(({ id }) => id), ['second', 'first']);
 
-    await runPromoteCli(args, { stdout: { write() {} } });
+    await runPromoteCli(args, { stdout: { write() {} }, now: Date.parse('2026-10-05T00:00:00Z') });
     published = JSON.parse(await readFile(toPath, 'utf8'));
     assert.deepEqual(published.items.map(({ id }) => id), ['third', 'second', 'first']);
 });

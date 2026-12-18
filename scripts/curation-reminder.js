@@ -45,7 +45,7 @@ async function readJson(path, fallback) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const [candidatesPath = 'harvested-candidates.json', devPath = 'feed-dev.json', livePath = 'feed-live.json'] = process.argv.slice(2);
+    const [candidatesPath = 'harvested-candidates.json', devPath = 'feed-dev.json', livePath = 'feed-archive.json'] = process.argv.slice(2);
     process.stdout.write(reminderBody({
         candidates: (await readJson(candidatesPath, {})).candidates,
         devItems: (await readJson(devPath, {})).items,

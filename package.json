@@ -14,7 +14,7 @@
     "curate": "node scripts/curate.js",
     "curation:reminder": "node scripts/curation-reminder.js",
     "promote:feed": "node scripts/promote-feed.js",
-    "check": "npm run typecheck && npm test && npm run validate:feed -- feed-live.json feed-dev.json && npm run validate:sources && npm run validate:candidates -- harvested-candidates.json salesforce-ideas.json",
+    "check": "npm run typecheck && npm test && npm run validate:feed -- feed-live.json feed-archive.json feed-dev.json && npm run validate:sources && npm run validate:candidates -- harvested-candidates.json salesforce-ideas.json",
     "write:schema": "node scripts/write-json-schema.ts",
     "write:openapi": "node scripts/write-openapi.ts",
     "write:syndication": "node scripts/write-syndication.ts"
