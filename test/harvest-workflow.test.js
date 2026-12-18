@@ -29,11 +29,11 @@ test('grants the scheduled RSS sources harvest write access', async () => {
 });
 
 
-test('publishes two items every weekday and starts the deploy', async () => {
+test('publishes three items every weekday and starts the deploy', async () => {
     const workflow = parse(await readFile('.github/workflows/publish-feed.yml', 'utf8'));
 
     assert.deepEqual(workflow.on.schedule, [{ cron: '0 8 * * 1-5' }]);
-    assert.equal(workflow.env.PUBLISH_LIMIT, "${{ vars.FEED_PUBLISH_LIMIT || '2' }}");
+    assert.equal(workflow.env.PUBLISH_LIMIT, "${{ vars.FEED_PUBLISH_LIMIT || '3' }}");
     assert.ok(Object.hasOwn(workflow.on, 'workflow_dispatch'));
     assert.deepEqual(workflow.permissions, { contents: 'write', actions: 'write', issues: 'write' });
 

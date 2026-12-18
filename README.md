@@ -55,7 +55,7 @@ Stable PWA Kit releases and Storefront Next `x.y.0` releases skip review: the RS
 
 The extension keeps at most 20 Discover items and hides items whose `publishedAt` is older than 60 days. A delayed article still shows as unread, but an article older than 60 days never appears. `npm run curate -- --accept` warns when an article is older than 46 days.
 
-The workflow publishes 2 items per run. Set the `FEED_PUBLISH_LIMIT` repository variable to change this. To publish one batch locally:
+The workflow publishes 3 items per run. Set the `FEED_PUBLISH_LIMIT` repository variable to change this. To publish one batch locally:
 
 ```sh
 npm run promote:feed -- --limit 1

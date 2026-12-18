@@ -1,6 +1,6 @@
 name: Publish queued feed items
 
-# Releases two curated items from feed-dev.json to feed-live.json every weekday.
+# Releases three curated items from feed-dev.json to feed-live.json every weekday.
 # About 10 items a week matches what the sources produce and stays within the
 # 20 items the extension keeps, so weekly readers still see every item.
 on:
@@ -19,7 +19,7 @@ concurrency:
 
 env:
   # Override with the FEED_PUBLISH_LIMIT repository variable.
-  PUBLISH_LIMIT: ${{ vars.FEED_PUBLISH_LIMIT || '2' }}
+  PUBLISH_LIMIT: ${{ vars.FEED_PUBLISH_LIMIT || '3' }}
 
 jobs:
   publish:
