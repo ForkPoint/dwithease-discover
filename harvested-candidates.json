@@ -1,4 +1,128 @@
 {
-  "harvestedAt": "2026-12-18T10:25:59.587Z",
-  "candidates": []
+  "harvestedAt": "2026-12-19T12:41:18.189Z",
+  "candidates": [
+    {
+      "id": "web-performance-calendar-why-isn-t-web-performance-as-successful-as-seo-and-what-can-we-do-about-it",
+      "type": "article",
+      "title": "Why Isn’t Web Performance as Successful as SEO? And What Can We Do About It?",
+      "summary": "I’ve never been as worried about my field as I am now, and it’s not just because of AI. I think AI is only accelerating something that has been going on for years. Web performance is a fragile field that doesn’t easily win its place. I’ve been building website",
+      "url": "https://calendar.perfplanet.com/2026/why-web-performance-not-successful-as-seo-what-do-about-it/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-19T03:45:44.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-19T12:41:18.189Z"
+    },
+    {
+      "id": "practical-ecommerce-i-m-finally-quitting-meta-ads",
+      "type": "article",
+      "title": "I’m Finally Quitting Meta Ads",
+      "summary": "For years Meta was the platform to build a 7-figure business. All we had to do was buy ads.",
+      "url": "https://www.practicalecommerce.com/im-finally-quitting-meta-ads",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-18T14:42:47.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-19T12:41:18.189Z"
+    },
+    {
+      "id": "baymard-institute-the-roi-of-good-ux-revenue-savings-and-how-to-evaluate-the-investment",
+      "type": "article",
+      "title": "The ROI of Good UX: Revenue, Savings, and How to Evaluate the Investment",
+      "summary": "UX problems quietly drain revenue, yet UX often loses budget arguments. Discover how to build a defensible business case to prove financial return.",
+      "url": "https://baymard.com/blog/roi-of-good-ux",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-12-16T09:55:19.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-19T12:41:18.189Z"
+    },
+    {
+      "id": "retail-technology-innovation-hub-agentic-commerce-meets-made-to-order-how-printful-lets-sellers-crea",
+      "type": "news",
+      "title": "Agentic commerce meets made-to-order: how Printful lets sellers create products inside Shopify's AI assistant",
+      "summary": "Agentic commerce has mostly been described from the shopper's side of the screen. Retailers and marketplaces are racing to make their ranges visible to AI assistants, and the numbers explain why.Joybuy recently reported more than 1.3 million AI shopping querie",
+      "url": "https://retailtechinnovationhub.com/home/2026/12/18/agentic-commerce-meets-made-to-order-how-printful-lets-sellers-create-products-inside-shopifys-ai-assistant",
+      "source": {
+        "name": "Retail Technology Innovation Hub",
+        "url": "https://retailtechinnovationhub.com/"
+      },
+      "publishedAt": "2026-12-18T05:28:21.000Z",
+      "tags": [
+        "retail",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-18T13:15:15.744Z"
+    },
+    {
+      "id": "b2c-developer-tooling-releases-b2c-cli-2-18-0",
+      "type": "article",
+      "title": "B2C CLI 2.18.0",
+      "summary": "@salesforce/b2c-cli@2.18.0 Minor Changes - 899 d4489bd - --default-client (and the new \"default-client\": true dw.json setting) now signs you in with the built-in client wherever it's accepted (WebDAV, Account Manager, sandbox, SLAS Admin) while OCAPI and SCAPI",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.18.0",
+      "source": {
+        "name": "B2C Developer Tooling Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases"
+      },
+      "publishedAt": "2026-12-17T20:58:39.000Z",
+      "tags": [
+        "developer-tools",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-18T13:15:15.744Z"
+    },
+    {
+      "id": "baymard-institute-checkout-ux-playbook",
+      "type": "article",
+      "title": "Checkout UX Playbook",
+      "summary": "Get our comprehensive checkout UX playbook with actionable UX Standards to improve your checkout experience.",
+      "url": "https://baymard.com/lp/checkout-ux-playbook",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog"
+      },
+      "publishedAt": "2026-12-17T13:38:13.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-18T13:15:15.744Z"
+    }
+  ]
 }
