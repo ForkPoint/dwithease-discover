@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-18T14:41:12.398Z</updated>
+  <updated>2026-12-21T17:35:33.939Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -107,6 +107,50 @@
     </author>
     <category term="commerce"/>
     <category term="salesforce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#baymard-institute-progress-indicators-for-ui-ux-definition-ecommerce-best-practices</id>
+    <title>Progress Indicators for UI/UX: Definition &amp; Ecommerce Best Practices</title>
+    <link href="https://baymard.com/blog/progress-indicator-ui-ux" rel="alternate"/>
+    <published>2026-11-12T15:10:47.000Z</published>
+    <updated>2026-11-12T15:10:47.000Z</updated>
+    <summary>Research-backed best practices for steppers and loading states to keep shoppers oriented and moving toward purchase.</summary>
+    <author>
+      <name>Baymard Institute</name>
+      <uri>https://baymard.com/blog</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="ux"/>
+    <category term="research"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#storefront-next-releases-storefront-next-1-5-0-sdk-november-2026-template</id>
+    <title>Storefront Next 1.5.0 SDK / November 2026 template</title>
+    <link href="https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.11.0" rel="alternate"/>
+    <published>2026-11-11T22:31:22.000Z</published>
+    <updated>2026-11-11T22:31:22.000Z</updated>
+    <summary>@salesforce/storefront-next-dev 1.5.0 Patch Changes - Generate Page Designer PDP and PLP routes using configured SEO prefixes. Use --site-id to select a site and --cartridge-name to generate a separate cartridge. - Add a site-audit rule that identifies excessi</summary>
+    <author>
+      <name>Storefront Next Releases</name>
+      <uri>https://github.com/SalesforceCommerceCloud/storefront-next-template/releases</uri>
+    </author>
+    <category term="storefront-next"/>
+    <category term="release-notes"/>
+    <category term="sfcc"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#google-search-central-moving-to-a-cdn-without-overwhelming-your-origin-or-blocking-googlebot</id>
+    <title>Moving to a CDN without overwhelming your origin (or blocking Googlebot)</title>
+    <link href="https://developers.google.com/search/blog/2026/11/crawling-cdn" rel="alternate"/>
+    <published>2026-11-11T00:00:00.000Z</published>
+    <updated>2026-11-11T00:00:00.000Z</updated>
+    <summary>Deploying a Content Delivery Network (CDN) to distribute your site&apos;s assets across fast, globally distributed edge servers closer to users can be a major upgrade for any growing site: it lowers visitor latency and shields your origin server (the backend source</summary>
+    <author>
+      <name>Google Search Central</name>
+      <uri>https://developers.google.com/search/blog</uri>
+    </author>
+    <category term="seo"/>
+    <category term="ai-search"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#pwa-kit-releases-pwa-kit-v3-22-0</id>

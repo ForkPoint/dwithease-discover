@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-18T14:41:12.398Z",
+  "updatedAt": "2026-12-21T17:35:33.939Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -181,6 +181,68 @@
       "tags": [
         "commerce",
         "salesforce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "baymard-institute-progress-indicators-for-ui-ux-definition-ecommerce-best-practices",
+      "type": "article",
+      "title": "Progress Indicators for UI/UX: Definition & Ecommerce Best Practices",
+      "summary": "Research-backed best practices for steppers and loading states to keep shoppers oriented and moving toward purchase.",
+      "url": "https://baymard.com/blog/progress-indicator-ui-ux",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/baymard.svg"
+      },
+      "publishedAt": "2026-11-12T15:10:47.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "storefront-next-releases-storefront-next-1-5-0-sdk-november-2026-template",
+      "type": "article",
+      "title": "Storefront Next 1.5.0 SDK / November 2026 template",
+      "summary": "@salesforce/storefront-next-dev 1.5.0 Patch Changes - Generate Page Designer PDP and PLP routes using configured SEO prefixes. Use --site-id to select a site and --cartridge-name to generate a separate cartridge. - Add a site-audit rule that identifies excessi",
+      "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.11.0",
+      "source": {
+        "name": "Storefront Next Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/storefront-next-template/releases",
+        "icon": "https://discover.dwithease.com/assets/sources/github.svg"
+      },
+      "publishedAt": "2026-11-11T22:31:22.000Z",
+      "tags": [
+        "storefront-next",
+        "release-notes",
+        "sfcc"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "google-search-central-moving-to-a-cdn-without-overwhelming-your-origin-or-blocking-googlebot",
+      "type": "article",
+      "title": "Moving to a CDN without overwhelming your origin (or blocking Googlebot)",
+      "summary": "Deploying a Content Delivery Network (CDN) to distribute your site's assets across fast, globally distributed edge servers closer to users can be a major upgrade for any growing site: it lowers visitor latency and shields your origin server (the backend source",
+      "url": "https://developers.google.com/search/blog/2026/11/crawling-cdn",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/google-search-central.svg"
+      },
+      "publishedAt": "2026-11-11T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
       ],
       "cta": {
         "label": "Read update"

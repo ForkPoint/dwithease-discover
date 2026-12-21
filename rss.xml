@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:41:12 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 17:35:33 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -80,6 +80,38 @@
       <source url="https://www.salesforce.com/news/topics/commerce/">Salesforce News</source>
       <category>commerce</category>
       <category>salesforce</category>
+    </item>
+    <item>
+      <title>Progress Indicators for UI/UX: Definition &amp; Ecommerce Best Practices</title>
+      <link>https://baymard.com/blog/progress-indicator-ui-ux</link>
+      <guid isPermaLink="false">baymard-institute-progress-indicators-for-ui-ux-definition-ecommerce-best-practices</guid>
+      <pubDate>Thu, 12 Nov 2026 15:10:47 GMT</pubDate>
+      <description>Research-backed best practices for steppers and loading states to keep shoppers oriented and moving toward purchase.</description>
+      <source url="https://baymard.com/blog">Baymard Institute</source>
+      <category>ecommerce</category>
+      <category>ux</category>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Storefront Next 1.5.0 SDK / November 2026 template</title>
+      <link>https://github.com/SalesforceCommerceCloud/storefront-next-template/releases/tag/v2026.11.0</link>
+      <guid isPermaLink="false">storefront-next-releases-storefront-next-1-5-0-sdk-november-2026-template</guid>
+      <pubDate>Wed, 11 Nov 2026 22:31:22 GMT</pubDate>
+      <description>@salesforce/storefront-next-dev 1.5.0 Patch Changes - Generate Page Designer PDP and PLP routes using configured SEO prefixes. Use --site-id to select a site and --cartridge-name to generate a separate cartridge. - Add a site-audit rule that identifies excessi</description>
+      <source url="https://github.com/SalesforceCommerceCloud/storefront-next-template/releases">Storefront Next Releases</source>
+      <category>storefront-next</category>
+      <category>release-notes</category>
+      <category>sfcc</category>
+    </item>
+    <item>
+      <title>Moving to a CDN without overwhelming your origin (or blocking Googlebot)</title>
+      <link>https://developers.google.com/search/blog/2026/11/crawling-cdn</link>
+      <guid isPermaLink="false">google-search-central-moving-to-a-cdn-without-overwhelming-your-origin-or-blocking-googlebot</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Deploying a Content Delivery Network (CDN) to distribute your site&apos;s assets across fast, globally distributed edge servers closer to users can be a major upgrade for any growing site: it lowers visitor latency and shields your origin server (the backend source</description>
+      <source url="https://developers.google.com/search/blog">Google Search Central</source>
+      <category>seo</category>
+      <category>ai-search</category>
     </item>
     <item>
       <title>PWA Kit v3.22.0</title>
