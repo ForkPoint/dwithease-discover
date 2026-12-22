@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 17:35:33 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:34:26 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -52,6 +52,27 @@
       <category>ecommerce</category>
     </item>
     <item>
+      <title>Introducing Search for Agents</title>
+      <link>https://blog.cloudflare.com/search-for-agents/</link>
+      <guid isPermaLink="false">cloudflare-introducing-search-for-agents</guid>
+      <pubDate>Wed, 25 Nov 2026 14:00:00 GMT</pubDate>
+      <description>Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.</description>
+      <source url="https://blog.cloudflare.com/">Cloudflare</source>
+      <category>agentic-commerce</category>
+      <category>bots</category>
+      <category>cdn</category>
+    </item>
+    <item>
+      <title>Agentic Commerce Optimization: AI-Readable Catalogs</title>
+      <link>https://constructor.com/blog/agentic-commerce-optimization</link>
+      <guid isPermaLink="false">constructor-agentic-commerce-optimization-ai-readable-catalogs</guid>
+      <pubDate>Fri, 20 Nov 2026 21:06:24 GMT</pubDate>
+      <description>&lt;img src=&quot;https://constructor.com/hubfs/agentic-commerce-optimization@2x.webp&quot; alt=&quot;agentic commerce optimizat</description>
+      <source url="https://constructor.com/blog">Constructor</source>
+      <category>search</category>
+      <category>agentic-commerce</category>
+    </item>
+    <item>
       <title>Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales</title>
       <link>https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/</link>
       <guid isPermaLink="false">salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales</guid>
@@ -69,6 +90,16 @@
       <description>OpenAI is giving its artificial intelligence (AI) shopping agents a way to pay through retailers’ checkout systems, marking another shift in the ChatGPT maker’s evolving agentic commerce strategy. Launched Nov. 13 in partnership with American Express, Chase, M</description>
       <source url="https://www.digitalcommerce360.com/topic/technology/">Digital Commerce 360</source>
       <category>ecommerce</category>
+      <category>agentic-commerce</category>
+    </item>
+    <item>
+      <title>OpenAI Takes Another Step Toward Agent-Led Shopping</title>
+      <link>https://www.paymentsjournal.com/openai-takes-another-step-toward-agent-led-shopping/</link>
+      <guid isPermaLink="false">paymentsjournal-openai-takes-another-step-toward-agent-led-shopping</guid>
+      <pubDate>Mon, 16 Nov 2026 18:04:18 GMT</pubDate>
+      <description>OpenAI is jumping back into the agentic commerce race with ChatGPT Wallet, which allows its AI agents, known as “dots,” to make purchases on users’ behalf without exposing their payment card details to merchants or the agents themselves. The wallet is being bi</description>
+      <source url="https://www.paymentsjournal.com/">PaymentsJournal</source>
+      <category>payments</category>
       <category>agentic-commerce</category>
     </item>
     <item>

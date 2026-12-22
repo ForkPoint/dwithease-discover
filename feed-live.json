@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-21T17:35:33.939Z",
+  "updatedAt": "2026-12-22T15:34:26.707Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -127,6 +127,47 @@
       }
     },
     {
+      "id": "cloudflare-introducing-search-for-agents",
+      "type": "article",
+      "title": "Introducing Search for Agents",
+      "summary": "Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.",
+      "url": "https://blog.cloudflare.com/search-for-agents/",
+      "source": {
+        "name": "Cloudflare",
+        "url": "https://blog.cloudflare.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/cloudflare.svg"
+      },
+      "publishedAt": "2026-11-25T14:00:00.000Z",
+      "tags": [
+        "agentic-commerce",
+        "bots",
+        "cdn"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "constructor-agentic-commerce-optimization-ai-readable-catalogs",
+      "type": "article",
+      "title": "Agentic Commerce Optimization: AI-Readable Catalogs",
+      "summary": "<img src=\"https://constructor.com/hubfs/agentic-commerce-optimization@2x.webp\" alt=\"agentic commerce optimizat",
+      "url": "https://constructor.com/blog/agentic-commerce-optimization",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/constructor.svg"
+      },
+      "publishedAt": "2026-11-20T21:06:24.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales",
       "type": "news",
       "title": "Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales",
@@ -160,6 +201,26 @@
       "publishedAt": "2026-11-16T20:20:22.000Z",
       "tags": [
         "ecommerce",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "paymentsjournal-openai-takes-another-step-toward-agent-led-shopping",
+      "type": "news",
+      "title": "OpenAI Takes Another Step Toward Agent-Led Shopping",
+      "summary": "OpenAI is jumping back into the agentic commerce race with ChatGPT Wallet, which allows its AI agents, known as “dots,” to make purchases on users’ behalf without exposing their payment card details to merchants or the agents themselves. The wallet is being bi",
+      "url": "https://www.paymentsjournal.com/openai-takes-another-step-toward-agent-led-shopping/",
+      "source": {
+        "name": "PaymentsJournal",
+        "url": "https://www.paymentsjournal.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/paymentsjournal.svg"
+      },
+      "publishedAt": "2026-11-16T18:04:18.000Z",
+      "tags": [
+        "payments",
         "agentic-commerce"
       ],
       "cta": {

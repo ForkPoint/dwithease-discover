@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-21T17:35:33.939Z</updated>
+  <updated>2026-12-22T15:34:26.707Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -67,6 +67,35 @@
     <category term="ecommerce"/>
   </entry>
   <entry>
+    <id>https://discover.dwithease.com/#cloudflare-introducing-search-for-agents</id>
+    <title>Introducing Search for Agents</title>
+    <link href="https://blog.cloudflare.com/search-for-agents/" rel="alternate"/>
+    <published>2026-11-25T14:00:00.000Z</published>
+    <updated>2026-11-25T14:00:00.000Z</updated>
+    <summary>Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.</summary>
+    <author>
+      <name>Cloudflare</name>
+      <uri>https://blog.cloudflare.com/</uri>
+    </author>
+    <category term="agentic-commerce"/>
+    <category term="bots"/>
+    <category term="cdn"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#constructor-agentic-commerce-optimization-ai-readable-catalogs</id>
+    <title>Agentic Commerce Optimization: AI-Readable Catalogs</title>
+    <link href="https://constructor.com/blog/agentic-commerce-optimization" rel="alternate"/>
+    <published>2026-11-20T21:06:24.000Z</published>
+    <updated>2026-11-20T21:06:24.000Z</updated>
+    <summary>&lt;img src=&quot;https://constructor.com/hubfs/agentic-commerce-optimization@2x.webp&quot; alt=&quot;agentic commerce optimizat</summary>
+    <author>
+      <name>Constructor</name>
+      <uri>https://constructor.com/blog</uri>
+    </author>
+    <category term="search"/>
+    <category term="agentic-commerce"/>
+  </entry>
+  <entry>
     <id>https://discover.dwithease.com/#salesforce-news-salesforce-data-record-cyber-week-expected-to-deliver-75-8b-in-ai-driven-sales</id>
     <title>Salesforce Data: Record Cyber Week Expected to Deliver $75.8B in AI-Driven Sales</title>
     <link href="https://www.salesforce.com/news/stories/cyber-week-ai-sales-2026/" rel="alternate"/>
@@ -92,6 +121,20 @@
       <uri>https://www.digitalcommerce360.com/topic/technology/</uri>
     </author>
     <category term="ecommerce"/>
+    <category term="agentic-commerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#paymentsjournal-openai-takes-another-step-toward-agent-led-shopping</id>
+    <title>OpenAI Takes Another Step Toward Agent-Led Shopping</title>
+    <link href="https://www.paymentsjournal.com/openai-takes-another-step-toward-agent-led-shopping/" rel="alternate"/>
+    <published>2026-11-16T18:04:18.000Z</published>
+    <updated>2026-11-16T18:04:18.000Z</updated>
+    <summary>OpenAI is jumping back into the agentic commerce race with ChatGPT Wallet, which allows its AI agents, known as “dots,” to make purchases on users’ behalf without exposing their payment card details to merchants or the agents themselves. The wallet is being bi</summary>
+    <author>
+      <name>PaymentsJournal</name>
+      <uri>https://www.paymentsjournal.com/</uri>
+    </author>
+    <category term="payments"/>
     <category term="agentic-commerce"/>
   </entry>
   <entry>
