@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-22T15:34:26.707Z",
+  "updatedAt": "2026-12-23T15:30:40.108Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,67 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "rhino-inquisitor-what-still-runs-on-the-sfcc-backend-in-storefront-next",
+      "type": "article",
+      "title": "What Still Runs on the SFCC Backend in Storefront Next",
+      "summary": "Find out which cartridges, script hooks, jobs, and site preferences still live on the SFCC instance in Storefront Next and how each reaches the storefront.",
+      "url": "https://rhino-inquisitor.com/what-still-runs-on-the-sfcc-backend-in-storefront-next/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-11-30T09:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "practical-ecommerce-lessons-from-ai-shopping-thus-far",
+      "type": "article",
+      "title": "Lessons from AI Shopping Thus Far",
+      "summary": "Ecommerce pros share learnings from AI-influenced demand, shelf space, retail media, affiliates, and more. The post Lessons from AI Shopping Thus Far appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/lessons-from-ai-shopping-thus-far",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-11-29T10:00:30.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "baymard-institute-ux-tips-to-help-reduce-ecommerce-return-rates-pre-purchase-best-practices",
+      "type": "article",
+      "title": "UX Tips to Help Reduce Ecommerce Return Rates: Pre-Purchase Best Practices",
+      "summary": "How to slash return rates with pre-purchase UX best practices for imagery, descriptions, sizing, and delivery communication.",
+      "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/baymard.svg"
+      },
+      "publishedAt": "2026-11-27T14:46:29.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {

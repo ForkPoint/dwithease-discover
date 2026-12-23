@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 15:34:26 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 15:30:40 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,37 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>What Still Runs on the SFCC Backend in Storefront Next</title>
+      <link>https://rhino-inquisitor.com/what-still-runs-on-the-sfcc-backend-in-storefront-next/</link>
+      <guid isPermaLink="false">rhino-inquisitor-what-still-runs-on-the-sfcc-backend-in-storefront-next</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Find out which cartridges, script hooks, jobs, and site preferences still live on the SFCC instance in Storefront Next and how each reaches the storefront.</description>
+      <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
+      <category>sfcc</category>
+      <category>developer-tools</category>
+    </item>
+    <item>
+      <title>Lessons from AI Shopping Thus Far</title>
+      <link>https://www.practicalecommerce.com/lessons-from-ai-shopping-thus-far</link>
+      <guid isPermaLink="false">practical-ecommerce-lessons-from-ai-shopping-thus-far</guid>
+      <pubDate>Sun, 29 Nov 2026 10:00:30 GMT</pubDate>
+      <description>Ecommerce pros share learnings from AI-influenced demand, shelf space, retail media, affiliates, and more. The post Lessons from AI Shopping Thus Far appeared first on Practical Ecommerce .</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
+    </item>
+    <item>
+      <title>UX Tips to Help Reduce Ecommerce Return Rates: Pre-Purchase Best Practices</title>
+      <link>https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates</link>
+      <guid isPermaLink="false">baymard-institute-ux-tips-to-help-reduce-ecommerce-return-rates-pre-purchase-best-practices</guid>
+      <pubDate>Fri, 27 Nov 2026 14:46:29 GMT</pubDate>
+      <description>How to slash return rates with pre-purchase UX best practices for imagery, descriptions, sizing, and delivery communication.</description>
+      <source url="https://baymard.com/blog">Baymard Institute</source>
+      <category>ecommerce</category>
+      <category>ux</category>
+      <category>research</category>
     </item>
     <item>
       <title>Introducing Search for Agents</title>
