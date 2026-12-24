@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-23T15:30:40.108Z</updated>
+  <updated>2026-12-24T15:26:29.923Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -65,6 +65,48 @@
     <category term="search"/>
     <category term="ai"/>
     <category term="ecommerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#payments-dive-agentic-fraud-creeps-into-holidays</id>
+    <title>Agentic fraud creeps into holidays</title>
+    <link href="https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/" rel="alternate"/>
+    <published>2026-12-01T15:50:00.000Z</published>
+    <updated>2026-12-01T15:50:00.000Z</updated>
+    <summary>For consumers eager to try agentic</summary>
+    <author>
+      <name>Payments Dive</name>
+      <uri>https://www.paymentsdive.com/</uri>
+    </author>
+    <category term="payments"/>
+    <category term="agentic-commerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#google-search-central-how-to-be-heard-within-the-ai-search-conversation</id>
+    <title>How to be heard within the AI search conversation</title>
+    <link href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="alternate"/>
+    <published>2026-12-01T00:00:00.000Z</published>
+    <updated>2026-12-01T00:00:00.000Z</updated>
+    <summary>As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI</summary>
+    <author>
+      <name>Google Search Central</name>
+      <uri>https://developers.google.com/search/blog</uri>
+    </author>
+    <category term="seo"/>
+    <category term="ai-search"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#practical-ecommerce-use-ai-to-rewrite-supplier-product-copy</id>
+    <title>Use AI to Rewrite Supplier Product Copy</title>
+    <link href="https://www.practicalecommerce.com/use-ai-to-rewrite-supplier-product-copy" rel="alternate"/>
+    <published>2026-11-30T11:42:38.000Z</published>
+    <updated>2026-11-30T11:42:38.000Z</updated>
+    <summary>Suppliers send the same titles, descriptions, and images to multiple stores. AI can help make yours unique. The post Use AI to Rewrite Supplier Product Copy appeared first on Practical Ecommerce .</summary>
+    <author>
+      <name>Practical Ecommerce</name>
+      <uri>https://www.practicalecommerce.com/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="strategy"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-what-still-runs-on-the-sfcc-backend-in-storefront-next</id>

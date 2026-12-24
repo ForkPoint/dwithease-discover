@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 15:30:40 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 15:26:29 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,36 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>Agentic fraud creeps into holidays</title>
+      <link>https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/</link>
+      <guid isPermaLink="false">payments-dive-agentic-fraud-creeps-into-holidays</guid>
+      <pubDate>Tue, 01 Dec 2026 15:50:00 GMT</pubDate>
+      <description>For consumers eager to try agentic</description>
+      <source url="https://www.paymentsdive.com/">Payments Dive</source>
+      <category>payments</category>
+      <category>agentic-commerce</category>
+    </item>
+    <item>
+      <title>How to be heard within the AI search conversation</title>
+      <link>https://developers.google.com/search/blog/2026/12/the-ai-search-conversation</link>
+      <guid isPermaLink="false">google-search-central-how-to-be-heard-within-the-ai-search-conversation</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI</description>
+      <source url="https://developers.google.com/search/blog">Google Search Central</source>
+      <category>seo</category>
+      <category>ai-search</category>
+    </item>
+    <item>
+      <title>Use AI to Rewrite Supplier Product Copy</title>
+      <link>https://www.practicalecommerce.com/use-ai-to-rewrite-supplier-product-copy</link>
+      <guid isPermaLink="false">practical-ecommerce-use-ai-to-rewrite-supplier-product-copy</guid>
+      <pubDate>Mon, 30 Nov 2026 11:42:38 GMT</pubDate>
+      <description>Suppliers send the same titles, descriptions, and images to multiple stores. AI can help make yours unique. The post Use AI to Rewrite Supplier Product Copy appeared first on Practical Ecommerce .</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
     </item>
     <item>
       <title>What Still Runs on the SFCC Backend in Storefront Next</title>

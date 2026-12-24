@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-23T15:30:40.108Z",
+  "updatedAt": "2026-12-24T15:26:29.923Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,66 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "payments-dive-agentic-fraud-creeps-into-holidays",
+      "type": "news",
+      "title": "Agentic fraud creeps into holidays",
+      "summary": "For consumers eager to try agentic",
+      "url": "https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/",
+      "source": {
+        "name": "Payments Dive",
+        "url": "https://www.paymentsdive.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/payments-dive.svg"
+      },
+      "publishedAt": "2026-12-01T15:50:00.000Z",
+      "tags": [
+        "payments",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "google-search-central-how-to-be-heard-within-the-ai-search-conversation",
+      "type": "article",
+      "title": "How to be heard within the AI search conversation",
+      "summary": "As the way people are searching changes, we know website owners, businesses, creators and others are wondering what new things they should be doing to succeed in Google Search and its AI features. Our generative AI search features (such as AI Overviews and AI",
+      "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+      "source": {
+        "name": "Google Search Central",
+        "url": "https://developers.google.com/search/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/google-search-central.svg"
+      },
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "tags": [
+        "seo",
+        "ai-search"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "practical-ecommerce-use-ai-to-rewrite-supplier-product-copy",
+      "type": "article",
+      "title": "Use AI to Rewrite Supplier Product Copy",
+      "summary": "Suppliers send the same titles, descriptions, and images to multiple stores. AI can help make yours unique. The post Use AI to Rewrite Supplier Product Copy appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/use-ai-to-rewrite-supplier-product-copy",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-11-30T11:42:38.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
