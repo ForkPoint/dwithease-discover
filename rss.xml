@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 15:26:29 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 15:28:39 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,37 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>Next.js 16.5</title>
+      <link>https://nextjs.org/blog/next-16-5</link>
+      <guid isPermaLink="false">next-js-next-js-16-5</guid>
+      <pubDate>Wed, 02 Dec 2026 18:00:00 GMT</pubDate>
+      <description>Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.</description>
+      <source url="https://nextjs.org/blog">Next.js</source>
+      <category>nextjs</category>
+      <category>performance</category>
+      <category>storefront</category>
+    </item>
+    <item>
+      <title>Find and Manage Ecommerce 404 Pages</title>
+      <link>https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages</link>
+      <guid isPermaLink="false">practical-ecommerce-find-and-manage-ecommerce-404-pages</guid>
+      <pubDate>Wed, 02 Dec 2026 11:49:46 GMT</pubDate>
+      <description>Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
+    </item>
+    <item>
+      <title>How to Prepare for Agentic Commerce: 8-Step Checklist</title>
+      <link>https://constructor.com/blog/how-to-prepare-for-agentic-commerce</link>
+      <guid isPermaLink="false">constructor-how-to-prepare-for-agentic-commerce-8-step-checklist</guid>
+      <pubDate>Tue, 01 Dec 2026 19:58:45 GMT</pubDate>
+      <description>&lt;img src=&quot;https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp&quot; alt=&quot;how to prepare</description>
+      <source url="https://constructor.com/blog">Constructor</source>
+      <category>search</category>
+      <category>agentic-commerce</category>
     </item>
     <item>
       <title>Agentic fraud creeps into holidays</title>

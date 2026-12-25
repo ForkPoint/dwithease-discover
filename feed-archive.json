@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-24T15:26:29.923Z",
+  "updatedAt": "2026-12-25T15:28:39.955Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,67 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "next-js-next-js-16-5",
+      "type": "article",
+      "title": "Next.js 16.5",
+      "summary": "Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.",
+      "url": "https://nextjs.org/blog/next-16-5",
+      "source": {
+        "name": "Next.js",
+        "url": "https://nextjs.org/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/nextjs.svg"
+      },
+      "publishedAt": "2026-12-02T18:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "performance",
+        "storefront"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "practical-ecommerce-find-and-manage-ecommerce-404-pages",
+      "type": "article",
+      "title": "Find and Manage Ecommerce 404 Pages",
+      "summary": "Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .",
+      "url": "https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-02T11:49:46.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "constructor-how-to-prepare-for-agentic-commerce-8-step-checklist",
+      "type": "article",
+      "title": "How to Prepare for Agentic Commerce: 8-Step Checklist",
+      "summary": "<img src=\"https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp\" alt=\"how to prepare",
+      "url": "https://constructor.com/blog/how-to-prepare-for-agentic-commerce",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/constructor.svg"
+      },
+      "publishedAt": "2026-12-01T19:58:45.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
