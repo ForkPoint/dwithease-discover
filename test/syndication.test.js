@@ -1,9 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { DOMParser } from 'linkedom';
 
 import { escapeXml, generateAtom, generateRss } from '../scripts/write-syndication.ts';
 import { FeedSchema } from '../scripts/feed-schema.ts';
+
+test('both published XML feeds contain exactly the archive IDs in order', async () => {
+    const root = process.env.DISCOVER_SITE ?? '.';
+    const read = (file) => readFile(join(root, file), 'utf8');
+    const archive = JSON.parse(await read('feed-archive.json'));
+    const expected = archive.items.map(({ id }) => id);
+    const parser = new DOMParser();
+    const rss = parser.parseFromString(await read('rss.xml'), 'text/xml');
+    const atom = parser.parseFromString(await read('atom.xml'), 'text/xml');
+    assert.deepEqual([...rss.querySelectorAll('item > guid')].map(node => node.textContent), expected);
+    assert.deepEqual([...atom.querySelectorAll('entry > id')].map(node => node.textContent.split('#')[1]), expected);
+});
 
 test('escapes special XML characters', () => {
     assert.equal(escapeXml('AT&T <test> "quotes" \'single\''), 'AT&amp;T &lt;test&gt; &quot;quotes&quot; &apos;single&apos;');

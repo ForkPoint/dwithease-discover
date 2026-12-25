@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-25T15:28:39.955Z</updated>
+  <updated>2026-12-25T21:37:48.248Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -72,7 +72,7 @@
     <link href="https://nextjs.org/blog/next-16-5" rel="alternate"/>
     <published>2026-12-02T18:00:00.000Z</published>
     <updated>2026-12-02T18:00:00.000Z</updated>
-    <summary>Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.</summary>
+    <summary>Next.js 16.5 adds cross-deployment caching and faster Turbopack builds. Check how a new deployment affects storefront cache reuse.</summary>
     <author>
       <name>Next.js</name>
       <uri>https://nextjs.org/blog</uri>
@@ -80,6 +80,8 @@
     <category term="nextjs"/>
     <category term="performance"/>
     <category term="storefront"/>
+    <category term="release-notes"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#practical-ecommerce-find-and-manage-ecommerce-404-pages</id>
@@ -87,7 +89,7 @@
     <link href="https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages" rel="alternate"/>
     <published>2026-12-02T11:49:46.000Z</published>
     <updated>2026-12-02T11:49:46.000Z</updated>
-    <summary>Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .</summary>
+    <summary>Check what happens to product URLs when inventory runs out so shoppers and crawlers can still find relevant alternatives.</summary>
     <author>
       <name>Practical Ecommerce</name>
       <uri>https://www.practicalecommerce.com/</uri>
@@ -101,7 +103,7 @@
     <link href="https://constructor.com/blog/how-to-prepare-for-agentic-commerce" rel="alternate"/>
     <published>2026-12-01T19:58:45.000Z</published>
     <updated>2026-12-01T19:58:45.000Z</updated>
-    <summary>&lt;img src=&quot;https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp&quot; alt=&quot;how to prepare</summary>
+    <summary>Use this eight-step checklist to review how shopping agents can find and evaluate products in your catalog.</summary>
     <author>
       <name>Constructor</name>
       <uri>https://constructor.com/blog</uri>
@@ -308,6 +310,7 @@
     <category term="storefront-next"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#google-search-central-moving-to-a-cdn-without-overwhelming-your-origin-or-blocking-googlebot</id>
@@ -337,6 +340,7 @@
     <category term="pwa-kit"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#commerce-sdk-isomorphic-releases-commerce-sdk-isomorphic-v5-8-0</id>
@@ -352,6 +356,7 @@
     <category term="scapi"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#cloudflare-agents-aren-t-humans-but-they-kinda-are</id>
@@ -470,6 +475,7 @@
     <category term="sfcc"/>
     <category term="strategy"/>
     <category term="ecommerce"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#digital-commerce-360-walmart-unveils-ai-agent-shopping-controls-spending-limits</id>
@@ -570,6 +576,7 @@
     <category term="pwa-kit"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-commerce-blog-bot-mitigation-in-the-age-of-ai-crawlers-how-to-strategize-your-defense</id>
@@ -629,6 +636,7 @@
     <category term="sfcc"/>
     <category term="strategy"/>
     <category term="ecommerce"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-developers-blog-agentforce-voice-for-agent-script-voice-enabling-best-practices</id>
@@ -703,6 +711,7 @@
     <category term="pwa-kit"/>
     <category term="release-notes"/>
     <category term="sfcc"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-commerce-blog-build-agents-your-way-with-claude-and-commerce-cloud</id>
@@ -808,6 +817,7 @@
     <category term="sfcc"/>
     <category term="release-notes"/>
     <category term="business-manager"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-b2c-commerce-26-9-release</id>
@@ -823,6 +833,7 @@
     <category term="sfcc"/>
     <category term="release-notes"/>
     <category term="slas"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-sfcc-github-repo-access</id>
@@ -1003,6 +1014,7 @@
     <category term="sfcc"/>
     <category term="release-notes"/>
     <category term="search"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#salesforce-news-agentic-search-growth</id>
@@ -1048,6 +1060,7 @@
     <category term="sfcc"/>
     <category term="release-notes"/>
     <category term="commerce-cloud"/>
+    <category term="framework-updates"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#agentic-storefront-chatbot-tracking-study</id>

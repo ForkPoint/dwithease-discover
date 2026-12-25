@@ -38,7 +38,14 @@ jobs:
           prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' \
             --json number,title,createdAt --jq ".[] | select(.createdAt <= \"$cutoff\") | \"- #\(.number) \(.title)\"")
           export STALE_PRS="$prs"
-          body=$(npm run --silent curation:reminder -- harvested-candidates.json feed-dev.json feed-archive.json)
+          # Read only the data file from the exact bot PR revision.
+          sha=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' \
+            --head automation/rss-sources --json headRefOid --jq '.[0].headRefOid // empty')
+          if [ -n "$sha" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/contents/harvested-candidates.json?ref=$sha" \
+              -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/pending.json"
+          fi
+          body=$(npm run --silent curation:reminder -- harvested-candidates.json feed-dev.json feed-archive.json "$RUNNER_TEMP/pending.json")
           number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
 
           if [ -z "$body" ]; then

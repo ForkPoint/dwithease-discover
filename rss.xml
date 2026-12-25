@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 15:28:39 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:37:48 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -56,18 +56,20 @@
       <link>https://nextjs.org/blog/next-16-5</link>
       <guid isPermaLink="false">next-js-next-js-16-5</guid>
       <pubDate>Wed, 02 Dec 2026 18:00:00 GMT</pubDate>
-      <description>Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.</description>
+      <description>Next.js 16.5 adds cross-deployment caching and faster Turbopack builds. Check how a new deployment affects storefront cache reuse.</description>
       <source url="https://nextjs.org/blog">Next.js</source>
       <category>nextjs</category>
       <category>performance</category>
       <category>storefront</category>
+      <category>release-notes</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Find and Manage Ecommerce 404 Pages</title>
       <link>https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages</link>
       <guid isPermaLink="false">practical-ecommerce-find-and-manage-ecommerce-404-pages</guid>
       <pubDate>Wed, 02 Dec 2026 11:49:46 GMT</pubDate>
-      <description>Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .</description>
+      <description>Check what happens to product URLs when inventory runs out so shoppers and crawlers can still find relevant alternatives.</description>
       <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
       <category>ecommerce</category>
       <category>strategy</category>
@@ -77,7 +79,7 @@
       <link>https://constructor.com/blog/how-to-prepare-for-agentic-commerce</link>
       <guid isPermaLink="false">constructor-how-to-prepare-for-agentic-commerce-8-step-checklist</guid>
       <pubDate>Tue, 01 Dec 2026 19:58:45 GMT</pubDate>
-      <description>&lt;img src=&quot;https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp&quot; alt=&quot;how to prepare</description>
+      <description>Use this eight-step checklist to review how shopping agents can find and evaluate products in your catalog.</description>
       <source url="https://constructor.com/blog">Constructor</source>
       <category>search</category>
       <category>agentic-commerce</category>
@@ -225,6 +227,7 @@
       <category>storefront-next</category>
       <category>release-notes</category>
       <category>sfcc</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Moving to a CDN without overwhelming your origin (or blocking Googlebot)</title>
@@ -246,6 +249,7 @@
       <category>pwa-kit</category>
       <category>release-notes</category>
       <category>sfcc</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Commerce SDK Isomorphic v5.8.0</title>
@@ -257,6 +261,7 @@
       <category>scapi</category>
       <category>release-notes</category>
       <category>sfcc</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Agents aren’t humans (but they kinda are)</title>
@@ -343,6 +348,7 @@
       <category>sfcc</category>
       <category>strategy</category>
       <category>ecommerce</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Walmart unveils AI agent shopping controls, spending limits</title>
@@ -415,6 +421,7 @@
       <category>pwa-kit</category>
       <category>release-notes</category>
       <category>sfcc</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Bot Mitigation in the Age of AI Crawlers: How to Strategize Your Defense</title>
@@ -458,6 +465,7 @@
       <category>sfcc</category>
       <category>strategy</category>
       <category>ecommerce</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Agentforce Voice for Agent Script: Voice-Enabling Best Practices</title>
@@ -512,6 +520,7 @@
       <category>pwa-kit</category>
       <category>release-notes</category>
       <category>sfcc</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Build Agents Your Way with Claude and Commerce Cloud</title>
@@ -589,6 +598,7 @@
       <category>sfcc</category>
       <category>release-notes</category>
       <category>business-manager</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>B2C Commerce 26.9: Consent, Workspaces, and SLAS Deadlines</title>
@@ -600,6 +610,7 @@
       <category>sfcc</category>
       <category>release-notes</category>
       <category>slas</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>SFCC GitHub Repo Access: Getting (and Keeping) It</title>
@@ -732,6 +743,7 @@
       <category>sfcc</category>
       <category>release-notes</category>
       <category>search</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>Shopping&apos;s New First Step: Agentic Search Grows 200% as Purchase Journeys Start in AI Chats</title>
@@ -765,6 +777,7 @@
       <category>sfcc</category>
       <category>release-notes</category>
       <category>commerce-cloud</category>
+      <category>framework-updates</category>
     </item>
     <item>
       <title>17 of 20 AI Chatbots Leak Data to Third Parties. Here&apos;s Why Merchants Should Care</title>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dwithease-discover-v2';
+const CACHE_NAME = 'dwithease-discover-v3';
 
 const STATIC_ASSETS = [
     './',
@@ -16,6 +16,7 @@ const STATIC_ASSETS = [
     'assets/sources/github.svg',
     'assets/sources/github-dark.svg',
     'sources.json',
+    'feed-archive.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,10 +28,24 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) => Promise.all(
-            keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+            keys.filter((key) => key.startsWith('dwithease-discover-') && key !== CACHE_NAME)
+                .map((key) => caches.delete(key))
         )).then(() => self.clients.claim())
     );
 });
+
+async function refresh(request) {
+    const response = await fetch(request);
+    if (response.ok) {
+        try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+        } catch {
+            // A full cache must not prevent a successful network response.
+        }
+    }
+    return response;
+}
 
 self.addEventListener('fetch', (event) => {
     const { request } = event;
@@ -38,34 +53,20 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(request.url);
 
-    // Dynamic feed JSON: Network-first, fallback to cache
+    if (url.origin !== self.location.origin) return;
+    const cached = caches.match(request, { cacheName: CACHE_NAME });
+    const network = refresh(request).catch(() => undefined);
+    event.waitUntil(network);
+
     if (url.pathname.endsWith('.json')) {
-        event.respondWith(
-            fetch(request)
-                .then((networkResponse) => {
-                    if (networkResponse.ok) {
-                        const copy = networkResponse.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-                    }
-                    return networkResponse;
-                })
-                .catch(() => caches.match(request))
-        );
+        event.respondWith(network.then(async response => {
+            if (!response || response.status >= 500 || [408, 429].includes(response.status)) {
+                return await cached || response || Response.error();
+            }
+            return response;
+        }));
         return;
     }
 
-    // Static assets: Stale-while-revalidate / cache-first
-    event.respondWith(
-        caches.match(request).then((cachedResponse) => {
-            const fetchPromise = fetch(request).then((networkResponse) => {
-                if (networkResponse.ok) {
-                    const copy = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-                }
-                return networkResponse;
-            }).catch(() => null);
-
-            return cachedResponse || fetchPromise;
-        })
-    );
+    event.respondWith(cached.then(async response => response || await network || Response.error()));
 });

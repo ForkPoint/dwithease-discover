@@ -156,15 +156,61 @@ function editorialItem(id, publishedAt) {
     };
 }
 
-test('selectBatch releases the oldest queued items first', () => {
+test('selectBatch drains evergreen articles oldest first within the same priority', () => {
     const queued = [
         editorialItem('newest', '2026-10-03T00:00:00Z'),
         editorialItem('oldest', '2026-10-01T00:00:00Z'),
         editorialItem('middle', '2026-10-02T00:00:00Z'),
     ];
 
-    assert.deepEqual(selectBatch(queued, 2).map(({ id }) => id), ['oldest', 'middle']);
-    assert.equal(selectBatch(queued).length, 3);
+    const now = Date.parse('2026-10-04T00:00:00Z');
+    assert.deepEqual(selectBatch(queued, 2, now).map(({ id }) => id), ['oldest', 'middle']);
+    assert.equal(selectBatch(queued, Infinity, now).length, 3);
+});
+
+test('releases and breaking changes lead, stale news waits, and guides stay eligible', () => {
+    const now = Date.parse('2026-12-25T08:00:00Z');
+    const post = (id, age, type, tags) => ({
+        ...editorialItem(id, new Date(now - age * 86_400_000).toISOString()), type, tags,
+    });
+    const queued = [
+        post('guide', 48, 'article', ['sfcc']),
+        post('old-news', 15, 'news', ['sfcc']),
+        post('timely', 14, 'news', ['commerce']),
+        post('release', 2, 'article', ['release-notes']),
+        post('breaking', 5, 'article', ['sfcc', 'breaking-change']),
+        post('future', -1, 'article', ['sfcc']),
+    ];
+    assert.deepEqual(selectBatch(queued, 3, now).map(i => i.id), ['breaking', 'release', 'timely']);
+    assert.deepEqual(selectBatch(queued, Infinity, now).map(i => i.id), ['breaking', 'release', 'timely', 'guide']);
+});
+
+test('a mixed batch gives one slot to the most urgent framework update', () => {
+    const now = Date.parse('2026-12-28T08:00:00Z');
+    const update = (id, day, tag) => ({
+        ...editorialItem(id, `2026-12-${day}T08:00:00Z`),
+        tags: ['sfcc', 'framework-updates', tag],
+    });
+    const cli = update('cli', 23, 'release-notes');
+    const breaking = update('platform', 12, 'breaking-change');
+    const guide = editorialItem('guide', '2026-12-07T08:00:00Z');
+    const news = { ...editorialItem('news', '2026-12-15T08:00:00Z'), type: 'news' };
+    const queued = [cli, guide, breaking, news];
+    assert.deepEqual(selectBatch(queued, 3, now), [breaking, news, guide]);
+    assert.deepEqual(selectBatch(queued, 1, now), [breaking]);
+    assert.deepEqual(selectBatch([cli, breaking, guide], 3, now), [breaking, guide]);
+    assert.deepEqual(selectBatch([cli, guide], 3, now), [cli, guide]);
+    // Held news does not consume a slot or prevent an updates-only batch.
+    assert.deepEqual(selectBatch([cli, breaking, news], 3, now + 2 * 86_400_000), [breaking, cli]);
+});
+
+test('a superseded release cannot reappear after a newer version is published', () => {
+    const source = { name: 'B2C Developer Tooling Releases' };
+    const older = { ...editorialItem('older', '2026-12-08T12:00:00Z'), source };
+    const newer = { ...editorialItem('newer', '2026-12-23T12:00:00Z'), source };
+    const dev = { items: [older, newer] };
+    assert.deepEqual(getPromotableItems(dev, { items: [] }), [newer]);
+    assert.deepEqual(getPromotableItems(dev, { items: [newer] }), []);
 });
 
 test('runPromoteCli --limit publishes only one batch per run', async () => {
@@ -184,17 +230,22 @@ test('runPromoteCli --limit publishes only one batch per run', async () => {
     await writeFile(toPath, JSON.stringify(live));
 
     const args = ['--from', fromPath, '--to', toPath, '--rss', rssPath, '--atom', atomPath, '--limit', '2'];
-    await runPromoteCli(args, { stdout: { write() {} }, now: Date.parse('2026-10-05T00:00:00Z') });
+    const scheduled = date => runPromoteCli([...args, '--scheduled'], { stdout: { write() {} }, now: Date.parse(date) });
+    await scheduled('2026-10-04T08:00:00Z');
+    assert.equal(JSON.parse(await readFile(toPath, 'utf8')).items.length, 0);
+    await scheduled('2026-10-05T08:00:00Z');
+    await scheduled('2026-10-05T09:00:00Z');
     let published = JSON.parse(await readFile(toPath, 'utf8'));
     assert.deepEqual(published.items.map(({ id }) => id), ['second', 'first']);
 
-    await runPromoteCli(args, { stdout: { write() {} }, now: Date.parse('2026-10-05T00:00:00Z') });
+    await scheduled('2026-10-06T08:00:00Z');
     published = JSON.parse(await readFile(toPath, 'utf8'));
     assert.deepEqual(published.items.map(({ id }) => id), ['third', 'second', 'first']);
 });
 
 test('runPromoteCli rejects a limit that is not a positive integer', async () => {
     await assert.rejects(runPromoteCli(['--limit', '0', '--dry-run'], { stdout: { write() {} } }), /--limit/);
+    await assert.rejects(runPromoteCli(['--limit', '4', '--dry-run']), /--limit/);
 });
 
 test('liveWindow keeps promotions however old their publishedAt is', () => {

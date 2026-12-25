@@ -235,17 +235,9 @@ export function applyTheme(theme, doc = typeof document !== 'undefined' ? docume
     }
 }
 
-export function estimateReadingTime(title, summary) {
-    const text = `${title || ''} ${summary || ''}`.trim();
-    if (!text) return '1 min read';
-    const words = text.split(/\s+/).filter(Boolean).length;
-    const minutes = Math.max(1, Math.ceil(words / 180));
-    return `${minutes} min read`;
-}
-
 export function generateMarkdownReadingList(items = []) {
     const timestamp = new Date().toISOString().split('T')[0];
-    const header = `# DWithEase Discover Reading List\n\nExported on ${timestamp} (${items.length} article${items.length === 1 ? '' : 's'})\n\n---\n\n`;
+    const header = `# DWithEase Discover Reading List\n\nExported on ${timestamp} (${items.length} item${items.length === 1 ? '' : 's'})\n\n---\n\n`;
     const entries = items.map((item, index) => {
         const sourceName = item.source?.name || 'Publication';
         const date = item.publishedAt ? item.publishedAt.split('T')[0] : '';
@@ -388,6 +380,16 @@ export function toggleShortcutsModal(document) {
     return modal;
 }
 
+async function copyText(document, text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        showToast('Could not copy. Check clipboard permissions and try again.', 3500, document);
+        return false;
+    }
+}
+
 export function toggleSubscribeModal(document, pageUrl = typeof window !== 'undefined' ? window.location?.href : 'https://discover.dwithease.com/') {
     if (!document) return null;
     let modal = document.getElementById('subscribe-modal');
@@ -445,16 +447,10 @@ export function toggleSubscribeModal(document, pageUrl = typeof window !== 'unde
         const copyBtn = node(document, 'button', 'button', 'Copy URL');
         copyBtn.type = 'button';
         copyBtn.addEventListener('click', async () => {
-            try {
-                if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-                    await navigator.clipboard.writeText(f.url);
-                }
-                copyBtn.textContent = 'Copied!';
-                showToast(`${f.name} URL copied to clipboard!`, 2500, document);
-                setTimeout(() => { copyBtn.textContent = 'Copy URL'; }, 1800);
-            } catch {
-                showToast('URL copied!', 2500, document);
-            }
+            if (!await copyText(document, f.url)) return;
+            copyBtn.textContent = 'Copied!';
+            showToast(`${f.name} URL copied to clipboard!`, 2500, document);
+            setTimeout(() => { copyBtn.textContent = 'Copy URL'; }, 1800);
         });
         actions.append(copyBtn);
 
@@ -755,6 +751,7 @@ function formattedDate(value) {
 const TOPIC_PRESETS = [
     { id: 'all', label: 'All' },
     { id: 'sfcc', label: 'SFCC' },
+    { id: 'framework-updates', label: 'Framework updates' },
     { id: 'pwa-kit', label: 'PWA Kit' },
     { id: 'release-notes', label: 'Releases' },
     { id: 'ai', label: 'AI & Agents' },
@@ -763,8 +760,7 @@ const TOPIC_PRESETS = [
     { id: 'developer-tools', label: 'Dev Tools' },
 ];
 
-function extractFilters(editorial, bookmarks = getBookmarks(), readSet = getReadArticles()) {
-    if (!editorial || editorial.length <= 1) return [];
+function extractFilters(editorial, savedCount, readSet) {
     const tagCounts = new Map();
     editorial.forEach((item) => {
         (item.tags || []).forEach((tag) => {
@@ -773,10 +769,10 @@ function extractFilters(editorial, bookmarks = getBookmarks(), readSet = getRead
     });
 
     const available = [{ id: 'all', label: `All (${editorial.length})` }];
-    if (bookmarks.size > 0) {
+    if (savedCount > 0) {
         available.push({
             id: 'saved',
-            label: `★ Saved (${bookmarks.size})`,
+            label: `★ Saved (${savedCount})`,
         });
     }
 
@@ -797,7 +793,7 @@ function extractFilters(editorial, bookmarks = getBookmarks(), readSet = getRead
             });
         }
     });
-    return available.length > 1 ? available : [];
+    return available;
 }
 
 function feedItemCard(document, item, sources) {
@@ -821,7 +817,6 @@ function feedItemCard(document, item, sources) {
     source.append(node(document, 'span', 'card-source', item.source.name));
     metadata.append(source);
     metadata.append(node(document, 'span', 'card-date', formattedDate(item.publishedAt)));
-    metadata.append(node(document, 'span', 'card-read-time', estimateReadingTime(item.title, item.summary)));
     body.append(metadata);
 
     const href = safeHttps(item.url);
@@ -857,12 +852,14 @@ function feedItemCard(document, item, sources) {
         shareBtn.addEventListener('click', async (e) => {
             e.preventDefault();
             e.stopPropagation();
+            const cardUrl = new URL(document.baseURI);
+            cardUrl.hash = item.id;
             if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
                 try {
                     await navigator.share({
                         title: item.title,
                         text: item.summary,
-                        url: item.url,
+                        url: cardUrl.href,
                     });
                     showToast('Shared successfully!', 2000, document);
                     return;
@@ -870,25 +867,14 @@ function feedItemCard(document, item, sources) {
                     if (err && err.name === 'AbortError') return;
                 }
             }
-            try {
-                const current = typeof window !== 'undefined' && window.location?.href
-                    ? window.location.href
-                    : 'https://discover.dwithease.com/';
-                const cardUrl = new URL(current);
-                cardUrl.hash = item.id;
-                if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-                    await navigator.clipboard.writeText(cardUrl.href);
-                }
-                shareBtn.classList.add('is-copied');
-                shareBtn.title = 'Copied!';
-                showToast('Article link copied to clipboard!', 2500, document);
-                setTimeout(() => {
-                    shareBtn.classList.remove('is-copied');
-                    shareBtn.title = 'Share link';
-                }, 1800);
-            } catch {
-                showToast('Article link copied!', 2500, document);
-            }
+            if (!await copyText(document, cardUrl.href)) return;
+            shareBtn.classList.add('is-copied');
+            shareBtn.title = 'Copied!';
+            showToast('Card link copied to clipboard!', 2500, document);
+            setTimeout(() => {
+                shareBtn.classList.remove('is-copied');
+                shareBtn.title = 'Share link';
+            }, 1800);
         });
         utilityGroup.append(shareBtn);
 
@@ -900,21 +886,15 @@ function feedItemCard(document, item, sources) {
         mdBtn.addEventListener('click', async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            try {
-                const mdText = `[${item.title}](${item.url}) — via DWithEase Discover`;
-                if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-                    await navigator.clipboard.writeText(mdText);
-                }
-                mdBtn.classList.add('is-copied');
-                mdBtn.title = 'Copied Markdown!';
-                showToast('Markdown link copied to clipboard!', 2500, document);
-                setTimeout(() => {
-                    mdBtn.classList.remove('is-copied');
-                    mdBtn.title = 'Copy Markdown link';
-                }, 1800);
-            } catch {
-                showToast('Markdown link copied!', 2500, document);
-            }
+            const mdText = `[${item.title}](${item.url}) — via DWithEase Discover`;
+            if (!await copyText(document, mdText)) return;
+            mdBtn.classList.add('is-copied');
+            mdBtn.title = 'Copied Markdown!';
+            showToast('Markdown link copied to clipboard!', 2500, document);
+            setTimeout(() => {
+                mdBtn.classList.remove('is-copied');
+                mdBtn.title = 'Copy Markdown link';
+            }, 1800);
         });
         utilityGroup.append(mdBtn);
 
@@ -1053,7 +1033,8 @@ export function setupKeyboardNavigation(document, { searchInput, clearBtn, apply
         const tag = document.activeElement?.tagName;
         const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || Boolean(document.activeElement?.isContentEditable);
 
-        if (isInput) return;
+        if (isInput || isModalOpen || isSubscribeOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'Enter' && ['A', 'BUTTON'].includes(tag)) return;
 
         if (e.key === '/') {
             if (activeSearch) {
@@ -1068,8 +1049,6 @@ export function setupKeyboardNavigation(document, { searchInput, clearBtn, apply
             toggleShortcutsModal(document);
             return;
         }
-
-        if (isModalOpen) return;
 
         const visible = getVisibleCards();
         if (!visible.length) return;
@@ -1112,22 +1091,24 @@ export function setupKeyboardNavigation(document, { searchInput, clearBtn, apply
     };
 }
 
-function section(document, title, items, renderItem) {
+function featuredTools(document, items, sources) {
     const wrapper = node(document, 'section', 'discover-section');
-    wrapper.append(node(document, 'h2', 'section-title', title));
+    wrapper.append(node(document, 'h2', 'section-title', 'Featured tools'));
     wrapper.lastElementChild.dataset.sectionTitle = '';
 
     const grid = node(document, 'div', 'card-grid');
-    items.forEach((item, index) => grid.append(renderItem(item, index)));
+    const entries = items.map(item => ({ item, card: feedItemCard(document, item, sources) }));
+    entries.forEach(({ card }) => grid.append(card));
     wrapper.append(grid);
-    return wrapper;
+    return { wrapper, grid, entries };
 }
 
-function editorialSection(document, title, items, sources) {
+function editorialSection(document, title, items, sources, tools) {
     const wrapper = node(document, 'section', 'discover-section');
     wrapper.append(node(document, 'h2', 'section-title', title));
     wrapper.lastElementChild.dataset.sectionTitle = '';
 
+    const toolEntries = tools?.entries ?? [];
     const cardEntries = items.map((item) => ({
         item,
         card: feedItemCard(document, item, sources),
@@ -1144,7 +1125,12 @@ function editorialSection(document, title, items, sources) {
     const emptyNoticeText = node(document, 'p', 'filter-empty-text', 'No articles match the selected topic.');
     emptyNotice.append(emptyNoticeText);
 
-    if (items.length > 1) {
+    if (items.length + toolEntries.length > 1) {
+        const allEntries = [...toolEntries, ...cardEntries];
+        function savedItems() {
+            const bookmarks = getBookmarks();
+            return allEntries.filter(({ item }) => bookmarks.has(item.id)).map(({ item }) => item);
+        }
         const controls = node(document, 'div', 'feed-controls');
 
         const searchWrapper = node(document, 'div', 'search-wrapper');
@@ -1243,16 +1229,19 @@ function editorialSection(document, title, items, sources) {
             e.stopPropagation();
             exportDropdown.hidden = true;
             exportBtn.setAttribute('aria-expanded', 'false');
-            const bookmarks = getBookmarks();
-            const savedItems = items.filter((i) => bookmarks.has(i.id));
-            if (savedItems.length === 0) {
+            const saved = savedItems();
+            if (saved.length === 0) {
+                if (getBookmarks().size) {
+                    showToast('No saved items are available in this feed.', 3000, document);
+                    return;
+                }
                 const md = generateMarkdownReadingList(items);
                 triggerFileDownload('discover-catalog.md', md, 'text/markdown;charset=utf-8');
                 showToast('Exported feed catalog (Tip: Bookmark articles for a custom list)!', 3000, document);
             } else {
-                const md = generateMarkdownReadingList(savedItems);
+                const md = generateMarkdownReadingList(saved);
                 triggerFileDownload('discover-reading-list.md', md, 'text/markdown;charset=utf-8');
-                showToast(`Exported ${savedItems.length} saved article(s) to Markdown!`, 2500, document);
+                showToast(`Exported ${saved.length} saved item(s) to Markdown!`, 2500, document);
             }
         });
         exportDropdown.append(exportMdBtn);
@@ -1310,7 +1299,18 @@ function editorialSection(document, title, items, sources) {
             const readSet = getReadArticles();
             let visibleCount = 0;
 
-            cardEntries.forEach(({ item, card }) => {
+            const showingSaved = currentFilter === 'saved';
+            if (tools && showingSaved !== tools.wrapper.hidden) {
+                tools.wrapper.hidden = showingSaved;
+                const targetGrid = showingSaved ? grid : tools.grid;
+                targetGrid.prepend(...toolEntries.map(({ card }) => card));
+            }
+            allEntries.forEach(({ item, card }) => {
+                if (item.type === 'promotion' && !showingSaved) {
+                    card.hidden = false;
+                    card.style.display = '';
+                    return;
+                }
                 let topicMatch = false;
                 if (currentFilter === 'all') {
                     topicMatch = true;
@@ -1345,7 +1345,7 @@ function editorialSection(document, title, items, sources) {
                 if (query) {
                     emptyNoticeText.textContent = `No articles match "${searchInput.value}".`;
                 } else if (currentFilter === 'saved') {
-                    emptyNoticeText.textContent = 'No saved articles yet. Bookmark articles to read them later.';
+                    emptyNoticeText.textContent = 'No saved items match the selected filters.';
                 } else if (currentFilter === 'unread') {
                     emptyNoticeText.textContent = 'All caught up! No unread articles.';
                 } else if (currentSource !== 'all') {
@@ -1390,7 +1390,7 @@ function editorialSection(document, title, items, sources) {
 
         setupKeyboardNavigation(document, { searchInput, clearBtn, applyFilter });
 
-        const filters = extractFilters(items, getBookmarks(), getReadArticles());
+        const filters = extractFilters(items, savedItems().length, getReadArticles());
         filters.forEach((filter) => {
             const btn = node(document, 'button', 'filter-pill', filter.label);
             btn.type = 'button';
@@ -1428,7 +1428,7 @@ function editorialSection(document, title, items, sources) {
         });
 
         const updateSavedPill = () => {
-            const savedCount = getBookmarks().size;
+            const savedCount = savedItems().length;
             let savedPill = bar.querySelector('[data-filter="saved"]');
             if (savedCount > 0) {
                 if (!savedPill) {
@@ -1525,13 +1525,10 @@ export function renderCatalog(root, catalog, sources = new Map()) {
     const { ownerDocument: document } = root;
     root.replaceChildren();
 
+    let tools;
     if (catalog.promotions.length) {
-        root.append(section(
-            document,
-            'Featured tools',
-            catalog.promotions,
-            (item) => feedItemCard(document, item, sources),
-        ));
+        tools = featuredTools(document, catalog.promotions, sources);
+        root.append(tools.wrapper);
     }
     if (catalog.editorial.length) {
         root.append(editorialSection(
@@ -1539,6 +1536,7 @@ export function renderCatalog(root, catalog, sources = new Map()) {
             'Latest from commerce',
             catalog.editorial,
             sources,
+            tools,
         ));
     }
 
@@ -1620,6 +1618,12 @@ export async function startDiscoverPage({
 
         const feed = await feedResponse.json();
         renderCatalog(root, buildCatalog(feed, now));
+        // The browser may have tried to resolve the fragment before the feed arrived.
+        const targetId = doc.defaultView?.location?.hash?.slice(1);
+        const target = targetId && doc.getElementById(targetId);
+        if (target && root.contains(target) && target.matches('.feed-card')) {
+            target.scrollIntoView({ block: 'center' });
+        }
         void sourcesPromise.then((sources) => applySourceIcons(root, sources));
     } catch {
         renderError(root, () => startDiscoverPage({

@@ -5,7 +5,6 @@ import { parseHTML } from 'linkedom';
 import {
     applyTheme,
     darkIconMedia,
-    estimateReadingTime,
     generateMarkdownReadingList,
     generateOpml,
     getReadArticles,
@@ -370,6 +369,29 @@ test('renders card titles as links and renders topic filters for multi-item edit
     assert.equal(shareBtn.getAttribute('aria-label'), 'Copy link to this card');
 });
 
+test('Framework updates selects release coverage separately from guides on the same framework', () => {
+    const root = createRoot();
+    const article = {
+        type: 'article', source: { name: 'PWA Kit', url: 'https://example.com/' },
+        publishedAt: '2026-12-01T00:00:00Z', summary: 'Storefront development.',
+        tags: ['sfcc', 'pwa-kit'], cta: { label: 'Read' },
+    };
+    const guide = { ...article, id: 'guide', title: 'PWA Kit migration', url: 'https://example.com/guide' };
+    const update = {
+        ...article, id: 'update', title: 'PWA Kit v3.22.0', url: 'https://example.com/update',
+        tags: [...article.tags, 'framework-updates'],
+    };
+    renderCatalog(root, { promotions: [], editorial: [guide, update] });
+    const filter = root.querySelector('[data-filter="framework-updates"]');
+    assert.equal(filter.textContent, 'Framework updates (1)');
+    filter.click();
+    assert.equal(root.querySelector('#update').hidden, false);
+    assert.equal(root.querySelector('#guide').hidden, true);
+    root.querySelector('[data-filter="pwa-kit"]').click();
+    assert.equal(root.querySelector('#guide').hidden, false);
+    assert.equal(root.querySelector('#update').hidden, false);
+});
+
 test('filters articles by search input query and clears search', () => {
     const root = createRoot();
     const articles = [
@@ -521,12 +543,7 @@ test('toggles view density between Grid and List view', () => {
     assert.equal(gridBtn.classList.contains('is-active'), true);
 });
 
-test('calculates reading time and renders reading time badge on cards', () => {
-    assert.equal(estimateReadingTime('Short Title', 'Brief summary'), '1 min read');
-    assert.equal(estimateReadingTime('', ''), '1 min read');
-    const longSummary = 'word '.repeat(380);
-    assert.equal(estimateReadingTime('Article', longSummary), '3 min read');
-
+test('a summary alone does not determine article reading time', () => {
     const root = createRoot();
     const article = {
         id: 'article-read-time',
@@ -541,9 +558,7 @@ test('calculates reading time and renders reading time badge on cards', () => {
     };
 
     renderCatalog(root, { promotions: [], editorial: [article] });
-    const badge = root.querySelector('.card-read-time');
-    assert.ok(badge);
-    assert.equal(badge.textContent, '1 min read');
+    assert.equal(root.querySelector('.card-read-time'), null);
 });
 
 test('shows and dismisses toast notifications', async () => {

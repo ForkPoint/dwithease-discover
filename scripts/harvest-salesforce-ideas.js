@@ -28,7 +28,11 @@ export function mergeCandidates(catalog, rows, harvestedAt) {
     if (!additions.length) return { catalog, additions };
     return {
         additions,
-        catalog: { ...catalog, harvestedAt, ideas: [...additions, ...catalog.ideas] },
+        catalog: {
+            ...catalog,
+            harvestedAt,
+            ideas: [...additions.map(idea => ({ ...idea, harvestedAt })), ...catalog.ideas],
+        },
     };
 }
 

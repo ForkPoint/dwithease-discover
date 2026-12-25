@@ -804,22 +804,19 @@ h1 {
     border-color: var(--line);
 }
 
-.card-date::before,
-.card-read-time::before {
+.card-date::before {
     margin-right: 10px;
     color: rgba(20, 24, 31, 0.28);
     content: "•";
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .card-date::before,
-    :root:not([data-theme="light"]) .card-read-time::before {
+    :root:not([data-theme="light"]) .card-date::before {
         color: rgba(241, 245, 249, 0.28);
     }
 }
 
-:root[data-theme="dark"] .card-date::before,
-:root[data-theme="dark"] .card-read-time::before {
+:root[data-theme="dark"] .card-date::before {
     color: rgba(241, 245, 249, 0.28);
 }
 
@@ -1014,7 +1011,6 @@ h1 {
 .card-source-group,
 .card-source,
 .card-date,
-.card-read-time,
 .card-title,
 .card-copy,
 .tag,

@@ -75,6 +75,18 @@ test('parseAtomEntries parses Atom XML entries', () => {
     assert.match(entries[0].summary, /Performance improvements/);
 });
 
+test('freshness uses the article date and Atom alternate link, never the fetch date', () => {
+    const entry = parseAtomEntries('<entry><title>Example</title><link rel="self" href="https://example.com/api"/>'
+        + '<link href="https://example.com/post?a=1&amp;b=2" rel="alternate"/>'
+        + '<updated>2026-12-01T00:00:00Z</updated><published>2026-11-01T00:00:00Z</published></entry>')[0];
+    assert.equal(entry.url, 'https://example.com/post?a=1&b=2');
+    assert.equal(entry.publishedAt, '2026-11-01T00:00:00Z');
+    const undated = '<title>Example</title><link>https://example.com/post</link>';
+    assert.deepEqual(parseAtomEntries('<entry>' + undated + '</entry>'), []);
+    assert.deepEqual(parseRssItems('<item>' + undated + '</item>'), []);
+    assert.deepEqual(parseRssItems('<item>' + undated + '<pubDate>bad</pubDate></item>'), []);
+});
+
 test('parseRssItems parses RSS 2.0 XML items', () => {
     const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
@@ -335,6 +347,18 @@ test('runHarvestCli --trusted-only queues recent trusted releases straight into 
         // v3.10.0 is older than the extension window, so only v3.21.0 is queued.
         assert.equal(first.additions.length, 1);
         assert.deepEqual(queued.map(({ title }) => title), ['PWA Kit v3.21.0 (retail-react-app@10.3.0)']);
+        assert.equal(queued[0].summary, 'PWA Kit 3.21.0 adds delivery estimates and Guest Order Lookup.');
+        assert.equal((await run()).additions.length, 0);
+        const release = version => ({
+            name: version, html_url: `https://github.com/o/r/releases/tag/${version}`,
+            published_at: daysAgo(1), body: 'Maintenance.',
+        });
+        const updated = await runHarvestCli([join(directory, 'harvested-candidates.json'), '--trusted-only'], {
+            sources: [source], fetchImpl: async () => Response.json([release('v3.22.0')]), log() {},
+        });
+        assert.match(updated.additions[0].summary, /PWA Kit v3\.22\.0 is available/);
+        const dev = JSON.parse(await readFile(join(directory, 'feed-dev.json'), 'utf8'));
+        assert.deepEqual(dev.items.map(i => i.title), ['PWA Kit v3.22.0']);
         assert.equal((await run()).additions.length, 0);
     } finally {
         await rm(directory, { recursive: true, force: true });
@@ -422,6 +446,22 @@ test('publication source filters drop listings, case studies, and sponsored post
     assert.equal(paymentsDive({ title: 'Illinois fights for interchange law', summary: '', url: 'https://www.paymentsdive.com/news/illinois/3/' }), false);
 });
 
+test('framework updates cover storefront and SFCC releases separately from how-to articles', () => {
+    const examples = [
+        ['Next.js', 'Next.js 16.5', true],
+        ['Next.js', 'Ship less JavaScript in Next.js', false],
+        ['Rhino Inquisitor', 'B2C Commerce 27.1: Fraud Constants, Stock, and Replication', true],
+        ['Rhino Inquisitor', 'Large SFCC Code Deploys: 413s, Batching, and the b2c CLI', false],
+        ['Salesforce Commerce Blog', 'What’s New in B2C Commerce: The September 2026 Release', true],
+        ['Universal Commerce Protocol Releases', 'Universal Commerce Protocol 2026.11.0', false],
+    ];
+    for (const [name, title, expected] of examples) {
+        const source = RSS_SOURCES.find(s => s.name === name);
+        const candidate = normalizeCandidate({ title }, source, source.tags);
+        assert.equal(candidate.tags.includes('framework-updates'), expected, title);
+    }
+});
+
 test('harvestFromSources formats release titles and caps items per source', async () => {
     const releases = JSON.stringify(['2.16.0', '2.15.0'].map((version, index) => ({
         name: `Version Packages — b2c-cli ${version},b2c-tooling-sdk ${version}`,
@@ -437,6 +477,7 @@ test('harvestFromSources formats release titles and caps items per source', asyn
     const candidates = await harvestFromSources([source], async () => new Response(releases));
 
     assert.deepEqual(candidates.map(({ title }) => title), ['B2C CLI 2.16.0']);
+    assert.ok(candidates[0].tags.includes('framework-updates'));
 });
 
 test('research source filters keep agent, performance, and commerce search posts only', () => {

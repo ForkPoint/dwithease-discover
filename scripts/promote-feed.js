@@ -4,28 +4,58 @@ import { pathToFileURL } from 'node:url';
 import { FeedSchema } from './feed-schema.ts';
 import { generateAtom, generateRss } from './write-syndication.ts';
 import { withSourceIcon } from './source-icons.js';
+import { EXTENSION_WINDOW_DAYS, RSS_SOURCES, keepLatestReleases, readJson } from './harvest-rss-sources.js';
 
-export function getPromotableItems(devFeed, liveFeed) {
-    const liveUrls = new Set(liveFeed.items.map((i) => i.url));
-    const liveIds = new Set(liveFeed.items.map((i) => i.id));
+export function getPromotableItems(devFeed, archive) {
+    const publishedUrls = new Set(archive.items.map((i) => i.url));
+    const publishedIds = new Set(archive.items.map((i) => i.id).filter(Boolean));
 
-    return devFeed.items.filter((item) => {
-        // We only promote editorial items; promotions are managed separately
-        if (item.type === 'promotion') return false;
-        return !liveUrls.has(item.url) && !liveIds.has(item.id);
-    });
+    const queued = devFeed.items.filter((item) => item.type !== 'promotion'
+        && !publishedUrls.has(item.url) && !publishedIds.has(item.id));
+    return keepLatestReleases(queued, RSS_SOURCES, archive.items);
 }
 
-// Release the queue in publication order so a backlog drains oldest-first.
-export function selectBatch(items, limit = Infinity) {
-    return [...items]
-        .sort((a, b) => new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime())
-        .slice(0, limit);
+export const NEWS_REVIEW_DAYS = 14;
+const MAX_DAILY_ITEMS = 3;
+
+export function needsReview(item, now = Date.now()) {
+    return item.type === 'news' && Date.parse(item.publishedAt) < now - NEWS_REVIEW_DAYS * 86_400_000;
+}
+
+function priority(item) {
+    if (item.tags.includes('breaking-change')) return -1;
+    if (item.tags.includes('release-notes') || isFrameworkUpdate(item)) return 0;
+    return item.type === 'news' ? 1 : 2;
+}
+
+function isFrameworkUpdate(item) {
+    return item.tags.includes('framework-updates');
+}
+
+function eligibleItems(items, now) {
+    return items.filter(item => !needsReview(item, now) && Date.parse(item.publishedAt) <= now);
+}
+
+function comparePriority(a, b) {
+    const tier = priority(a) - priority(b);
+    if (tier) return tier;
+    const sfccFirst = Number(b.tags.includes('sfcc')) - Number(a.tags.includes('sfcc'));
+    if (sfccFirst) return sfccFirst;
+    const oldestFirst = Date.parse(a.publishedAt) - Date.parse(b.publishedAt);
+    return priority(a) === 2 ? oldestFirst : -oldestFirst;
+}
+
+export function selectBatch(items, limit = MAX_DAILY_ITEMS, now = Date.now()) {
+    const ranked = eligibleItems(items, now).sort(comparePriority);
+    if (ranked.every(isFrameworkUpdate)) return ranked.slice(0, limit);
+
+    const firstUpdate = ranked.find(isFrameworkUpdate);
+    return ranked.filter(item => item === firstUpdate || !isFrameworkUpdate(item)).slice(0, limit);
 }
 
 // The extension hides editorial items older than this, so the live feed drops them too.
 // feed-archive.json keeps every published item for the Discover site and RSS/Atom.
-export const LIVE_WINDOW_DAYS = 60;
+export const LIVE_WINDOW_DAYS = EXTENSION_WINDOW_DAYS;
 
 export function liveWindow(archiveFeed, now = Date.now()) {
     const cutoff = now - LIVE_WINDOW_DAYS * 86_400_000;
@@ -37,15 +67,6 @@ export function liveWindow(archiveFeed, now = Date.now()) {
 
 function sameItems(left, right) {
     return JSON.stringify(left.items) === JSON.stringify(right.items);
-}
-
-async function readJsonOr(path, fallback) {
-    try {
-        return JSON.parse(await readFile(path, 'utf8'));
-    } catch (error) {
-        if (error.code === 'ENOENT') return fallback;
-        throw error;
-    }
 }
 
 export function mergeAndSortFeed(liveFeed, newItems, timestamp = new Date().toISOString()) {
@@ -91,7 +112,8 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
     let itemId = null;
     let dryRun = false;
     let listOnly = false;
-    let limit = Infinity;
+    let limit = MAX_DAILY_ITEMS;
+    let scheduled = false;
 
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--from' && args[i + 1]) fromPath = args[++i];
@@ -103,40 +125,58 @@ export async function runPromoteCli(args = process.argv.slice(2), { stdout = pro
         else if (args[i] === '--limit' && args[i + 1]) limit = Number(args[++i]);
         else if (args[i] === '--dry-run') dryRun = true;
         else if (args[i] === '--list') listOnly = true;
+        else if (args[i] === '--scheduled') scheduled = true;
     }
     archivePath ??= join(dirname(toPath), 'feed-archive.json');
 
-    if (!(limit === Infinity || (Number.isInteger(limit) && limit > 0))) {
-        throw new Error('--limit must be a positive integer');
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_DAILY_ITEMS) {
+        throw new Error('--limit must be an integer from 1 to 3');
     }
 
     const devFeed = JSON.parse(await readFile(fromPath, 'utf8'));
     const liveFeed = JSON.parse(await readFile(toPath, 'utf8'));
     // The archive is the record of everything published. Before it exists, the live feed is that record.
-    const archiveFeed = await readJsonOr(archivePath, liveFeed);
+    const archiveFeed = await readJson(archivePath, liveFeed);
 
     const promotable = getPromotableItems(devFeed, archiveFeed);
+    const eligible = eligibleItems(promotable, now);
+    const held = promotable.filter(item => !eligible.includes(item));
+    let itemsToPromote = selectBatch(eligible, limit, now);
 
     if (listOnly) {
-        stdout.write(`Found ${promotable.length} promotable editorial item(s) in ${fromPath}:\n\n`);
-        promotable.forEach((item, idx) => {
+        stdout.write(`Found ${eligible.length} promotable editorial item(s) in ${fromPath}:\n\n`);
+        const remaining = eligible.filter(item => !itemsToPromote.includes(item)).sort(comparePriority);
+        [...itemsToPromote, ...remaining].forEach((item, idx) => {
+            if (idx === itemsToPromote.length) stdout.write('Remaining queue:\n');
             stdout.write(`[${idx + 1}] ${item.title}\n`);
             stdout.write(`    ID:        ${item.id}\n`);
             stdout.write(`    Published: ${item.publishedAt}\n`);
             stdout.write(`    Source:    ${item.source?.name} (${item.url})\n\n`);
         });
+    }
+    for (const item of held) {
+        const reason = needsReview(item, now) ? 'News needs review' : 'Future publication';
+        stdout.write(`${reason}: [${item.id}] ${item.title}\n`);
+    }
+    if (listOnly) return;
+
+    // A scheduled retry must not consume another batch after a successful push.
+    const today = new Date(now);
+    const updatedDay = new Date(archiveFeed.updatedAt).toISOString().slice(0, 10);
+    if (scheduled && ([0, 6].includes(today.getUTCDay()) || updatedDay === today.toISOString().slice(0, 10))) {
+        stdout.write('Outside the weekday publishing window or already published today.\n');
         return;
     }
 
-    let itemsToPromote = promotable;
     if (itemId) {
-        itemsToPromote = promotable.filter((i) => i.id === itemId || i.url === itemId);
+        // Naming one item explicitly is the editor's reapproval of older news.
+        itemsToPromote = promotable.filter((i) => (i.id === itemId || i.url === itemId)
+            && Date.parse(i.publishedAt) <= now);
         if (itemsToPromote.length === 0) {
             stdout.write(`No promotable item found with ID or URL "${itemId}".\n`);
             return;
         }
     }
-    itemsToPromote = selectBatch(itemsToPromote, limit);
 
     if (itemsToPromote.length === 0) {
         stdout.write(`No new items to promote from ${fromPath} to ${toPath}.\n`);

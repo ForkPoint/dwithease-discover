@@ -41,21 +41,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          # Official PWA Kit releases skip review and go straight to the publish queue.
+          # Keep valid releases when another trusted source fails, then report the failure.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             git fetch origin main
             git switch -C main origin/main
-            npm run harvest:rss-sources -- --trusted-only
+            status=0
+            npm run harvest:rss-sources -- --trusted-only || status=$?
             if git diff --quiet -- feed-dev.json; then
-              exit 0
+              exit "$status"
             fi
             npm run validate:feed -- feed-dev.json
             git add feed-dev.json
-            git commit -m "data: queue PWA Kit releases"
+            git commit -m "data: queue trusted SFCC releases"
             if git push origin HEAD:main; then
-              exit 0
+              exit "$status"
             fi
             echo "Push attempt $attempt failed. Retrying from the newest main."
           done

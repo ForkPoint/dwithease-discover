@@ -1,9 +1,7 @@
 name: Publish queued feed items
 
-# Releases three curated items from feed-dev.json to feed-archive.json every weekday.
+# Publishes up to three approved items per UTC weekday.
 # feed-live.json keeps the last 60 days of the archive, which is what the extension reads.
-# About 10 items a week matches what the sources produce and stays within the
-# 20 items the extension keeps, so weekly readers still see every item.
 on:
   schedule:
     - cron: '0 8 * * 1-5'
@@ -19,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Override with the FEED_PUBLISH_LIMIT repository variable.
+  # The repository variable can reduce the batch to one or two items.
   PUBLISH_LIMIT: ${{ vars.FEED_PUBLISH_LIMIT || '3' }}
 
 jobs:
@@ -50,10 +48,13 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            npm run promote:feed -- --limit "$PUBLISH_LIMIT"
+            npm run promote:feed -- --limit "$PUBLISH_LIMIT" --scheduled
 
             if git diff --quiet -- feed-live.json feed-archive.json; then
-              echo "Publish queue is empty."
+              echo "No feed changes for this run."
+              if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then
+                gh workflow run pages.yml --ref main
+              fi
               exit 0
             fi
 

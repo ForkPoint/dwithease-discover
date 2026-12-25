@@ -94,7 +94,7 @@ ${entriesXml}
 }
 
 async function main() {
-    const feedPath = process.argv[2] ?? 'feed-live.json';
+    const feedPath = process.argv[2] ?? 'feed-archive.json';
     const rssPath = process.argv[3] ?? 'rss.xml';
     const atomPath = process.argv[4] ?? 'atom.xml';
 

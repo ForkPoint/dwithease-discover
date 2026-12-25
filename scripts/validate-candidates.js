@@ -25,12 +25,15 @@ export function validateCandidateData(data) {
     };
 
     if (Array.isArray(data?.candidates)) {
+        const ids = new Map();
         data.candidates.forEach((candidate, index) => {
             const label = `candidates[${index}] ${candidate?.id ?? ''}`.trim();
             checkUnique(candidate?.url, label);
             try {
                 // A candidate is valid when accepting it as-is yields a schema-valid feed item.
-                FeedItemSchema.parse(normalizeCuratedItem(candidate));
+                const item = FeedItemSchema.parse(normalizeCuratedItem(candidate));
+                if (ids.has(item.id) && ids.get(item.id) !== item.url) errors.push(`${label}: duplicate ID`);
+                ids.set(item.id, item.url);
             } catch (error) {
                 errors.push(`${label}: ${error.message.split('\n')[0]}`);
             }

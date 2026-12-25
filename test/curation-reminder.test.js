@@ -6,6 +6,13 @@ import { queuedItems, reminderBody, staleCandidates } from '../scripts/curation-
 
 const NOW = Date.parse('2026-11-10T00:00:00Z');
 
+test('news held for review triggers a reminder even when guides remain', () => {
+    const news = { id: 'old', title: 'Market news', type: 'news', url: 'https://a', publishedAt: '2026-10-01T00:00:00Z' };
+    const devItems = [news, { type: 'article', url: 'https://b', publishedAt: news.publishedAt }];
+    assert.match(reminderBody({ devItems }, NOW), /freshness review[\s\S]*Market news/);
+    assert.equal(reminderBody({ devItems, liveItems: [news] }, NOW), '');
+});
+
 test('staleCandidates returns candidates that waited longer than 3 days', () => {
     const candidates = [
         { id: 'fresh', harvestedAt: '2026-11-09T00:00:00Z' },

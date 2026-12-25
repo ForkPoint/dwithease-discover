@@ -1,16 +1,22 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 import {
     EXTENSION_WINDOW_DAYS,
+    RSS_SOURCES,
     cleanText,
     isEnglish,
+    keepLatestReleases,
     loadRejectedUrls,
+    readJson,
     recordRejection,
     rejectedPathFor,
     slugify,
+    withFrameworkTopic,
 } from './harvest-rss-sources.js';
 import { withSourceIcon } from './source-icons.js';
+import { FeedItemSchema } from './feed-schema.ts';
 
 export function normalizeTag(tag) {
     return slugify(tag).slice(0, 32);
@@ -68,14 +74,14 @@ export function normalizeCuratedItem(candidate, overrides = {}) {
             url: sourceUrl,
         },
         publishedAt,
-        tags,
+        tags: overrides.tags ? tags : withFrameworkTopic(tags, sourceName, cleanTitle),
         cta: {
             label: ctaLabel || 'Read update',
         },
     });
 }
 
-export function addItemToFeed(feed, item) {
+export function addItemToFeed(feed, item, published = []) {
     const updated = {
         ...feed,
         updatedAt: new Date().toISOString(),
@@ -88,6 +94,17 @@ export function addItemToFeed(feed, item) {
 
     if (existingIndex >= 0) {
         throw new Error(`Feed already contains an item with ID "${item.id}" or URL "${item.url}"`);
+    }
+
+    // Replace older queued versions, while retaining every archived version.
+    const release = RSS_SOURCES.some(source => source.type === 'github-releases' && source.name === item.source?.name);
+    if (release) {
+        if (!keepLatestReleases([item], RSS_SOURCES, [...published, ...feed.items]).length) {
+            throw new Error(`A newer or equivalent release already exists for ${item.source.name}`);
+        }
+        const publishedIds = new Set(published.map(existing => existing.id));
+        updated.items = updated.items.filter(existing =>
+            existing.source?.name !== item.source.name || publishedIds.has(existing.id));
     }
 
     // Insert after promotions, ordered by publishedAt descending among editorial items
@@ -116,23 +133,26 @@ export async function loadCandidates(filePath) {
         if (Array.isArray(parsed.ideas)) {
             // Support salesforce-ideas format as candidate input
             return parsed.ideas.map((idea) => ({
-                id: slugify(`salesforce-idea-${idea.title || idea.id}`),
+                id: slugify(`salesforce-idea-${idea.id || idea.title}`),
                 type: 'article',
                 title: idea.title,
                 summary: `Delivered Salesforce Commerce Idea (${idea.availability || 'Delivered'}, ${idea.points || 0} points).`,
-                url: idea.releaseNotesUrl || idea.ideaUrl,
+                url: idea.ideaUrl,
+                legacyId: slugify(`salesforce-idea-${idea.title}`),
+                legacyUrl: idea.releaseNotesUrl,
                 source: {
                     name: 'Salesforce IdeaExchange',
                     url: 'https://ideas.salesforce.com/',
                 },
-                publishedAt: new Date().toISOString(),
+                publishedAt: idea.harvestedAt || parsed.harvestedAt || new Date().toISOString(),
                 tags: ['sfcc', 'ideaexchange', 'commerce'],
                 cta: { label: 'View idea' },
             }));
         }
-        return [];
-    } catch {
-        return [];
+        throw new Error(`Unknown candidate format: ${filePath}`);
+    } catch (error) {
+        if (error.code === 'ENOENT') return [];
+        throw error;
     }
 }
 
@@ -166,28 +186,24 @@ export async function curateCandidate({
     overrides = {},
     feed,
     candidates,
+    published = [],
 }) {
+    const remaining = candidates.filter(c => c.id !== candidate.id || c.url !== candidate.url);
     if (action === 'accept') {
-        const item = normalizeCuratedItem(candidate, overrides);
-        const updatedFeed = addItemToFeed(feed, item);
-        const updatedCandidates = candidates.filter(
-            (c) => c.id !== candidate.id && c.url !== candidate.url
-        );
+        const item = FeedItemSchema.parse(normalizeCuratedItem(candidate, overrides));
+        const updatedFeed = addItemToFeed(feed, item, published);
         return {
             item,
             feed: updatedFeed,
-            candidates: updatedCandidates,
+            candidates: remaining,
         };
     }
 
     if (action === 'reject') {
-        const updatedCandidates = candidates.filter(
-            (c) => c.id !== candidate.id && c.url !== candidate.url
-        );
         return {
             item: null,
             feed,
-            candidates: updatedCandidates,
+            candidates: remaining,
         };
     }
 
@@ -222,13 +238,34 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
     let candidates = await loadCandidates(candidatesPath);
     const feedContent = await readFile(feedPath, 'utf8');
     let feed = JSON.parse(feedContent);
+    const directory = dirname(feedPath);
+    const archive = await readJson(join(directory, 'feed-archive.json'), null)
+        ?? await readJson(join(directory, 'feed-live.json'), { items: [] });
+    const published = archive.items;
 
     // Skip anything already queued or rejected, which matters for the ideas file that is never rewritten.
+    const known = [...feed.items, ...published];
     const handledUrls = new Set([
-        ...feed.items.map(({ url }) => url),
+        ...known.map(({ url }) => url),
         ...await loadRejectedUrls(rejectedPathFor(candidatesPath)),
     ]);
-    candidates = candidates.filter(({ url }) => !handledUrls.has(url));
+    // Older decisions used release-note URLs. Shared notes cannot identify an individual idea.
+    const original = candidates;
+    candidates = keepLatestReleases(candidates, RSS_SOURCES, known).filter(candidate => {
+        if (handledUrls.has(candidate.url)) return false;
+        if (!candidate.legacyId) return true;
+        if (known.some(item => item.id === candidate.id
+            || (item.id === candidate.legacyId && item.url === candidate.legacyUrl))) return false;
+        return !candidate.legacyUrl || !handledUrls.has(candidate.legacyUrl)
+            || original.some(other => other !== candidate && other.legacyUrl === candidate.legacyUrl);
+    });
+
+    function findCandidate(target) {
+        const matches = candidates.filter(c => c.id === target || c.url === target
+            || c.legacyId === target || c.legacyUrl === target);
+        if (matches.length > 1) throw new Error(`Ambiguous candidate "${target}". Select a unique ID or URL.`);
+        return matches[0];
+    }
 
     if (listOnly) {
         stdout.write(`Found ${candidates.length} candidate(s) in ${candidatesPath}:\n\n`);
@@ -242,12 +279,12 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
     }
 
     if (acceptTarget) {
-        const match = candidates.find((c) => c.id === acceptTarget || c.url === acceptTarget);
+        const match = findCandidate(acceptTarget);
         if (!match) {
             stdout.write(`Candidate "${acceptTarget}" not found in ${candidatesPath}.\n`);
             return;
         }
-        const result = await curateCandidate({ candidate: match, action: 'accept', feed, candidates });
+        const result = await curateCandidate({ candidate: match, action: 'accept', feed, candidates, published });
         feed = result.feed;
         candidates = result.candidates;
         await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`);
@@ -259,15 +296,15 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
     }
 
     if (rejectTarget) {
-        const match = candidates.find((c) => c.id === rejectTarget || c.url === rejectTarget);
+        const match = findCandidate(rejectTarget);
         if (!match) {
             stdout.write(`Candidate "${rejectTarget}" not found in ${candidatesPath}.\n`);
             return;
         }
         const result = await curateCandidate({ candidate: match, action: 'reject', feed, candidates });
         candidates = result.candidates;
-        await saveCandidates(candidatesPath, candidates);
         await recordRejection(rejectedPathFor(candidatesPath), match.url);
+        await saveCandidates(candidatesPath, candidates);
         stdout.write(`✗ Rejected "${match.title}" from ${candidatesPath}\n`);
         return;
     }
@@ -298,7 +335,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
 
         if (answer === 'a') {
             try {
-                const result = await curateCandidate({ candidate, action: 'accept', feed, candidates });
+                const result = await curateCandidate({ candidate, action: 'accept', feed, candidates, published });
                 feed = result.feed;
                 candidates = result.candidates;
                 await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`);
@@ -318,7 +355,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
             if (newTagsStr) overrides.tags = newTagsStr.split(',').map((t) => t.trim());
 
             try {
-                const result = await curateCandidate({ candidate, action: 'accept', overrides, feed, candidates });
+                const result = await curateCandidate({ candidate, action: 'accept', overrides, feed, candidates, published });
                 feed = result.feed;
                 candidates = result.candidates;
                 await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`);
@@ -330,8 +367,8 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
         } else if (answer === 'r') {
             const result = await curateCandidate({ candidate, action: 'reject', feed, candidates });
             candidates = result.candidates;
-            await saveCandidates(candidatesPath, candidates);
             await recordRejection(rejectedPathFor(candidatesPath), candidate.url);
+            await saveCandidates(candidatesPath, candidates);
             stdout.write(`✗ Rejected candidate.\n\n`);
         } else {
             stdout.write(`Skipped.\n\n`);

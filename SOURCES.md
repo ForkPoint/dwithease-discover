@@ -12,8 +12,12 @@ This file records the inputs for `feed-dev.json`.
 - Keep links to source pages. Do not copy full article text.
 - Remove duplicate URLs and duplicate item IDs.
 - Sort editorial items by `publishedAt`, newest first.
-- Review every item before it moves to `feed-live.json`.
-- The RSS harvester skips posts older than 60 days, because the extension hides them.
+- Give SFCC practitioners first priority. Keep broader ecommerce stories when they help someone build or run a storefront.
+- Use `framework-updates` for version announcements and release reviews covering B2C Commerce, PWA Kit, Storefront Next, Commerce SDKs, B2C CLI and Next.js. Keep setup guides, performance tips and migration tutorials under their product topics.
+- Review the pending harvest PR alongside the unpublished queue in chat. Group recommendations by decision and show the source, age, title and relevance of each item. Apply approved picks and individual overrides.
+- Summarize the practical impact in one sentence. Flag breaking changes with `breaking-change` and releases with `release-notes`. Use `news` for time-sensitive coverage so it returns to review after 14 days.
+- Only stable PWA Kit and Storefront Next `x.y.0` releases skip review. When their notes lack a clear change description, give the project, version and official release link.
+- The RSS harvester skips posts with missing or invalid dates and posts older than 60 days.
 - Candidates arrive gradually. Each run adds at most 3 new review candidates, newest first and one source at a time, and adds none while 15 candidates already wait for review. Posts held back are picked up on a later run while they are still in their source's feed.
 - Each review source has an `addedAt` date in `scripts/harvest-rss-sources.js`. The harvester skips posts published before it, so a new source does not flood review with its backlog. Set it to the day you add the source.
 - `npm run curate -- --reject <id>` records the URL in `rejected-candidates.json`. The RSS harvester skips these URLs, so rejected items do not return.
@@ -54,10 +58,12 @@ This file records the inputs for `feed-dev.json`.
 | Retail TouchPoints, Retail Brew, eMarketer | — | Not harvested | Feeds returned HTTP 403 on 2026-12-03. |
 | CXL, Ecommerce Times, Search Engine Land, Finextra | — | Not harvested | Feeds returned HTTP 403 on 2026-12-07. |
 | PYMNTS, Internet Retailing, Ecommerce News EU, Nielsen Norman Group, Vercel | — | Not harvested | Checked on 2026-12-07. Mostly general finance, retail business, UX training, or vendor news. |
-| Contentful | https://www.contentful.com/blog/ | Not harvested | Checked on 2026-12-18. Most feed items, including the Salesforce Commerce Cloud posts, have no `pubDate`, so the harvester would date them on the day it finds them. |
+| Contentful | https://www.contentful.com/blog/ | Not harvested | Checked on 2026-12-18. Most feed items, including the Salesforce Commerce Cloud posts, have no `pubDate` and would be skipped. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
-Release sources (GitHub Releases API) offer only their newest matching release on each run, so a backlog of versions never reaches review or the queue. When a newer release arrives while an older one from the same source still waits for review, the newer one replaces it, even when the review list is full.
+GitHub release sources offer only their newest matching version. A newer candidate replaces the previous pending version even when the review list is full. Once approved, it supersedes older unpublished versions from that source. The archive retains published releases.
+
+Salesforce ideas use their unique IdeaExchange ID and idea URL. A single release-notes page can cover several ideas. Review any ambiguous older URL decisions individually.
 
 ## Product sources
 
@@ -70,10 +76,6 @@ Release sources (GitHub Releases API) offer only their newest matching release o
 
 ## Current feed corpus
 
-`feed-dev.json` contains:
-
-- 47 editorial items.
-- 4 promotion items.
-- 51 items in total.
+`feed-dev.json` contains approved editorial items and promotions. Run `npm run promote:feed -- --list` for the current queue and review holds.
 
 `feed-archive.json` contains every published editorial item and the storefront tool promotions. `feed-live.json` holds the same promotions and the editorial items from the last 60 days. The publish job rebuilds it from the archive.

@@ -22,7 +22,7 @@ See [SOURCES.md](SOURCES.md) for the full source list and curation rules.
 
 ## Feed format
 
-Both public endpoints use the current JSON format:
+All three JSON feeds use the same format.
 
 ```json
 {
@@ -38,15 +38,21 @@ Each item has a stable slug ID, a type, an HTTPS URL, source details, a publicat
 this URL from `sources.json`, so consumers can render icons from the feed alone. Older
 feeds without this field remain valid. Unknown sources use the publisher's fallback SVG.
 
-The development feed contains the curation corpus. The live feed remains empty until that corpus is approved. Validate both files before publication:
+Validate the development feed, published archive and live window together.
 
 ```sh
-npm run validate:feed -- feed-live.json feed-dev.json
+npm run validate:feed -- feed-live.json feed-archive.json feed-dev.json
 ```
 
 ### Publishing schedule
 
-`feed-dev.json` acts as the publish queue. Every weekday at 08:00 UTC, the `Publish queued feed items` workflow moves the 3 oldest unpublished editorial items to `feed-archive.json`, rebuilds `feed-live.json` from the archive's last 60 days, regenerates `rss.xml` and `atom.xml` from the archive, commits to `main`, and deploys the site. That is about 15 items a week, which clears the backlog before queued items pass the 60-day limit. On days with nothing to publish, the run still drops items that have aged out of `feed-live.json`.
+Every weekday at 08:00 UTC the publisher selects up to three approved items from `feed-dev.json`. Breaking changes go first, followed by releases, current news and guides. Within each group, SFCC coverage takes precedence. Releases and news run newest first, guides oldest first.
+
+When other eligible stories are waiting, at most one `framework-updates` item can publish that day. If only framework updates qualify, they can fill the batch. The next run ranks deferred updates again.
+
+News older than 14 days waits for editorial review. Run `npm run promote:feed -- --list` to see the order and holds. After review, `npm run promote:feed -- --item <id>` explicitly publishes one item locally, including held news. To retire a queued story, remove its unpublished entry from `feed-dev.json` and record its URL in `rejected-candidates.json`.
+
+The workflow updates `feed-archive.json`, rebuilds `feed-live.json` from the last 60 days, generates RSS and Atom from the full archive and deploys the site. Pages checks both XML files against the archive before uploading. Quiet days still age items out of the live feed. Scheduled retries skip publication if the archive was already updated that UTC day.
 
 `feed-archive.json` is the record of everything published, so an item that ages out of `feed-live.json` is never published again. The Discover site shows the archive by default. Add `?feed=live` to see what the extension receives, or `?feed=dev` to see the queue.
 
@@ -58,10 +64,10 @@ Stable PWA Kit releases and Storefront Next `x.y.0` releases skip review: the RS
 
 The extension keeps at most 20 Discover items and hides items whose `publishedAt` is older than 60 days. A delayed article still shows as unread, but an article older than 60 days never appears. `npm run curate -- --accept` warns when an article is older than 46 days.
 
-The workflow publishes 3 items per run. Set the `FEED_PUBLISH_LIMIT` repository variable to change this. To publish one batch locally:
+Set `FEED_PUBLISH_LIMIT` to 1 or 2 to reduce the default batch. Preview a batch locally with the following command.
 
 ```sh
-npm run promote:feed -- --limit 1
+npm run promote:feed -- --dry-run
 ```
 
 ## UX authoring guidance

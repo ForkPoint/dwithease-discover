@@ -47,7 +47,7 @@ export function slugify(text) {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '')
-        .slice(0, 100) || 'candidate-item';
+        .slice(0, 100).replace(/-$/, '') || 'candidate-item';
 }
 
 export function cleanText(text) {
@@ -56,10 +56,10 @@ export function cleanText(text) {
         .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
         .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(Number(num)))
         .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-        .replace(/<[^>]+>/g, ' ')
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
+        .replace(/<[^>]+>/g, ' ')
         .replace(/&quot;/g, '"')
         .replace(/&#39;|&apos;/g, "'")
         .replace(/\s+/g, ' ')
@@ -72,14 +72,18 @@ export function parseAtomEntries(xmlString) {
 
     for (const block of entryBlocks) {
         const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-        const linkMatch = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>(?:<\/link>)?/i)
-            || block.match(/<link>([^<]+)<\/link>/i);
-        const updatedMatch = block.match(/<(?:updated|published)[^>]*>([\s\S]*?)<\/(?:updated|published)>/i);
+        const links = block.match(/<link\b[^>]*\bhref=["'][^"']+["'][^>]*>/gi) ?? [];
+        const alternate = links.find(link => /\brel=["']alternate["']/i.test(link))
+            ?? links.find(link => !/\brel=/i.test(link));
+        const linkMatch = alternate?.match(/\bhref=["']([^"']+)["']/i) ?? block.match(/<link>([^<]+)<\/link>/i);
+        const updatedMatch = block.match(/<published\b[^>]*>([\s\S]*?)<\/published>/i)
+            ?? block.match(/<updated\b[^>]*>([\s\S]*?)<\/updated>/i);
         const summaryMatch = block.match(/<(?:summary|content)[^>]*>([\s\S]*?)<\/(?:summary|content)>/i);
 
         const title = cleanText(titleMatch ? titleMatch[1] : '');
-        const url = linkMatch ? linkMatch[1].trim() : '';
-        const publishedAt = updatedMatch ? updatedMatch[1].trim() : new Date().toISOString();
+        const url = cleanText(linkMatch?.[1]);
+        const publishedAt = updatedMatch?.[1].trim();
+        if (!Number.isFinite(Date.parse(publishedAt))) continue;
         const rawSummary = cleanText(summaryMatch ? summaryMatch[1] : '');
         const summary = rawSummary.slice(0, 260) || title;
 
@@ -104,12 +108,9 @@ export function parseRssItems(xmlString) {
 
         const title = cleanText(titleMatch ? titleMatch[1] : '');
         const url = linkMatch ? cleanText(linkMatch[1]) : '';
-        let publishedAt;
-        try {
-            publishedAt = dateMatch ? new Date(cleanText(dateMatch[1])).toISOString() : new Date().toISOString();
-        } catch {
-            publishedAt = new Date().toISOString();
-        }
+        const timestamp = Date.parse(cleanText(dateMatch?.[1]));
+        if (!Number.isFinite(timestamp)) continue;
+        const publishedAt = new Date(timestamp).toISOString();
         const rawSummary = stripFeedFooter(cleanText(descMatch ? descMatch[1] : ''));
         const summary = rawSummary.slice(0, 260) || title;
 
@@ -145,7 +146,9 @@ export function parseGithubReleases(jsonText) {
     return releases
         .filter((release) => !release.draft && !release.prerelease && release.html_url && release.published_at)
         .map((release) => {
-            const title = cleanText(release.name || release.tag_name);
+            const name = cleanText(release.name || release.tag_name);
+            const version = release.tag_name?.match(/\d+\.\d+\.\d+/)?.[0];
+            const title = version && !name.includes(version) ? `${version} ${name}` : name;
             return {
                 title,
                 url: release.html_url,
@@ -244,6 +247,19 @@ export function isEnglish(entry) {
     return (english?.[1] ?? 0) >= ENGLISH_MIN_SCORE;
 }
 
+const NEXT_RELEASE_TITLE = /^next\.js \d+\.\d+$/i;
+
+export function withFrameworkTopic(tags, sourceName, title) {
+    if (tags.includes('framework-updates') || tags.includes('nightly')) return tags;
+    const isRelease = FRAMEWORK_RELEASE_SOURCES.has(sourceName)
+        || (sourceName === 'Next.js' && NEXT_RELEASE_TITLE.test(title))
+        || (tags.includes('sfcc') && (
+            /^B2C Commerce \d+\.\d+\b/i.test(title)
+            || /\bB2C Commerce\b.*\brelease\b/i.test(title)
+        ));
+    return isRelease && tags.length < 8 ? [...tags, 'framework-updates'] : tags;
+}
+
 export function normalizeCandidate(entry, source, defaultTags = ['sfcc', 'commerce']) {
     return {
         id: slugify(`${source.name}-${entry.title}`),
@@ -256,7 +272,7 @@ export function normalizeCandidate(entry, source, defaultTags = ['sfcc', 'commer
             url: source.url,
         },
         publishedAt: entry.publishedAt,
-        tags: defaultTags,
+        tags: withFrameworkTopic(defaultTags, source.name, entry.title),
         cta: {
             label: 'Read update',
         },
@@ -269,12 +285,9 @@ export function rejectedPathFor(candidatesPath) {
 }
 
 export async function loadRejectedUrls(filePath) {
-    try {
-        const parsed = JSON.parse(await readFile(filePath, 'utf8'));
-        return new Set(parsed.urls ?? []);
-    } catch {
-        return new Set();
-    }
+    const parsed = await readJson(filePath, { urls: [] });
+    if (!Array.isArray(parsed.urls)) throw new Error(`Invalid rejection list: ${filePath}`);
+    return new Set(parsed.urls);
 }
 
 export async function recordRejection(filePath, url) {
@@ -284,6 +297,7 @@ export async function recordRejection(filePath, url) {
 }
 
 export function mergeCandidates(existingCandidates = [], newEntries = [], knownUrls = new Set()) {
+    existingCandidates = existingCandidates.filter(item => !knownUrls.has(item.url));
     const seenUrls = new Set([...knownUrls]);
     const seenIds = new Set(existingCandidates.map((c) => c.id));
     existingCandidates.forEach((c) => seenUrls.add(c.url));
@@ -336,7 +350,7 @@ export const RSS_SOURCES = [
         url: 'https://github.com/SalesforceCommerceCloud/pwa-kit/releases.atom',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/pwa-kit/releases?per_page=30',
         type: 'github-releases',
-        tags: ['pwa-kit', 'release-notes', 'sfcc'],
+        tags: ['pwa-kit', 'release-notes', 'sfcc', 'framework-updates'],
         filter: (entry) => !entry.url.includes('nightly') && !entry.title.toLowerCase().includes('nightly'),
         titlePrefix: 'PWA Kit ',
         // Official SFCC releases skip review and go straight to the publish queue.
@@ -413,7 +427,7 @@ export const RSS_SOURCES = [
         url: 'https://github.com/SalesforceCommerceCloud/storefront-next-template/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/storefront-next-template/releases?per_page=30',
         type: 'github-releases',
-        tags: ['storefront-next', 'release-notes', 'sfcc'],
+        tags: ['storefront-next', 'release-notes', 'sfcc', 'framework-updates'],
         filter: isMinorRelease,
         titlePrefix: 'Storefront Next ',
         // Official SFCC template releases skip review and go straight to the publish queue.
@@ -425,7 +439,7 @@ export const RSS_SOURCES = [
         url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases?per_page=30',
         type: 'github-releases',
-        tags: ['scapi', 'release-notes', 'sfcc'],
+        tags: ['scapi', 'release-notes', 'sfcc', 'framework-updates'],
         filter: isMinorRelease,
         titlePrefix: 'Commerce SDK Isomorphic ',
     },
@@ -435,7 +449,7 @@ export const RSS_SOURCES = [
         url: 'https://github.com/SalesforceCommerceCloud/commerce-sdk/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/commerce-sdk/releases?per_page=30',
         type: 'github-releases',
-        tags: ['scapi', 'release-notes', 'sfcc'],
+        tags: ['scapi', 'release-notes', 'sfcc', 'framework-updates'],
         filter: isMinorRelease,
         titlePrefix: 'Commerce SDK ',
     },
@@ -445,7 +459,7 @@ export const RSS_SOURCES = [
         url: 'https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases',
         feedUrl: 'https://api.github.com/repos/SalesforceCommerceCloud/b2c-developer-tooling/releases?per_page=60',
         type: 'github-releases',
-        tags: ['developer-tools', 'release-notes', 'sfcc'],
+        tags: ['developer-tools', 'release-notes', 'sfcc', 'framework-updates'],
         filter: isB2cCliMinorRelease,
         // Release names list every package; the tag carries the CLI version.
         formatTitle: (entry) => `B2C CLI ${decodeURIComponent(entry.url).match(/b2c-cli@([\d.]+)$/)[1]}`,
@@ -531,7 +545,7 @@ export const RSS_SOURCES = [
         tags: ['nextjs', 'performance', 'storefront'],
         // Keep minor releases and performance posts; security notices are advisories, not articles.
         filter: (entry) => !/security/i.test(entry.title)
-            && (/^next\.js \d+\.\d+$/i.test(entry.title)
+            && (NEXT_RELEASE_TITLE.test(entry.title)
                 || /javascript|navigation|performance|caching|rendering|bundle|hydration/i.test(entry.title)),
     },
     {
@@ -611,6 +625,10 @@ export const RSS_SOURCES = [
     },
 ];
 
+const FRAMEWORK_RELEASE_SOURCES = new Set(RSS_SOURCES
+    .filter(source => source.tags.includes('framework-updates'))
+    .map(source => source.name));
+
 // Retries absorb short network errors and brief 403/5xx responses from busy or rate-limiting
 // sites. Each wait is longer than the last: 5 s, then 15 s with the default delay.
 export const FETCH_RETRY_DELAY_MS = 5_000;
@@ -651,10 +669,10 @@ function releaseSourceNames(sources) {
 
 // Keeps only the newest pending candidate from each release source, so a release that
 // arrives while an older one still waits for review replaces it.
-export function keepLatestReleases(candidates, sources = RSS_SOURCES) {
+export function keepLatestReleases(candidates, sources = RSS_SOURCES, known = []) {
     const releaseSources = releaseSourceNames(sources);
     const newest = new Map();
-    for (const candidate of candidates) {
+    for (const candidate of [...known, ...candidates]) {
         const name = candidate.source?.name;
         if (!releaseSources.has(name)) continue;
         const current = newest.get(name);
@@ -697,7 +715,15 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
                     : source.titlePrefix && !entry.title.startsWith(source.titlePrefix)
                         ? `${source.titlePrefix}${entry.title}`
                         : entry.title;
-                harvested.push(normalizeCandidate({ ...entry, title }, source, source.tags));
+                const candidate = normalizeCandidate({ ...entry, title }, source, source.tags);
+                if (source.autoAccept) {
+                    // Reuse a complete change description only when the release notes supply one.
+                    const sentence = entry.summary.match(/^.{15,240}?[.!?](?=\s|$)/)?.[0];
+                    candidate.summary = sentence && /\b(adds?|fix(?:es)?|removes?|changes?|supports?|updates?|improves?)\b/i.test(sentence)
+                        ? sentence
+                        : `${candidate.title} is available. See the official release notes for changes and upgrade guidance.`;
+                }
+                harvested.push(candidate);
             }
         } catch (err) {
             failures.push(`${source.name}: ${describeFetchError(err)}`);
@@ -707,25 +733,27 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
     return harvested;
 }
 
-async function readJson(filePath, fallback) {
+export async function readJson(filePath, fallback) {
     try {
         return JSON.parse(await readFile(filePath, 'utf8'));
-    } catch {
-        return fallback;
+    } catch (error) {
+        if (error.code === 'ENOENT') return fallback;
+        throw new Error(`Cannot read ${filePath}: ${error.message}`, { cause: error });
     }
 }
 
-async function queueTrustedItems({ feedPath, sources, fetchImpl, knownUrls, log, retryDelayMs }) {
+async function queueTrustedItems({ feedPath, sources, fetchImpl, knownUrls, feed, published, log, retryDelayMs }) {
     // Imported lazily because curate.js imports this module.
     const { addItemToFeed, normalizeCuratedItem } = await import('./curate.js');
     const failures = [];
-    const items = (await harvestFromSources(sources, fetchImpl, failures, retryDelayMs)).filter(({ url }) => !knownUrls.has(url));
+    const fetched = await harvestFromSources(sources, fetchImpl, failures, retryDelayMs);
+    const items = keepLatestReleases(fetched, sources, [...feed.items, ...published])
+        .filter(({ url }) => !knownUrls.has(url));
 
     if (items.length === 0) {
         log('RSS Harvester: No new trusted items to queue.');
     } else {
-        let feed = await readJson(feedPath, null);
-        for (const item of items) feed = addItemToFeed(feed, normalizeCuratedItem(item));
+        for (const item of items) feed = addItemToFeed(feed, normalizeCuratedItem(item), published);
         await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`);
         log(`RSS Harvester: Queued ${items.length} trusted item(s) in ${feedPath}`);
     }
@@ -752,16 +780,20 @@ export async function runHarvestCli(
     // Feeds and the rejection list sit beside the candidates file.
     const directory = dirname(candidatesPath);
     const existingData = await readJson(candidatesPath, { candidates: [] });
-    const knownUrls = new Set();
-    for (const feedFile of ['feed-dev.json', 'feed-live.json', 'feed-archive.json']) {
-        const feed = await readJson(join(directory, feedFile), { items: [] });
-        (feed.items || []).forEach((item) => knownUrls.add(item.url));
-    }
+    const feedPath = join(directory, 'feed-dev.json');
+    const feed = await readJson(feedPath, { items: [] });
+    const live = await readJson(join(directory, 'feed-live.json'), { items: [] });
+    const archive = await readJson(join(directory, 'feed-archive.json'), { items: [] });
+    const published = [...archive.items, ...live.items];
+    const known = [...feed.items, ...published];
+    const knownUrls = new Set(known.map(item => item.url));
     for (const url of await loadRejectedUrls(rejectedPathFor(candidatesPath))) knownUrls.add(url);
 
     if (trustedOnly) {
         return queueTrustedItems({
-            feedPath: join(directory, 'feed-dev.json'),
+            feedPath,
+            feed,
+            published,
             sources: sources.filter(({ autoAccept }) => autoAccept),
             fetchImpl,
             knownUrls,
@@ -778,10 +810,12 @@ export async function runHarvestCli(
     const newCandidates = (await harvestFromSources(sources.filter(({ autoAccept }) => !autoAccept), fetchImpl, failures, retryDelayMs))
         .map((candidate) => ({ ...candidate, harvestedAt }));
 
-    // Carried-over candidates are always kept; only new ones are limited.
+    // Reconcile past decisions and superseded releases before counting free slots.
     const pending = mergeCandidates(existingData.candidates, previous, knownUrls);
+    pending.candidates = keepLatestReleases(pending.candidates, sources, known);
     const room = Math.max(0, Math.min(DAILY_CANDIDATE_LIMIT, MAX_PENDING_CANDIDATES - pending.candidates.length));
-    const fresh = interleaveBySource(mergeCandidates(pending.candidates, newCandidates, knownUrls).additions);
+    const fresh = interleaveBySource(mergeCandidates(pending.candidates,
+        keepLatestReleases(newCandidates, sources, known), knownUrls).additions);
     // A newer release replaces the pending one from its source, so it does not need free room.
     const releaseSources = releaseSourceNames(sources);
     const waitingReleases = new Set(pending.candidates.map(({ source }) => source?.name).filter((name) => releaseSources.has(name)));
@@ -797,7 +831,7 @@ export async function runHarvestCli(
     if (fresh.length > picked.length) {
         log(`RSS Harvester: Held back ${fresh.length - picked.length} new candidate(s): ${pending.candidates.length} already wait for review (limit ${DAILY_CANDIDATE_LIMIT} a day, ${MAX_PENDING_CANDIDATES} waiting).`);
     }
-    if (result.additions.length === 0 && candidates.length === pending.candidates.length) {
+    if (result.additions.length === 0 && candidates.length === existingData.candidates.length) {
         log('RSS Harvester: No new candidate articles found.');
     } else {
         const output = {

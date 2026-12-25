@@ -180,6 +180,87 @@ async function openDiscoverPage(context) {
     return page;
 }
 
+test('a delayed feed scrolls to the shared card once it exists', async (context) => {
+    const page = await browser.newPage({ serviceWorkers: 'block', viewport: { width: 390, height: 720 } });
+    context.after(() => page.close());
+    const items = Array.from({ length: 10 }, (_, index) => ({
+        ...COMMON_ITEM, id: `post-${index}`, type: 'article', url: `https://example.com/${index}`,
+    }));
+    let releaseFeed;
+    const ready = new Promise(resolve => { releaseFeed = resolve; });
+    await page.route('**/feed-archive.json', async route => {
+        await ready;
+        await route.fulfill({ json: { ...TEST_FEED, items } });
+    });
+    await page.goto(`${siteUrl}#post-8`);
+    releaseFeed();
+    await page.waitForFunction(() => {
+        const bounds = document.getElementById('post-8')?.getBoundingClientRect();
+        return bounds && bounds.bottom > 0 && bounds.top < window.innerHeight;
+    }, null, { timeout: 5000 });
+});
+
+test('the first installed visit survives an offline reload and a subsequent 503', async (context) => {
+    let unavailable = false;
+    const origin = createServer((request, response) => {
+        if (request.url === '/feed-archive.json') {
+            response.writeHead(unavailable ? 503 : 200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+            response.end(unavailable ? 'Unavailable' : JSON.stringify(TEST_FEED));
+            return;
+        }
+        staticResponse(request, response);
+    });
+    await listen(origin);
+    const page = await browser.newPage();
+    context.after(async () => {
+        await page.close();
+        await close(origin);
+    });
+    await page.goto(`http://127.0.0.1:${origin.address().port}/`);
+    await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 5000 });
+    await page.context().setOffline(true);
+    await page.reload();
+    await page.locator('#long-article').waitFor({ timeout: 5000 });
+    unavailable = true;
+    await page.context().setOffline(false);
+    await page.reload();
+    await page.locator('#long-article').waitFor({ timeout: 5000 });
+});
+
+test('saved tools appear in the reading list and return to Featured when the filter clears', async (context) => {
+    const page = await openDiscoverPage(context);
+    await page.locator('.promotion-card .card-bookmark-btn').click();
+    await page.locator('[data-filter="saved"]').click();
+    assert.equal(await page.locator('.feed-card:visible').count(), 1);
+    assert.ok(await page.locator('#long-promotion').isVisible());
+    assert.ok(await page.locator('.filter-empty-state').isHidden());
+    await page.locator('.export-action-btn').click();
+    const download = page.waitForEvent('download');
+    await page.getByText('Reading List (.md)', { exact: false }).click();
+    const file = await download;
+    assert.equal(file.suggestedFilename(), 'discover-reading-list.md');
+    const markdown = await readFile(await file.path(), 'utf8');
+    assert.match(markdown, /example.com\/promotion/);
+    assert.doesNotMatch(markdown, /example.com\/article/);
+    await page.locator('[data-filter="all"]').click();
+    assert.equal(await page.locator('.feed-card:visible').count(), 2);
+});
+
+test('clipboard failures and subscription dialog keystrokes stay local to their controls', async (context) => {
+    const page = await openDiscoverPage(context);
+    await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied'); } } });
+        window.open = () => { window.openedCard = true; };
+    });
+    await page.locator('.article-card .card-markdown-btn').click();
+    await page.getByText(/Could not copy/).waitFor();
+    await page.locator('#subscribe-feed-btn').click();
+    await page.keyboard.press('j');
+    assert.equal(await page.locator('.is-keyboard-active').count(), 0);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => window.openedCard), undefined);
+});
+
 test('computes the dark theme under a dark system preference and toggles to light', async (context) => {
     const page = await openDiscoverPage(context);
     const darkComputed = await page.evaluate(() => ({

@@ -25,7 +25,7 @@ test('validates PWA manifest structure and assets', async () => {
 test('validates service worker implementation and cache list', async () => {
     const swContent = await readFile('sw.js', 'utf8');
 
-    assert.ok(swContent.includes("CACHE_NAME = 'dwithease-discover-v2'"));
+    assert.ok(swContent.includes('feed-archive.json'));
     assert.ok(swContent.includes("addEventListener('install'"));
     assert.ok(swContent.includes("addEventListener('activate'"));
     assert.ok(swContent.includes("addEventListener('fetch'"));

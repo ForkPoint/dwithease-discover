@@ -264,6 +264,44 @@ test('loadRejectedUrls returns an empty set when no file exists', async () => {
     assert.deepEqual(await loadRejectedUrls(join(tmpdir(), 'missing-rejected-candidates.json')), new Set());
 });
 
+test('accepting a release retires queued versions and retains archived versions', async () => {
+    const release = (id, day) => ({
+        id, title: `Release ${id}`, url: `https://example.com/${id}`,
+        source: { name: 'B2C Developer Tooling Releases', url: 'https://example.com/' },
+        publishedAt: `2026-12-${day}T08:00:00Z`,
+    });
+    const published = release('published', 10);
+    const queued = release('queued', 12);
+    const candidate = release('latest', 15);
+    const result = await curateCandidate({
+        action: 'accept', candidate, candidates: [candidate], published: [published],
+        feed: { items: [queued, published] },
+    });
+    assert.deepEqual(result.feed.items.map(item => item.id), ['latest', 'published']);
+    assert.ok(result.item.tags.includes('framework-updates'));
+});
+
+test('shared release notes cannot suppress two different Salesforce ideas', async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), 'discover-shared-ideas-'));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const ideasPath = join(dir, 'salesforce-ideas.json');
+    const feedPath = join(dir, 'feed-dev.json');
+    const releaseNotesUrl = 'https://help.salesforce.com/shared';
+    const ideas = ['one', 'two'].map(id => ({
+        id, title: 'Order changes', releaseNotesUrl, ideaUrl: `https://ideas.salesforce.com/s/idea/${id}`,
+    }));
+    await writeFile(ideasPath, JSON.stringify({ ideas }));
+    await writeFile(feedPath, JSON.stringify({ items: [] }));
+    await writeFile(join(dir, 'rejected-candidates.json'), JSON.stringify({ urls: [releaseNotesUrl] }));
+    const run = (...args) => runCurateCli(['--candidates', ideasPath, '--feed', feedPath, ...args],
+        { stdout: { write() {} } });
+    await assert.rejects(run('--reject', releaseNotesUrl), /Ambiguous/);
+    await run('--reject', 'salesforce-idea-one');
+    await run('--accept', 'salesforce-idea-two');
+    const feed = JSON.parse(await readFile(feedPath, 'utf8'));
+    assert.equal(feed.items[0].url, ideas[1].ideaUrl);
+});
+
 test('runCurateCli never rewrites the ideas file and hides ideas already accepted or rejected', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'discover-ideas-'));
     try {

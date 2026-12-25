@@ -44,6 +44,7 @@ test('validates pull requests and deploys only main pushes or dispatches', async
         'mkdir _site',
         'cp index.html schema.html openapi.json feed.schema.json sources.json CNAME .nojekyll feed-live.json feed-archive.json feed-dev.json rss.xml atom.xml manifest.webmanifest sw.js _site/',
         'cp -R assets _site/assets',
+        'node --test test/syndication.test.js',
     ]);
 
     const deploy = workflow.jobs.deploy;

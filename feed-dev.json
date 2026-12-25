@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-18T10:25:59.586Z",
+  "updatedAt": "2026-12-25T21:37:48.248Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -127,10 +127,92 @@
       }
     },
     {
+      "id": "web-performance-calendar-fix-me-fix-me-not-debugging-cls-with-ai-agents",
+      "title": "Fix me, fix me not: debugging CLS with AI agents",
+      "summary": "Use field data to reproduce layout shifts on affected devices with an AI agent, then test each fix under the same conditions.",
+      "url": "https://calendar.perfplanet.com/2026/fix-me-fix-me-not-debugging-cls-with-ai-agents/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/web-performance-calendar.svg"
+      },
+      "publishedAt": "2026-12-24T22:03:33.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "type": "article"
+    },
+    {
+      "id": "b2c-developer-tooling-releases-b2c-cli-2-19-0",
+      "type": "article",
+      "title": "B2C CLI 2.19.0",
+      "summary": "B2C CLI 2.19.0 adds the b2c-agentic plugin, which checks your Agentic Commerce Search discovery questionnaire before submission.",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.19.0",
+      "source": {
+        "name": "B2C Developer Tooling Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases",
+        "icon": "https://discover.dwithease.com/assets/sources/github.svg"
+      },
+      "publishedAt": "2026-12-23T02:02:14.000Z",
+      "tags": [
+        "developer-tools",
+        "release-notes",
+        "sfcc",
+        "framework-updates"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "rhino-inquisitor-large-sfcc-code-deploys-413s-batching-and-the-b2c-cli",
+      "type": "article",
+      "title": "Large SFCC Code Deploys: 413s, Batching, and the b2c CLI",
+      "summary": "If large SFCC uploads fail with HTTP 413, check how the B2C CLI splits archives and retries extraction on a fresh code version.",
+      "url": "https://rhino-inquisitor.com/large-sfcc-code-deploys-413-batching-b2c-cli/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-12-22T10:09:12.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "web-performance-calendar-interactioncontentfulpaint-the-powerful-new-performance-api-that-may-have-e",
+      "type": "article",
+      "title": "InteractionContentfulPaint – the powerful new performance API that may have escaped your notice this year",
+      "summary": "Use Chrome’s InteractionContentfulPaint API to measure when content appears after shoppers navigate between pages without a full reload.",
+      "url": "https://calendar.perfplanet.com/2026/interaction-contentful-paint/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/web-performance-calendar.svg"
+      },
+      "publishedAt": "2026-12-20T20:51:33.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "practical-ecommerce-learn-from-holiday-ecommerce-fulfillment",
       "type": "article",
       "title": "Learn from Holiday Ecommerce Fulfillment",
-      "summary": "Use 2026 holiday fulfillment metrics as benchmarks to measure progress before the 2027 season begins.",
+      "summary": "Use this holiday season’s fulfillment metrics to set benchmarks for the next peak period.",
       "url": "https://www.practicalecommerce.com/learn-from-holiday-ecommerce-fulfillment",
       "source": {
         "name": "Practical Ecommerce",
@@ -150,7 +232,7 @@
       "id": "salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional",
       "type": "article",
       "title": "Page Designer: Category Dynamic Pages - Subcategories should be optional",
-      "summary": "Delivered Salesforce Commerce Idea (Winter '26, 1060 points).",
+      "summary": "Teams using Page Designer can now configure category dynamic pages without requiring subcategories.",
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.b2c_rn_25_10_category_assignments.htm&type=5",
       "source": {
         "name": "Salesforce IdeaExchange",
@@ -168,31 +250,10 @@
       }
     },
     {
-      "id": "search-engine-journal-google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches",
-      "type": "article",
-      "title": "Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches",
-      "summary": "In one comparison of 64 U.S. software searches, Google's AI Overviews almost stopped linking \"best\" lists that name their publisher's own product. The post Google AI Overviews Linked Product Pages Ahead Of Lists In 64 Searches appeared first on Search Engine J",
-      "url": "https://www.searchenginejournal.com/google-ai-overviews-linked-product-pages-ahead-of-lists-in-64-searches/601815/",
-      "source": {
-        "name": "Search Engine Journal",
-        "url": "https://www.searchenginejournal.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/search-engine-journal.svg"
-      },
-      "publishedAt": "2026-12-16T16:03:28.000Z",
-      "tags": [
-        "seo",
-        "ai-search",
-        "ecommerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "cloudflare-so-much-crawling-goes-to-waste-we-looked-at-how-to-make-it-smarter",
       "type": "article",
       "title": "So much crawling goes to waste. We looked at how to make it smarter.",
-      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "summary": "Cloudflare found that roughly one in three crawler requests fetched content the crawler already had. Review how your storefront signals changes.",
       "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
       "source": {
         "name": "Cloudflare",
@@ -210,20 +271,21 @@
       }
     },
     {
-      "id": "salesforce-news-salesforce-in-claude-expands-to-marketing-revenue-and-commerce-teams-now-generally-a",
-      "type": "news",
-      "title": "Salesforce in Claude Expands to Marketing, Revenue, and Commerce Teams, Now Generally Available",
-      "summary": "Run campaigns, manage quotes, and serve B2B buyers directly in Claude, grounded in live Salesforce data and governed by the permissions you already use.",
-      "url": "https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/",
+      "id": "baymard-institute-the-roi-of-good-ux-revenue-savings-and-how-to-evaluate-the-investment",
+      "type": "article",
+      "title": "The ROI of Good UX: Revenue, Savings, and How to Evaluate the Investment",
+      "summary": "Estimate the revenue and cost impact of fixing checkout friction to make the case for UX work.",
+      "url": "https://baymard.com/blog/roi-of-good-ux",
       "source": {
-        "name": "Salesforce News",
-        "url": "https://www.salesforce.com/news/topics/commerce/",
-        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/baymard.svg"
       },
-      "publishedAt": "2026-12-15T22:02:01.000Z",
+      "publishedAt": "2026-12-16T09:55:19.000Z",
       "tags": [
-        "commerce",
-        "salesforce"
+        "ecommerce",
+        "ux",
+        "research"
       ],
       "cta": {
         "label": "Read update"
@@ -233,7 +295,7 @@
       "id": "practical-ecommerce-the-ux-of-trust-in-recommerce",
       "type": "article",
       "title": "The UX of Trust in Recommerce",
-      "summary": "The user experience can bridge the trust gap by helping shoppers evaluate a used item and feel confident about the purchase. The post The UX of Trust in Recommerce appeared first on Practical Ecommerce .",
+      "summary": "Show condition and wear clearly on used product pages so shoppers can judge the individual item before buying.",
       "url": "https://www.practicalecommerce.com/the-ux-of-trust-in-recommerce",
       "source": {
         "name": "Practical Ecommerce",
@@ -251,9 +313,9 @@
     },
     {
       "id": "search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts",
-      "type": "article",
+      "type": "news",
       "title": "Google Will Turn On Image Fixes In Merchant Center Accounts",
-      "summary": "Merchant Center will try to fix small product images in accounts notified by email. Here's what it does and what's left. The post Google Will Turn On Image Fixes In Merchant Center Accounts appeared first on Search Engine Journal .",
+      "summary": "If Google notified your Merchant Center account, check which small product images it can repair and which still need a new source image.",
       "url": "https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/",
       "source": {
         "name": "Search Engine Journal",
@@ -271,30 +333,10 @@
       }
     },
     {
-      "id": "constructor-how-agentic-ai-is-changing-product-discovery",
-      "type": "article",
-      "title": "How Agentic AI Is Changing Product Discovery",
-      "summary": "<img src=\"https://constructor.com/hubfs/agentic-ai-changes-product-discovery@2x.webp\" alt=\"agen",
-      "url": "https://constructor.com/blog/how-agentic-ai-is-changing-product-discovery",
-      "source": {
-        "name": "Constructor",
-        "url": "https://constructor.com/blog",
-        "icon": "https://discover.dwithease.com/assets/sources/constructor.svg"
-      },
-      "publishedAt": "2026-12-15T16:17:13.000Z",
-      "tags": [
-        "search",
-        "agentic-commerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "baymard-institute-5-best-in-class-checkout-page-design-examples-and-the-ux-standards-behind-them",
       "type": "article",
       "title": "5 Best-in-Class Checkout Page Design Examples (and the UX Standards Behind Them)",
-      "summary": "Shoppers who reach checkout have already decided to buy, yet roughly 70% abandon due to preventable friction. Discover five real-world checkout design blueprints and the research-backed UX standards that keep customers moving toward purchase.",
+      "summary": "Compare your checkout against five examples to identify friction that could cost you orders.",
       "url": "https://baymard.com/blog/checkout-page-design-examples",
       "source": {
         "name": "Baymard Institute",
@@ -312,30 +354,10 @@
       }
     },
     {
-      "id": "practical-ecommerce-5-tips-for-ai-visibility-per-google",
-      "type": "article",
-      "title": "5 Tips for AI Visibility, per Google",
-      "summary": "Google's Danny Sullivan expands on the search giant's May 2026 guidelines. The post 5 Tips for AI Visibility, per Google appeared first on Practical Ecommerce .",
-      "url": "https://www.practicalecommerce.com/5-tips-for-ai-visibility-per-google",
-      "source": {
-        "name": "Practical Ecommerce",
-        "url": "https://www.practicalecommerce.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
-      },
-      "publishedAt": "2026-12-14T11:42:05.000Z",
-      "tags": [
-        "ecommerce",
-        "strategy"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "rhino-inquisitor-node-js-and-sfcc-where-it-runs-and-what-to-do-about-cves",
       "type": "article",
       "title": "Node.js and SFCC: Where It Runs, and What to Do About CVEs",
-      "summary": "Node isn't in the SFCC runtime. Learn where it does run, how to triage a Node CVE for SFRA and MRT, and what to test before you upgrade.",
+      "summary": "When a Node.js CVE lands, identify which SFRA build tools or Managed Runtime services use the affected version before planning an upgrade.",
       "url": "https://rhino-inquisitor.com/nodejs-and-sfcc-where-it-runs-cves-and-upgrades/",
       "source": {
         "name": "Rhino Inquisitor",
@@ -355,7 +377,7 @@
       "id": "practical-ecommerce-ecommerce-s-bot-traffic-dilemma",
       "type": "article",
       "title": "Ecommerce’s Bot Traffic Dilemma",
-      "summary": "As more shoppers use AI agents, merchants will need to distinguish between good and bad bots — sales opportunities versus threats. The post Ecommerce’s Bot Traffic Dilemma appeared first on Practical Ecommerce .",
+      "summary": "Review bot rules to distinguish shopping agents that help customers discover products from traffic that strains the storefront.",
       "url": "https://www.practicalecommerce.com/ecommerces-bot-traffic-dilemma",
       "source": {
         "name": "Practical Ecommerce",
@@ -375,7 +397,7 @@
       "id": "rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication",
       "type": "article",
       "title": "B2C Commerce 27.1: Fraud Constants, Stock, and Replication",
-      "summary": "Covers B2C Commerce 27.1's breaking fraud constant rename, availability boost and bury, code replication job step, Business Manager changes, and dates.",
+      "summary": "Check custom fraud integrations for the renamed constant before upgrading to B2C Commerce 27.1.",
       "url": "https://rhino-inquisitor.com/b2c-commerce-cloud-27-1-release/",
       "source": {
         "name": "Rhino Inquisitor",
@@ -385,27 +407,9 @@
       "publishedAt": "2026-12-12T08:00:00.000Z",
       "tags": [
         "sfcc",
-        "developer-tools"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
-      "id": "salesforce-news-as-shopping-goes-ai-brand-agents-step-up-as-stores-star-associates",
-      "type": "news",
-      "title": "As Shopping Goes AI, Brand Agents Step up as Stores’ Star Associates",
-      "summary": "Personal agents can automate the shopping list — but brands looking to provide a premium shopping experience need agents of their own.",
-      "url": "https://www.salesforce.com/news/stories/ai-shopping-brand-agents/",
-      "source": {
-        "name": "Salesforce News",
-        "url": "https://www.salesforce.com/news/topics/commerce/",
-        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
-      },
-      "publishedAt": "2026-12-10T18:30:00.000Z",
-      "tags": [
-        "commerce",
-        "salesforce"
+        "developer-tools",
+        "breaking-change",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -415,7 +419,7 @@
       "id": "google-search-central-generative-ai-performance-data-and-platform-properties-in-the-search-console-a",
       "type": "article",
       "title": "Generative AI performance data and platform properties in the Search Console API",
-      "summary": "Today, we're bringing generative AI performance data and platform properties to the Search Console API. Following last week's Search Console reporting updates, this release brings two of the most requested capabilities from the Search ecosystem into the API so",
+      "summary": "Teams that automate storefront search reporting can now pull generative AI performance data and platform properties through the Search Console API.",
       "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
       "source": {
         "name": "Google Search Central",
@@ -432,91 +436,10 @@
       }
     },
     {
-      "id": "paymentsjournal-chainalysis-acquires-ai-startup-gen-labs-to-monitor-agentic-payments",
-      "type": "news",
-      "title": "Chainalysis Acquires AI Startup Gen Labs to Monitor Agentic Payments",
-      "summary": "Before artificial intelligence agents can take on a greater role in retail environments, they must earn the trust of consumers, merchants, and payments providers. Addressing potential vulnerabilities in agentic commerce is one of the key objectives behind bloc",
-      "url": "https://www.paymentsjournal.com/chainalysis-acquires-ai-startup-gen-labs-to-monitor-agentic-payments/",
-      "source": {
-        "name": "PaymentsJournal",
-        "url": "https://www.paymentsjournal.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/paymentsjournal.svg"
-      },
-      "publishedAt": "2026-12-08T19:04:09.000Z",
-      "tags": [
-        "payments",
-        "agentic-commerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
-      "id": "payments-dive-how-to-trust-ai-agent-payments",
-      "type": "news",
-      "title": "How to trust AI agent payments",
-      "summary": "Merchants, issuers and consumers a",
-      "url": "https://www.paymentsdive.com/news/how-to-trust-ai-agent-payments/876660/",
-      "source": {
-        "name": "Payments Dive",
-        "url": "https://www.paymentsdive.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/payments-dive.svg"
-      },
-      "publishedAt": "2026-12-08T15:08:00.000Z",
-      "tags": [
-        "payments",
-        "agentic-commerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
-      "id": "b2c-developer-tooling-releases-b2c-cli-2-17-0",
-      "type": "article",
-      "title": "B2C CLI 2.17.0",
-      "summary": "@salesforce/b2c-cli@2.17.0 Minor Changes - 889 f94fd5f - Search up to 15 days of application logs on the server with the Logs API. New b2c logs search , b2c logs entry , and b2c logs stack-trace commands and matching MCP tools find entries by words or a LogCen",
-      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.17.0",
-      "source": {
-        "name": "B2C Developer Tooling Releases",
-        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases",
-        "icon": "https://discover.dwithease.com/assets/sources/github.svg"
-      },
-      "publishedAt": "2026-12-08T00:22:34.000Z",
-      "tags": [
-        "developer-tools",
-        "release-notes",
-        "sfcc"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
-      "id": "paymentsjournal-regulators-balk-as-banks-shift-ai-agent-liability-to-consumers",
-      "type": "news",
-      "title": "Regulators Balk as Banks Shift AI Agent Liability to Consumers",
-      "summary": "Not long after major U.S. banks detected unauthorized third-party artificial intelligence agents operating within customer accounts, several have updated their terms of services to address the potential risks associated with AI. According to Reuters, major ‌le",
-      "url": "https://www.paymentsjournal.com/regulators-balk-as-banks-shift-ai-agent-liability-to-consumers/",
-      "source": {
-        "name": "PaymentsJournal",
-        "url": "https://www.paymentsjournal.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/paymentsjournal.svg"
-      },
-      "publishedAt": "2026-12-07T18:05:17.000Z",
-      "tags": [
-        "payments",
-        "agentic-commerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "practical-ecommerce-track-google-ai-traffic-to-your-store",
       "type": "article",
       "title": "Track Google AI Traffic to Your Store",
-      "summary": "Search Console's Generative AI report now includes clicks from AI Overviews and AI Mode. The post Track Google AI Traffic to Your Store appeared first on Practical Ecommerce .",
+      "summary": "Use Search Console’s Generative AI report to see how many clicks AI Overviews and AI Mode send to your store.",
       "url": "https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store",
       "source": {
         "name": "Practical Ecommerce",
@@ -533,31 +456,10 @@
       }
     },
     {
-      "id": "search-engine-journal-the-week-after-christmas-splits-retailers-2-years-of-data-from-4-brands",
-      "type": "article",
-      "title": "The Week After Christmas Splits Retailers – 2 Years Of Data From 4 Brands",
-      "summary": "Should you cut or keep search spend after Christmas? Store data from four ecommerce brands shows what separates them, and how to set budgets. The post The Week After Christmas Splits Retailers – 2 Years Of Data From 4 Brands appeared first on Search Engine Jou",
-      "url": "https://www.searchenginejournal.com/the-week-after-christmas-splits-retailers-2-years-of-data-from-4-brands/596276/",
-      "source": {
-        "name": "Search Engine Journal",
-        "url": "https://www.searchenginejournal.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/search-engine-journal.svg"
-      },
-      "publishedAt": "2026-12-07T13:00:26.000Z",
-      "tags": [
-        "seo",
-        "ai-search",
-        "ecommerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls",
       "type": "article",
       "title": "SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs",
-      "summary": "Learn how the SFCC sitemap job picks hostnames, how aliases and alternate URLs fit in, and why Page Designer SEO URLs end up with a doubled path.",
+      "summary": "Trace the hostnames and aliases used by SFCC sitemap jobs to diagnose duplicate paths in Page Designer URLs.",
       "url": "https://rhino-inquisitor.com/sfcc-seo-setup-done-right/",
       "source": {
         "name": "Rhino Inquisitor",
@@ -577,7 +479,7 @@
       "id": "practical-ecommerce-ai-agents-blur-ecommerce-authorization",
       "type": "article",
       "title": "AI Agents Blur Ecommerce Authorization",
-      "summary": "With agentic commerce, authentication is not the same as authorization. The post AI Agents Blur Ecommerce Authorization appeared first on Practical Ecommerce .",
+      "summary": "Before a shopping agent checks out, verify which purchases the shopper authorized as well as who signed in.",
       "url": "https://www.practicalecommerce.com/ai-agents-blur-ecommerce-authorization",
       "source": {
         "name": "Practical Ecommerce",
@@ -597,7 +499,7 @@
       "id": "search-engine-journal-google-explains-where-structured-data-fits-in-ai-mode",
       "type": "article",
       "title": "Google Explains Where Structured Data Fits In AI Mode",
-      "summary": "A Google slide at Search Central Live says AI Mode doesn't read raw JSON-LD at query time. It shows markup going into indexed entities first. The post Google Explains Where Structured Data Fits In AI Mode appeared first on Search Engine Journal .",
+      "summary": "Check how Google indexes your product markup when investigating AI search visibility. AI Mode uses indexed data at query time.",
       "url": "https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/",
       "source": {
         "name": "Search Engine Journal",
@@ -615,51 +517,10 @@
       }
     },
     {
-      "id": "search-engine-journal-your-ai-shopping-assistant-chooses-from-what-the-store-hands-it",
-      "type": "article",
-      "title": "Your AI Shopping Assistant Chooses From What The Store Hands It",
-      "summary": "Advertisers pay Walmart for sales, and Walmart helps choose what customers see. It has not said that changes for Meta's Muse. The post Your AI Shopping Assistant Chooses From What The Store Hands It appeared first on Search Engine Journal .",
-      "url": "https://www.searchenginejournal.com/your-ai-shopping-assistant-chooses-from-what-the-store-hands-it/599622/",
-      "source": {
-        "name": "Search Engine Journal",
-        "url": "https://www.searchenginejournal.com/",
-        "icon": "https://discover.dwithease.com/assets/sources/search-engine-journal.svg"
-      },
-      "publishedAt": "2026-12-03T20:00:57.000Z",
-      "tags": [
-        "seo",
-        "ai-search",
-        "ecommerce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
-      "id": "salesforce-news-the-first-agentic-holiday-season-how-shoppers-and-brands-teamed-up-with-ai-agents-to",
-      "type": "news",
-      "title": "The First Agentic Holiday Season: How Shoppers and Brands Teamed Up with AI Agents to Drive Record Cyber Week",
-      "summary": "Key Takeaways This year’s Cyber Week kicked off the first-ever agentic holiday shopping season. Instead of browsing gift ideas, scrolling through site after site, and hunting around for promo codes, consumers this year turned to AI agents to help them find gif",
-      "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
-      "source": {
-        "name": "Salesforce News",
-        "url": "https://www.salesforce.com/news/topics/commerce/",
-        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
-      },
-      "publishedAt": "2026-12-03T13:00:00.000Z",
-      "tags": [
-        "commerce",
-        "salesforce"
-      ],
-      "cta": {
-        "label": "Read update"
-      }
-    },
-    {
       "id": "next-js-next-js-16-5",
       "type": "article",
       "title": "Next.js 16.5",
-      "summary": "Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.",
+      "summary": "Next.js 16.5 adds cross-deployment caching and faster Turbopack builds. Check how a new deployment affects storefront cache reuse.",
       "url": "https://nextjs.org/blog/next-16-5",
       "source": {
         "name": "Next.js",
@@ -670,7 +531,9 @@
       "tags": [
         "nextjs",
         "performance",
-        "storefront"
+        "storefront",
+        "release-notes",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -680,7 +543,7 @@
       "id": "practical-ecommerce-find-and-manage-ecommerce-404-pages",
       "type": "article",
       "title": "Find and Manage Ecommerce 404 Pages",
-      "summary": "Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .",
+      "summary": "Check what happens to product URLs when inventory runs out so shoppers and crawlers can still find relevant alternatives.",
       "url": "https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages",
       "source": {
         "name": "Practical Ecommerce",
@@ -700,7 +563,7 @@
       "id": "constructor-how-to-prepare-for-agentic-commerce-8-step-checklist",
       "type": "article",
       "title": "How to Prepare for Agentic Commerce: 8-Step Checklist",
-      "summary": "<img src=\"https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp\" alt=\"how to prepare",
+      "summary": "Use this eight-step checklist to review how shopping agents can find and evaluate products in your catalog.",
       "url": "https://constructor.com/blog/how-to-prepare-for-agentic-commerce",
       "source": {
         "name": "Constructor",
@@ -994,7 +857,8 @@
       "tags": [
         "storefront-next",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1035,7 +899,8 @@
       "tags": [
         "pwa-kit",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1056,7 +921,8 @@
       "tags": [
         "scapi",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1222,7 +1088,8 @@
       "tags": [
         "sfcc",
         "strategy",
-        "ecommerce"
+        "ecommerce",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1364,7 +1231,8 @@
       "tags": [
         "pwa-kit",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1447,7 +1315,8 @@
       "tags": [
         "sfcc",
         "strategy",
-        "ecommerce"
+        "ecommerce",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1551,7 +1420,8 @@
       "tags": [
         "pwa-kit",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -1698,7 +1568,8 @@
       "tags": [
         "sfcc",
         "release-notes",
-        "business-manager"
+        "business-manager",
+        "framework-updates"
       ],
       "cta": {
         "label": "See what's new"
@@ -1719,7 +1590,8 @@
       "tags": [
         "sfcc",
         "release-notes",
-        "slas"
+        "slas",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read 26.9 breakdown"
@@ -1971,7 +1843,8 @@
       "tags": [
         "sfcc",
         "release-notes",
-        "search"
+        "search",
+        "framework-updates"
       ],
       "cta": {
         "label": "Inside July release"
@@ -2034,7 +1907,8 @@
       "tags": [
         "sfcc",
         "release-notes",
-        "commerce-cloud"
+        "commerce-cloud",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read 26.8 review"

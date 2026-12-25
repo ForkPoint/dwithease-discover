@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-25T15:28:39.955Z",
+  "updatedAt": "2026-12-25T21:37:48.248Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -130,7 +130,7 @@
       "id": "next-js-next-js-16-5",
       "type": "article",
       "title": "Next.js 16.5",
-      "summary": "Next.js 16.5 brings faster Turbopack builds, cross-deployment caching, Go Route Handlers, and more.",
+      "summary": "Next.js 16.5 adds cross-deployment caching and faster Turbopack builds. Check how a new deployment affects storefront cache reuse.",
       "url": "https://nextjs.org/blog/next-16-5",
       "source": {
         "name": "Next.js",
@@ -141,7 +141,9 @@
       "tags": [
         "nextjs",
         "performance",
-        "storefront"
+        "storefront",
+        "release-notes",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -151,7 +153,7 @@
       "id": "practical-ecommerce-find-and-manage-ecommerce-404-pages",
       "type": "article",
       "title": "Find and Manage Ecommerce 404 Pages",
-      "summary": "Product pages cause the most 404 errors on ecommerce sites due to out-of-stocks. The post Find and Manage Ecommerce 404 Pages appeared first on Practical Ecommerce .",
+      "summary": "Check what happens to product URLs when inventory runs out so shoppers and crawlers can still find relevant alternatives.",
       "url": "https://www.practicalecommerce.com/find-and-manage-ecommerce-404-pages",
       "source": {
         "name": "Practical Ecommerce",
@@ -171,7 +173,7 @@
       "id": "constructor-how-to-prepare-for-agentic-commerce-8-step-checklist",
       "type": "article",
       "title": "How to Prepare for Agentic Commerce: 8-Step Checklist",
-      "summary": "<img src=\"https://constructor.com/hubfs/how-to-prepare-for-agentic-commerce@2x.webp\" alt=\"how to prepare",
+      "summary": "Use this eight-step checklist to review how shopping agents can find and evaluate products in your catalog.",
       "url": "https://constructor.com/blog/how-to-prepare-for-agentic-commerce",
       "source": {
         "name": "Constructor",
@@ -465,7 +467,8 @@
       "tags": [
         "storefront-next",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -506,7 +509,8 @@
       "tags": [
         "pwa-kit",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -527,7 +531,8 @@
       "tags": [
         "scapi",
         "release-notes",
-        "sfcc"
+        "sfcc",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"
@@ -693,7 +698,8 @@
       "tags": [
         "sfcc",
         "strategy",
-        "ecommerce"
+        "ecommerce",
+        "framework-updates"
       ],
       "cta": {
         "label": "Read update"

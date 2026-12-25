@@ -28,6 +28,8 @@ test('accepts valid RSS candidates and Salesforce ideas', () => {
 });
 
 test('reports unsafe, duplicate, and malformed candidates', () => {
+    const duplicateId = { ...candidate, url: 'https://example.com/other' };
+    assert.match(validateCandidateData({ candidates: [candidate, duplicateId] })[0], /duplicate ID/);
     const errors = validateCandidateData({
         candidates: [
             candidate,
