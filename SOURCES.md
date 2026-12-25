@@ -34,7 +34,7 @@ This file records the inputs for `feed-dev.json`.
 | Storefront Next Releases | https://github.com/SalesforceCommerceCloud/storefront-next-template/releases | GitHub Releases API | Daily CI harvest. Keeps monthly `x.y.0` template releases, skips patch releases, and queues them straight into `feed-dev.json` without review, like PWA Kit. |
 | Commerce SDK Isomorphic Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk-isomorphic/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
 | Commerce SDK Releases | https://github.com/SalesforceCommerceCloud/commerce-sdk/releases | GitHub Releases API | Daily CI harvest for review. Keeps `x.y.0` releases only. |
-| B2C Developer Tooling Releases | https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases | GitHub Releases API | Daily CI harvest for review. The repo tags every package, so keep only `@salesforce/b2c-cli@x.y.0` tags, titled `B2C CLI x.y.0`. The CLI ships a minor release about twice a week, so each run takes only the newest one. |
+| B2C Developer Tooling Releases | https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases | GitHub Releases API | Daily CI harvest for review. The repo tags every package, so keep only `@salesforce/b2c-cli@x.y.0` tags, titled `B2C CLI x.y.0`. The CLI ships a minor release about twice a week; see the newest-release rule below the table. |
 | Universal Commerce Protocol Releases | https://github.com/Universal-Commerce-Protocol/ucp/releases | GitHub Releases API | Daily CI harvest for review. Spec releases, a few each year. No filter. |
 | Practical Ecommerce | https://www.practicalecommerce.com/ | RSS | Daily CI harvest from `/feed`. Skip the weekly "New Ecommerce Tools" and monthly "Content Marketing Ideas" listings. Reject interviews and generic marketing posts during review. |
 | Baymard Institute | https://baymard.com/blog | RSS | Daily CI harvest from `/blog/feed.xml`. Skip "... With Baymard" customer case studies, which advertise the service. |
@@ -56,6 +56,8 @@ This file records the inputs for `feed-dev.json`.
 | PYMNTS, Internet Retailing, Ecommerce News EU, Nielsen Norman Group, Vercel | — | Not harvested | Checked on 2026-12-07. Mostly general finance, retail business, UX training, or vendor news. |
 | Contentful | https://www.contentful.com/blog/ | Not harvested | Checked on 2026-12-18. Most feed items, including the Salesforce Commerce Cloud posts, have no `pubDate`, so the harvester would date them on the day it finds them. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
+
+Release sources (GitHub Releases API) offer only their newest matching release on each run, so a backlog of versions never reaches review or the queue. When a newer release arrives while an older one from the same source still waits for review, the newer one replaces it, even when the review list is full.
 
 ## Product sources
 

@@ -10,6 +10,7 @@ import {
     fetchWithRetry,
     DAILY_CANDIDATE_LIMIT,
     interleaveBySource,
+    keepLatestReleases,
     MAX_PENDING_CANDIDATES,
     harvestFromSources,
     isAgenticCommerceNews,
@@ -614,4 +615,44 @@ test('fetchWithRetry retries network errors and 403s, but not 404s', async () =>
     const missing = respond([404]);
     assert.equal((await fetchWithRetry('https://example.com/feed', {}, missing.fetchImpl, 0)).status, 404);
     assert.equal(missing.calls.length, 1);
+});
+
+test('keepLatestReleases keeps only the newest pending release from each release source', () => {
+    const sources = [{ name: 'CLI Releases', type: 'github-releases' }, { name: 'Blog', type: 'rss' }];
+    const candidate = (name, title, date) => ({ title, url: `https://example.com/${title}`, source: { name }, publishedAt: date });
+    const kept = keepLatestReleases([
+        candidate('CLI Releases', '2.18.0', '2026-12-17T00:00:00Z'),
+        candidate('Blog', 'post-1', '2026-12-16T00:00:00Z'),
+        candidate('CLI Releases', '2.19.0', '2026-12-23T00:00:00Z'),
+        candidate('Blog', 'post-2', '2026-12-15T00:00:00Z'),
+    ], sources);
+
+    assert.deepEqual(kept.map(({ title }) => title), ['post-1', '2.19.0', 'post-2']);
+});
+
+test('runHarvestCli replaces a pending release with a newer one, even when the review list is full', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'harvest-releases-'));
+    try {
+        const candidatesPath = join(directory, 'harvested-candidates.json');
+        const source = { name: 'CLI Releases', url: 'https://github.com/o/r/releases', feedUrl: 'https://api.github.com/repos/o/r/releases', type: 'github-releases' };
+        const releaseUrl = (version) => `https://github.com/o/r/releases/tag/v${version}`;
+        const pending = Array.from({ length: MAX_PENDING_CANDIDATES - 1 }, (_, index) => ({
+            id: `pending-${index}`, title: `Pending ${index}`, url: `https://example.com/pending-${index}`, source: { name: 'Blog' },
+        }));
+        pending.push({ id: 'cli-2-18-0', title: 'v2.18.0', url: releaseUrl('2.18.0'), source: { name: source.name }, publishedAt: daysAgo(6) });
+        await writeFile(candidatesPath, JSON.stringify({ candidates: pending }));
+        const releases = JSON.stringify(['2.19.0', '2.18.0', '2.17.0'].map((version, index) => ({
+            name: `v${version}`, tag_name: `v${version}`, prerelease: false, draft: false,
+            html_url: releaseUrl(version), published_at: daysAgo(index * 3 + 1), body: 'Changes.',
+        })));
+
+        await runHarvestCli([candidatesPath], { sources: [source], fetchImpl: async () => new Response(releases), log: () => {} });
+        const saved = JSON.parse(await readFile(candidatesPath, 'utf8')).candidates;
+
+        const releaseTitles = saved.filter(({ source: { name } }) => name === source.name).map(({ title }) => title);
+        assert.deepEqual(releaseTitles, ['v2.19.0']);
+        assert.equal(saved.length, MAX_PENDING_CANDIDATES);
+    } finally {
+        await rm(directory, { recursive: true, force: true });
+    }
 });

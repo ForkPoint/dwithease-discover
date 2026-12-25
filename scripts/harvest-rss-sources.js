@@ -447,8 +447,6 @@ export const RSS_SOURCES = [
         type: 'github-releases',
         tags: ['developer-tools', 'release-notes', 'sfcc'],
         filter: isB2cCliMinorRelease,
-        // The CLI ships a minor release about twice a week, so take only the newest one.
-        maxPerRun: 1,
         // Release names list every package; the tag carries the CLI version.
         formatTitle: (entry) => `B2C CLI ${decodeURIComponent(entry.url).match(/b2c-cli@([\d.]+)$/)[1]}`,
     },
@@ -637,6 +635,34 @@ export function describeFetchError(error) {
     return detail ? `${error.message} (${detail})` : error.message;
 }
 
+// A release source offers only its newest release: older versions are superseded by it.
+function perRunLimit(source) {
+    return source.type === 'github-releases' ? 1 : (source.maxPerRun ?? 5);
+}
+
+function latestFirst(entries, source) {
+    if (source.type !== 'github-releases') return entries;
+    return [...entries].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
+function releaseSourceNames(sources) {
+    return new Set(sources.filter(({ type }) => type === 'github-releases').map(({ name }) => name));
+}
+
+// Keeps only the newest pending candidate from each release source, so a release that
+// arrives while an older one still waits for review replaces it.
+export function keepLatestReleases(candidates, sources = RSS_SOURCES) {
+    const releaseSources = releaseSourceNames(sources);
+    const newest = new Map();
+    for (const candidate of candidates) {
+        const name = candidate.source?.name;
+        if (!releaseSources.has(name)) continue;
+        const current = newest.get(name);
+        if (!current || Date.parse(candidate.publishedAt) > Date.parse(current.publishedAt)) newest.set(name, candidate);
+    }
+    return candidates.filter((candidate) => !releaseSources.has(candidate.source?.name) || newest.get(candidate.source.name) === candidate);
+}
+
 // Failed fetches and feeds with no parsable entries are pushed to `failures`
 // so the caller can fail the run instead of silently harvesting nothing.
 export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetch, failures = [], retryDelayMs = FETCH_RETRY_DELAY_MS) {
@@ -665,7 +691,7 @@ export async function harvestFromSources(sources = RSS_SOURCES, fetchImpl = fetc
             const since = Math.max(oldest, source.addedAt ? Date.parse(source.addedAt) : 0);
             const englishEntries = entries.filter((entry) => isEnglish(entry) && Date.parse(entry.publishedAt) >= since);
             const filtered = source.filter ? englishEntries.filter(source.filter) : englishEntries;
-            for (const entry of filtered.slice(0, source.maxPerRun ?? 5)) {
+            for (const entry of latestFirst(filtered, source).slice(0, perRunLimit(source))) {
                 const title = source.formatTitle
                     ? source.formatTitle(entry)
                     : source.titlePrefix && !entry.title.startsWith(source.titlePrefix)
@@ -756,16 +782,22 @@ export async function runHarvestCli(
     const pending = mergeCandidates(existingData.candidates, previous, knownUrls);
     const room = Math.max(0, Math.min(DAILY_CANDIDATE_LIMIT, MAX_PENDING_CANDIDATES - pending.candidates.length));
     const fresh = interleaveBySource(mergeCandidates(pending.candidates, newCandidates, knownUrls).additions);
-    const picked = fresh.slice(0, room);
+    // A newer release replaces the pending one from its source, so it does not need free room.
+    const releaseSources = releaseSourceNames(sources);
+    const waitingReleases = new Set(pending.candidates.map(({ source }) => source?.name).filter((name) => releaseSources.has(name)));
+    const replacements = fresh.filter(({ source }) => waitingReleases.has(source?.name));
+    const others = fresh.filter((candidate) => !replacements.includes(candidate));
+    const picked = [...replacements, ...others.slice(0, room)];
+    const candidates = keepLatestReleases([...picked, ...pending.candidates], sources);
     const result = {
-        additions: [...picked, ...pending.additions],
-        candidates: [...picked, ...pending.candidates],
+        additions: [...picked, ...pending.additions].filter((candidate) => candidates.includes(candidate)),
+        candidates,
     };
 
     if (fresh.length > picked.length) {
         log(`RSS Harvester: Held back ${fresh.length - picked.length} new candidate(s): ${pending.candidates.length} already wait for review (limit ${DAILY_CANDIDATE_LIMIT} a day, ${MAX_PENDING_CANDIDATES} waiting).`);
     }
-    if (result.additions.length === 0) {
+    if (result.additions.length === 0 && candidates.length === pending.candidates.length) {
         log('RSS Harvester: No new candidate articles found.');
     } else {
         const output = {
