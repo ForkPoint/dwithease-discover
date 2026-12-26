@@ -1,4 +1,65 @@
 {
-  "harvestedAt": "2026-12-18T10:25:59.587Z",
-  "candidates": []
+  "harvestedAt": "2026-12-26T13:37:53.578Z",
+  "candidates": [
+    {
+      "id": "practical-ecommerce-writing-product-descriptions-at-scale",
+      "type": "article",
+      "title": "Writing Product Descriptions at Scale",
+      "summary": "Start with an AI platform and two spreadsheets, one containing shoppers' questions and the other suppliers' specs.",
+      "url": "https://www.practicalecommerce.com/writing-product-descriptions-at-scale",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-24T14:27:49.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    },
+    {
+      "id": "web-performance-calendar-ai-performance-and-performance-engineering",
+      "type": "article",
+      "title": "AI Performance and Performance Engineering",
+      "summary": "Historic View In A Short History of Performance Engineering, my observation was that, after a new technology appears, significant time passes before performance engineering matures for that technology. While everybody says that changes happen faster nowadays, ",
+      "url": "https://calendar.perfplanet.com/2026/ai-performance-engineering/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-24T04:10:41.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    },
+    {
+      "id": "constructor-bring-your-site-search-ranking-into-ai-assistants",
+      "type": "article",
+      "title": "Bring Your Site Search Ranking Into AI Assistants",
+      "summary": "The trend of more and more product searches now starting in AI assistants (like ChatGPT, Gemini, or Claude) can seem worrisome to retailers: they spent years fine-tuning their onsite search ranking and merchandising rules and don’t want to throw all that away ",
+      "url": "https://constructor.com/blog/discovery-mcp-site-search-ai-agents",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-12-07T22:24:19.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    }
+  ]
 }
