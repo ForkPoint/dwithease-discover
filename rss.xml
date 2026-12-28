@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 21:37:48 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 18:33:56 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -50,6 +50,39 @@
       <category>search</category>
       <category>ai</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>Google Will Turn On Image Fixes In Merchant Center Accounts</title>
+      <link>https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/</link>
+      <guid isPermaLink="false">search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts</guid>
+      <pubDate>Tue, 15 Dec 2026 18:20:04 GMT</pubDate>
+      <description>If Google notified your Merchant Center account, check which small product images it can repair and which still need a new source image.</description>
+      <source url="https://www.searchenginejournal.com/">Search Engine Journal</source>
+      <category>seo</category>
+      <category>ai-search</category>
+      <category>ecommerce</category>
+    </item>
+    <item>
+      <title>B2C Commerce 27.1: Fraud Constants, Stock, and Replication</title>
+      <link>https://rhino-inquisitor.com/b2c-commerce-cloud-27-1-release/</link>
+      <guid isPermaLink="false">rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Check custom fraud integrations for the renamed constant before upgrading to B2C Commerce 27.1.</description>
+      <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
+      <category>sfcc</category>
+      <category>developer-tools</category>
+      <category>breaking-change</category>
+      <category>framework-updates</category>
+    </item>
+    <item>
+      <title>SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs</title>
+      <link>https://rhino-inquisitor.com/sfcc-seo-setup-done-right/</link>
+      <guid isPermaLink="false">rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Trace the hostnames and aliases used by SFCC sitemap jobs to diagnose duplicate paths in Page Designer URLs.</description>
+      <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
+      <category>sfcc</category>
+      <category>developer-tools</category>
     </item>
     <item>
       <title>Next.js 16.5</title>

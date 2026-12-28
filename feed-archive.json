@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-25T21:37:48.248Z",
+  "updatedAt": "2026-12-28T18:33:56.887Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -124,6 +124,69 @@
           "task-end",
           "popup"
         ]
+      }
+    },
+    {
+      "id": "search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts",
+      "type": "news",
+      "title": "Google Will Turn On Image Fixes In Merchant Center Accounts",
+      "summary": "If Google notified your Merchant Center account, check which small product images it can repair and which still need a new source image.",
+      "url": "https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/search-engine-journal.svg"
+      },
+      "publishedAt": "2026-12-15T18:20:04.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication",
+      "type": "article",
+      "title": "B2C Commerce 27.1: Fraud Constants, Stock, and Replication",
+      "summary": "Check custom fraud integrations for the renamed constant before upgrading to B2C Commerce 27.1.",
+      "url": "https://rhino-inquisitor.com/b2c-commerce-cloud-27-1-release/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools",
+        "breaking-change",
+        "framework-updates"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls",
+      "type": "article",
+      "title": "SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs",
+      "summary": "Trace the hostnames and aliases used by SFCC sitemap jobs to diagnose duplicate paths in Page Designer URLs.",
+      "url": "https://rhino-inquisitor.com/sfcc-seo-setup-done-right/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-12-07T09:00:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
       }
     },
     {
