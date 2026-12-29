@@ -1,4 +1,186 @@
 {
-  "harvestedAt": "2026-12-18T10:25:59.587Z",
-  "candidates": []
+  "harvestedAt": "2026-12-29T15:21:49.690Z",
+  "candidates": [
+    {
+      "id": "practical-ecommerce-ecommerce-gifting-lessons-from-kiwico",
+      "type": "article",
+      "title": "Ecommerce Gifting Lessons from KiwiCo",
+      "summary": "The provider of activity and learning crates for children elevates the entire gift-buying experience.",
+      "url": "https://www.practicalecommerce.com/ecommerce-gifting-lessons-from-kiwico",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-29T14:56:30.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-29T15:21:49.690Z"
+    },
+    {
+      "id": "rhino-inquisitor-storefront-next-extensibility-explained-extensions-apps-and-ui-targets",
+      "type": "article",
+      "title": "Storefront Next Extensibility Explained: Extensions, Apps, and UI Targets",
+      "summary": "Decide where your Storefront Next integration code belongs, with Extensions, UI Targets, action hooks, and Commerce Apps in one clear model.",
+      "url": "https://rhino-inquisitor.com/storefront-next-extensibility-explained/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/"
+      },
+      "publishedAt": "2026-12-28T15:19:58.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-28T17:09:53.728Z"
+    },
+    {
+      "id": "practical-ecommerce-genai-search-trends-at-year-end-2026",
+      "type": "article",
+      "title": "GenAI Search Trends at Year-End 2026",
+      "summary": "Generative AI platforms need clicks, and optimizing for genAI and traditional search engines is largely the same.",
+      "url": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-28T14:25:25.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-28T17:09:53.728Z"
+    },
+    {
+      "id": "search-engine-journal-google-s-new-topic-discovery-algorithm-for-classifying-shopping-queries",
+      "type": "article",
+      "title": "Google’s New Topic Discovery Algorithm For Classifying Shopping Queries",
+      "summary": "Google developed a new way to categorize shopping queries that offers insights into how AI search understands user intent.",
+      "url": "https://www.searchenginejournal.com/googles-new-topic-discovery-algorithm-for-classifying-shopping-queries/603110/",
+      "source": {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/"
+      },
+      "publishedAt": "2026-12-28T10:17:44.000Z",
+      "tags": [
+        "seo",
+        "ai-search",
+        "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-28T17:09:53.728Z"
+    },
+    {
+      "id": "practical-ecommerce-nyc-act-could-change-ecommerce-delivery",
+      "type": "article",
+      "title": "NYC Act Could Change Ecommerce Delivery",
+      "summary": "Licensing and contractor rules for last-mile facilities could affect merchants' shipping costs, delivery speed, and carrier options.",
+      "url": "https://www.practicalecommerce.com/nyc-act-could-change-ecommerce-delivery",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-23T14:35:05.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-27T13:51:52.046Z"
+    },
+    {
+      "id": "web-performance-calendar-web-personalisation-above-the-fold-without-the-layout-shift-cost",
+      "type": "article",
+      "title": "Web Personalisation above the fold without the Layout Shift cost",
+      "summary": "One thing I have seen on a lot of e-commerce and travel/hotel sites, including ones I have worked to improve the performance of, is that they tend to have a lot of personalisation for returning users. This is typically done via client-side JavaScript. I have s",
+      "url": "https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-22T01:50:32.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-27T13:51:52.046Z"
+    },
+    {
+      "id": "practical-ecommerce-writing-product-descriptions-at-scale",
+      "type": "article",
+      "title": "Writing Product Descriptions at Scale",
+      "summary": "Start with an AI platform and two spreadsheets, one containing shoppers' questions and the other suppliers' specs.",
+      "url": "https://www.practicalecommerce.com/writing-product-descriptions-at-scale",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-24T14:27:49.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    },
+    {
+      "id": "web-performance-calendar-ai-performance-and-performance-engineering",
+      "type": "article",
+      "title": "AI Performance and Performance Engineering",
+      "summary": "Historic View In A Short History of Performance Engineering, my observation was that, after a new technology appears, significant time passes before performance engineering matures for that technology. While everybody says that changes happen faster nowadays, ",
+      "url": "https://calendar.perfplanet.com/2026/ai-performance-engineering/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-24T04:10:41.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    },
+    {
+      "id": "constructor-bring-your-site-search-ranking-into-ai-assistants",
+      "type": "article",
+      "title": "Bring Your Site Search Ranking Into AI Assistants",
+      "summary": "The trend of more and more product searches now starting in AI assistants (like ChatGPT, Gemini, or Claude) can seem worrisome to retailers: they spent years fine-tuning their onsite search ranking and merchandising rules and don’t want to throw all that away ",
+      "url": "https://constructor.com/blog/discovery-mcp-site-search-ai-agents",
+      "source": {
+        "name": "Constructor",
+        "url": "https://constructor.com/blog"
+      },
+      "publishedAt": "2026-12-07T22:24:19.000Z",
+      "tags": [
+        "search",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-26T13:37:53.578Z"
+    }
+  ]
 }
