@@ -50,6 +50,8 @@ Every weekday at 08:00 UTC the publisher selects up to three approved items from
 
 When other eligible stories are waiting, at most one `framework-updates` item can publish that day. If only framework updates qualify, they can fill the batch. The next run ranks deferred updates again.
 
+When a source mixes announcements and guides, use `npm run curate -- --accept <id> --type news` for time-sensitive stories or `--type article` for evergreen guides. The interactive edit step also lets you change the type. Accepting without an override preserves the candidate's editorial type.
+
 News older than 14 days waits for editorial review. Run `npm run promote:feed -- --list` to see the order and holds. After review, `npm run promote:feed -- --item <id>` explicitly publishes one item locally, including held news. To retire a queued story, remove its unpublished entry from `feed-dev.json` and record its URL in `rejected-candidates.json`.
 
 The workflow updates `feed-archive.json`, rebuilds `feed-live.json` from the last 60 days, generates RSS and Atom from the full archive and deploys the site. Pages checks both XML files against the archive before uploading. Quiet days still age items out of the live feed. Scheduled retries skip publication if the archive was already updated that UTC day.
@@ -60,7 +62,7 @@ If the push fails because `main` moved, the job rebuilds the batch from the newe
 
 The harvest jobs rebuild their bot branch from `main` on every run and carry over candidates from an unmerged PR. The RSS harvest adds at most 3 new candidates per run and pauses while 15 wait for review, so the review PR grows gradually. A source that returns an error or no entries fails the run after the PR is updated.
 
-Stable PWA Kit releases and Storefront Next `x.y.0` releases skip review: the RSS harvest job queues them in `feed-dev.json` on `main`. Every weekday at 07:00 UTC, the `Curation reminder` workflow opens a `Curation needed` issue when candidates or bot PRs have waited longer than 3 days, or when the publish queue is empty. It closes the issue when the backlog is clear.
+The RSS harvest job queues stable PWA Kit releases and Storefront Next `x.y.0` releases directly in `feed-dev.json` on `main`. Every weekday at 07:00 UTC, the `Curation reminder` workflow checks for an empty queue, held news, and items waiting at least three days. It measures each RSS candidate from its own `harvestedAt` timestamp, even when the review PR is much older. Other bot PRs use their creation date. The workflow closes the reminder when the backlog clears.
 
 The extension keeps at most 20 Discover items and hides items whose `publishedAt` is older than 60 days. A delayed article still shows as unread, but an article older than 60 days never appears. `npm run curate -- --accept` warns when an article is older than 46 days.
 

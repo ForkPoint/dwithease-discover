@@ -118,6 +118,8 @@ test('curation-reminder runs each weekday and manages one issue', async () => {
     assert.deepEqual(workflow.on.schedule, [{ cron: '0 7 * * 1-5' }]);
     assert.match(run, /npm run --silent curation:reminder -- harvested-candidates.json feed-dev.json feed-archive.json/);
     assert.match(run, /export STALE_PRS="\$prs"/);
+    assert.ok(run.includes('.headRefName != \\"automation/rss-sources\\"'));
+    assert.match(run, /export RSS_PR_NUMBER/);
     assert.match(run, /gh issue create/);
     assert.match(run, /gh issue close/);
 });

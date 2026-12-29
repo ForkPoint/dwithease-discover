@@ -671,6 +671,30 @@ test('keepLatestReleases keeps only the newest pending release from each release
     assert.deepEqual(kept.map(({ title }) => title), ['post-1', '2.19.0', 'post-2']);
 });
 
+test('only a Next.js release can replace a pending version in a full review queue', async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), 'discover-next-'));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const path = join(dir, 'harvested-candidates.json');
+    const source = RSS_SOURCES.find(({ name }) => name === 'Next.js');
+    const pending = Array.from({ length: MAX_PENDING_CANDIDATES - 1 }, (_, index) => ({
+        id: `guide-${index}`, title: `Caching tip ${index}`, url: `https://nextjs.org/blog/tip-${index}`,
+        source: { name: source.name }, publishedAt: daysAgo(1),
+    }));
+    const older = { id: 'old', title: 'Next.js 16.5', url: 'https://nextjs.org/blog/next-16-5',
+        source: { name: source.name }, publishedAt: daysAgo(5) };
+    await writeFile(path, JSON.stringify({ candidates: [...pending, older] }));
+    const rss = rssFeed([
+        { title: 'Improve caching in Next.js', url: 'https://nextjs.org/blog/guide', date: daysAgo(1) },
+        { title: 'Next.js 16.6', url: 'https://nextjs.org/blog/next-16-6', date: daysAgo(2) },
+    ]);
+    const { candidates, additions } = await runHarvestCli([path], {
+        sources: [source], fetchImpl: async () => new Response(rss), log() {},
+    });
+    assert.deepEqual(additions.map(item => item.title), ['Next.js 16.6']);
+    assert.deepEqual(candidates, [...additions, ...pending]);
+    assert.deepEqual(keepLatestReleases([older, ...pending], [source], additions), pending);
+});
+
 test('runHarvestCli replaces a pending release with a newer one, even when the review list is full', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'harvest-releases-'));
     try {

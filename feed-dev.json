@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-25T21:37:48.248Z",
+  "updatedAt": "2026-12-29T20:49:34.069Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -127,6 +127,47 @@
       }
     },
     {
+      "id": "practical-ecommerce-ecommerce-gifting-lessons-from-kiwico",
+      "title": "Ecommerce Gifting Lessons from KiwiCo",
+      "summary": "Give gift buyers control over the first delivery address and start date, and offer a printable gift for orders that arrive after the occasion.",
+      "url": "https://www.practicalecommerce.com/ecommerce-gifting-lessons-from-kiwico",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-29T14:56:30.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "type": "article"
+    },
+    {
+      "id": "rhino-inquisitor-storefront-next-extensibility-explained-extensions-apps-and-ui-targets",
+      "title": "Storefront Next Extensibility Explained: Extensions, Apps, and UI Targets",
+      "summary": "Decide when to edit a Storefront Next page directly, reuse a component through a UI target, or package an integration as a Commerce App.",
+      "url": "https://rhino-inquisitor.com/storefront-next-extensibility-explained/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-12-28T15:19:58.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools",
+        "storefront-next"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "type": "article"
+    },
+    {
       "id": "web-performance-calendar-fix-me-fix-me-not-debugging-cls-with-ai-agents",
       "title": "Fix me, fix me not: debugging CLS with AI agents",
       "summary": "Use field data to reproduce layout shifts on affected devices with an AI agent, then test each fix under the same conditions.",
@@ -140,6 +181,26 @@
       "tags": [
         "performance",
         "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "type": "article"
+    },
+    {
+      "id": "practical-ecommerce-writing-product-descriptions-at-scale",
+      "title": "Writing Product Descriptions at Scale",
+      "summary": "Match shopper questions to supplier specifications, check generated descriptions for accuracy, and compare both sales and returns in an A/B test.",
+      "url": "https://www.practicalecommerce.com/writing-product-descriptions-at-scale",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-24T14:27:49.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
       ],
       "cta": {
         "label": "Read update"
@@ -189,6 +250,26 @@
       }
     },
     {
+      "id": "web-performance-calendar-web-personalisation-above-the-fold-without-the-layout-shift-cost",
+      "title": "Web Personalisation above the fold without the Layout Shift cost",
+      "summary": "Test whether a small render-blocking script prevents personalised content from shifting the page, and measure the effect on first paint.",
+      "url": "https://calendar.perfplanet.com/2026/web-personalisation-above-the-fold-without-the-layout-shift-cost/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/web-performance-calendar.svg"
+      },
+      "publishedAt": "2026-12-22T01:50:32.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "type": "article"
+    },
+    {
       "id": "web-performance-calendar-interactioncontentfulpaint-the-powerful-new-performance-api-that-may-have-e",
       "type": "article",
       "title": "InteractionContentfulPaint – the powerful new performance API that may have escaped your notice this year",
@@ -231,8 +312,8 @@
     {
       "id": "salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional",
       "type": "article",
-      "title": "Page Designer: Category Dynamic Pages - Subcategories should be optional",
-      "summary": "Teams using Page Designer can now configure category dynamic pages without requiring subcategories.",
+      "title": "How to assign a Page Designer page to a parent category only",
+      "summary": "In Page Designer, select the parent category, then click its checkmark again to remove the subcategories while keeping the parent assigned.",
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.b2c_rn_25_10_category_assignments.htm&type=5",
       "source": {
         "name": "Salesforce IdeaExchange",
@@ -246,7 +327,7 @@
         "commerce"
       ],
       "cta": {
-        "label": "View idea"
+        "label": "View instructions"
       }
     },
     {
@@ -417,7 +498,7 @@
     },
     {
       "id": "google-search-central-generative-ai-performance-data-and-platform-properties-in-the-search-console-a",
-      "type": "article",
+      "type": "news",
       "title": "Generative AI performance data and platform properties in the Search Console API",
       "summary": "Teams that automate storefront search reporting can now pull generative AI performance data and platform properties through the Search Console API.",
       "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",

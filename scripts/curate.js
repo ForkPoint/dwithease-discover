@@ -11,6 +11,7 @@ import {
     loadRejectedUrls,
     readJson,
     recordRejection,
+    releaseSeries,
     rejectedPathFor,
     slugify,
     withFrameworkTopic,
@@ -41,6 +42,9 @@ export function normalizeCuratedItem(candidate, overrides = {}) {
     const rawSummary = overrides.summary ?? candidate.summary ?? candidate.title ?? '';
     const cleanSummary = cleanText(rawSummary).slice(0, 280);
 
+    if (overrides.type !== undefined && !['article', 'news'].includes(overrides.type)) {
+        throw new Error('Editorial type must be article or news.');
+    }
     const tags = normalizeTags(overrides.tags ?? candidate.tags ?? ['commerce']);
 
     const rawId = overrides.id ?? candidate.id ?? slugify(`${candidate.source?.name || 'article'}-${cleanTitle}`);
@@ -64,8 +68,7 @@ export function normalizeCuratedItem(candidate, overrides = {}) {
 
     return withSourceIcon({
         id,
-        // News sources harvest `news` items; everything else is an article.
-        type: candidate.type === 'news' ? 'news' : 'article',
+        type: overrides.type ?? (candidate.type === 'news' ? 'news' : 'article'),
         title: cleanTitle,
         summary: cleanSummary,
         url,
@@ -97,14 +100,14 @@ export function addItemToFeed(feed, item, published = []) {
     }
 
     // Replace older queued versions, while retaining every archived version.
-    const release = RSS_SOURCES.some(source => source.type === 'github-releases' && source.name === item.source?.name);
+    const release = releaseSeries(item);
     if (release) {
         if (!keepLatestReleases([item], RSS_SOURCES, [...published, ...feed.items]).length) {
             throw new Error(`A newer or equivalent release already exists for ${item.source.name}`);
         }
         const publishedIds = new Set(published.map(existing => existing.id));
         updated.items = updated.items.filter(existing =>
-            existing.source?.name !== item.source.name || publishedIds.has(existing.id));
+            releaseSeries(existing) !== release || publishedIds.has(existing.id));
     }
 
     // Insert after promotions, ordered by publishedAt descending among editorial items
@@ -220,6 +223,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
     let listOnly = false;
     let acceptTarget = null;
     let rejectTarget = null;
+    let type;
 
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--candidates' && args[i + 1]) {
@@ -232,8 +236,12 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
             acceptTarget = args[++i];
         } else if (args[i] === '--reject' && args[i + 1]) {
             rejectTarget = args[++i];
+        } else if (args[i] === '--type') {
+            type = args[++i];
+            if (!['news', 'article'].includes(type)) throw new Error('--type must be news or article');
         }
     }
+    if (type && !acceptTarget) throw new Error('--type requires --accept');
 
     let candidates = await loadCandidates(candidatesPath);
     const feedContent = await readFile(feedPath, 'utf8');
@@ -272,6 +280,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
         candidates.forEach((c, index) => {
             stdout.write(`[${index + 1}] ${c.title}\n`);
             stdout.write(`    ID:     ${c.id}\n`);
+            stdout.write(`    Type:   ${c.type ?? 'article'}\n`);
             stdout.write(`    Source: ${c.source?.name} (${c.url})\n`);
             stdout.write(`    Tags:   ${(c.tags || []).join(', ')}\n\n`);
         });
@@ -284,7 +293,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
             stdout.write(`Candidate "${acceptTarget}" not found in ${candidatesPath}.\n`);
             return;
         }
-        const result = await curateCandidate({ candidate: match, action: 'accept', feed, candidates, published });
+        const result = await curateCandidate({ candidate: match, action: 'accept', overrides: { type }, feed, candidates, published });
         feed = result.feed;
         candidates = result.candidates;
         await writeFile(feedPath, `${JSON.stringify(feed, null, 2)}\n`);
@@ -323,6 +332,7 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
         stdout.write(`Title:       ${candidate.title}\n`);
         stdout.write(`Source:      ${candidate.source?.name} (${candidate.url})\n`);
         stdout.write(`Published:   ${candidate.publishedAt}\n`);
+        stdout.write(`Type:        ${candidate.type ?? 'article'}\n`);
         stdout.write(`Tags:        ${(candidate.tags || []).join(', ')}\n`);
         stdout.write(`Summary:\n${candidate.summary}\n\n`);
 
@@ -347,11 +357,13 @@ export async function runCurateCli(args = process.argv.slice(2), { stdin = proce
         } else if (answer === 'e') {
             const newTitle = (await rl.question(`New Title (Enter to keep "${candidate.title}"): `)).trim();
             const newSummary = (await rl.question(`New Summary (Enter to keep): `)).trim();
+            const newType = (await rl.question(`Type (news/article, Enter to keep "${candidate.type ?? 'article'}"): `)).trim();
             const newTagsStr = (await rl.question(`Tags comma-separated (Enter to keep "${(candidate.tags || []).join(', ')}"): `)).trim();
 
             const overrides = {};
             if (newTitle) overrides.title = newTitle;
             if (newSummary) overrides.summary = newSummary;
+            if (newType) overrides.type = newType;
             if (newTagsStr) overrides.tags = newTagsStr.split(',').map((t) => t.trim());
 
             try {

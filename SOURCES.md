@@ -61,7 +61,7 @@ This file records the inputs for `feed-dev.json`.
 | Contentful | https://www.contentful.com/blog/ | Not harvested | Checked on 2026-12-18. Most feed items, including the Salesforce Commerce Cloud posts, have no `pubDate` and would be skipped. |
 | Salesforce IdeaExchange | https://ideas.salesforce.com/s/insights | Browser | Daily CI harvest. Select Commerce under Recently Delivered. Check the first 10 rows and append new ideas to `salesforce-ideas.json`. The job opens a review PR only when it finds new ideas. Do not add candidates to `feed-dev.json` automatically. Add each selected feed item in a separate PR. |
 
-GitHub release sources offer only their newest matching version. A newer candidate replaces the previous pending version even when the review list is full. Once approved, it supersedes older unpublished versions from that source. The archive retains published releases.
+GitHub release sources and Next.js version announcements offer only their newest matching version. A newer candidate replaces the previous pending version even when the review list is full. Once approved, it supersedes older unpublished versions from that source. The archive retains published releases. Next.js guides remain eligible independently of version announcements.
 
 Salesforce ideas use their unique IdeaExchange ID and idea URL. A single release-notes page can cover several ideas. Review any ambiguous older URL decisions individually.
 

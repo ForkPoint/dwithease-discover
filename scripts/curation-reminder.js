@@ -15,7 +15,7 @@ export function queuedItems(devItems = [], archivedItems = []) {
 }
 
 // Returns the issue body, or an empty string when nothing needs attention.
-export function reminderBody({ candidates = [], devItems = [], liveItems = [], stalePrs = '' }, nowMs = Date.now()) {
+export function reminderBody({ candidates = [], devItems = [], liveItems = [], stalePrs = '', rssPrNumber }, nowMs = Date.now()) {
     const stale = staleCandidates(candidates, nowMs);
     const queued = queuedItems(devItems, liveItems);
     const held = queued.filter(item => needsReview(item, nowMs));
@@ -27,20 +27,23 @@ export function reminderBody({ candidates = [], devItems = [], liveItems = [], s
         sections.push(candidates.length > 0 || stalePrs
             ? 'The publish queue is empty. Curate the items below so the next publish run has something to send.'
             : 'The publish queue is empty and the harvesters found nothing new. Add articles by hand with `npm run curate`.');
-    } else if (stale.length || stalePrs) {
-        sections.push(`These items have waited longer than ${STALE_DAYS} days. The publish queue empties without curation.`);
+    }
+    if (stale.length) {
+        sections.push(`${stale.length} of ${candidates.length} candidates have waited at least ${STALE_DAYS} days.`);
     }
     if (held.length) {
         sections.push('News held for a freshness review. Reapprove or retire each item.\n'
             + held.map(item => `- ${item.publishedAt.slice(0, 10)} · ${item.title} (${item.id})`).join('\n'));
     }
-    // Include the complete batch when a bot PR is waiting for review.
-    const lines = (queueEmpty || stalePrs ? candidates : stale).map(({ title, id, source, publishedAt }) => {
-        const detail = [source?.name, publishedAt?.slice(0, 10)].filter(Boolean).join(' · ');
+    const lines = (queueEmpty ? candidates : stale).map(({ title, id, source, harvestedAt }) => {
+        const detail = [source?.name, harvestedAt && 'harvested ' + harvestedAt.slice(0, 10)].filter(Boolean).join(' · ');
         return `- ${title} (${id})${detail ? ' · ' + detail : ''}`;
     }).join('\n');
-    sections.push(`Candidates on main and the RSS review branch:\n${lines || '- none'}`);
-    sections.push(`Bot PRs to review:\n${stalePrs || '- none'}`);
+    if (lines) {
+        const location = rssPrNumber ? ` on main and in #${rssPrNumber}` : ' on main';
+        sections.push(`Candidates to review${location}:\n${lines}`);
+    }
+    if (stalePrs) sections.push(`Bot PRs to review:\n${stalePrs}`);
     return `${sections.join('\n\n')}\n`;
 }
 
@@ -59,5 +62,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         devItems,
         liveItems,
         stalePrs: process.env.STALE_PRS?.trim(),
+        rssPrNumber: process.env.RSS_PR_NUMBER,
     }));
 }

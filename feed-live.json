@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-29T16:13:41.579Z",
+  "updatedAt": "2026-12-29T20:49:34.069Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -151,8 +151,8 @@
     {
       "id": "salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional",
       "type": "article",
-      "title": "Page Designer: Category Dynamic Pages - Subcategories should be optional",
-      "summary": "Teams using Page Designer can now configure category dynamic pages without requiring subcategories.",
+      "title": "How to assign a Page Designer page to a parent category only",
+      "summary": "In Page Designer, select the parent category, then click its checkmark again to remove the subcategories while keeping the parent assigned.",
       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.b2c_rn_25_10_category_assignments.htm&type=5",
       "source": {
         "name": "Salesforce IdeaExchange",
@@ -166,7 +166,7 @@
         "commerce"
       ],
       "cta": {
-        "label": "View idea"
+        "label": "View instructions"
       }
     },
     {

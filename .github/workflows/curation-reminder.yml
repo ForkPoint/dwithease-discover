@@ -34,13 +34,15 @@ jobs:
           TITLE: 'Curation needed'
         run: |
           cutoff=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          # Assigned before the export so a gh failure still fails the step.
+          # The rolling RSS PR can outlive every candidate on it. Use harvestedAt for those items.
           prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' \
-            --json number,title,createdAt --jq ".[] | select(.createdAt <= \"$cutoff\") | \"- #\(.number) \(.title)\"")
+            --json number,title,createdAt,headRefName --jq ".[] | select(.headRefName != \"automation/rss-sources\" and .createdAt <= \"$cutoff\") | \"- #\(.number) \(.title)\"")
           export STALE_PRS="$prs"
           # Read only the data file from the exact bot PR revision.
-          sha=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' \
-            --head automation/rss-sources --json headRefOid --jq '.[0].headRefOid // empty')
+          pending=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' \
+            --head automation/rss-sources --json headRefOid,number --jq '.[0] | select(.) | [.headRefOid, .number] | @tsv')
+          read -r sha RSS_PR_NUMBER <<< "$pending"
+          export RSS_PR_NUMBER
           if [ -n "$sha" ]; then
             gh api "repos/$GITHUB_REPOSITORY/contents/harvested-candidates.json?ref=$sha" \
               -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/pending.json"

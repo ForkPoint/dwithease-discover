@@ -264,6 +264,38 @@ test('loadRejectedUrls returns an empty set when no file exists', async () => {
     assert.deepEqual(await loadRejectedUrls(join(tmpdir(), 'missing-rejected-candidates.json')), new Set());
 });
 
+test('the editor can classify a mixed-source announcement as news without accepting invalid types', async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), 'discover-news-'));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const path = join(dir, 'candidates.json');
+    const feed = join(dir, 'feed-dev.json');
+    const candidate = { id: 'api', title: 'New reporting API', type: 'article', url: 'https://example.com/api' };
+    await writeFile(path, JSON.stringify({ candidates: [candidate] }));
+    await writeFile(feed, JSON.stringify({ locale: 'en', items: [] }));
+    const run = (...args) => runCurateCli(['--feed', feed, '--candidates', path, '--accept', 'api', ...args],
+        { stdout: { write() {} } });
+    await assert.rejects(run('--type', 'promotion'), /--type/);
+    await assert.rejects(run('--type'), /--type/);
+    await run('--type', 'news');
+    const [item] = JSON.parse(await readFile(feed, 'utf8')).items;
+    assert.equal(item.type, 'news');
+    assert.equal(normalizeCuratedItem(item, { type: 'article' }).type, 'article');
+});
+
+test('approving a Next.js release preserves guides and published versions from the same feed', () => {
+    const post = (id, title, day) => ({
+        id, title, url: `https://nextjs.org/blog/${id}`, source: { name: 'Next.js' },
+        publishedAt: `2026-12-${day}T08:00:00Z`,
+    });
+    const archived = post('published', 'Next.js 16.4', 10);
+    const old = post('old', 'Next.js 16.5', 11);
+    const latest = post('latest', 'Next.js 16.6', 12);
+    const guide = post('guide', 'Caching in Next.js 16.6', 13);
+    const feed = addItemToFeed({ items: [guide, old, archived] }, latest, [archived]);
+    assert.deepEqual(feed.items, [guide, latest, archived]);
+    assert.throws(() => addItemToFeed(feed, old), /newer or equivalent/);
+});
+
 test('accepting a release retires queued versions and retains archived versions', async () => {
     const release = (id, day) => ({
         id, title: `Release ${id}`, url: `https://example.com/${id}`,

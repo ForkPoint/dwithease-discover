@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 16:13:41 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 20:49:34 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -64,11 +64,11 @@
       <category>framework-updates</category>
     </item>
     <item>
-      <title>Page Designer: Category Dynamic Pages - Subcategories should be optional</title>
+      <title>How to assign a Page Designer page to a parent category only</title>
       <link>https://help.salesforce.com/s/articleView?language=en_US&amp;id=commerce.b2c_rn_25_10_category_assignments.htm&amp;type=5</link>
       <guid isPermaLink="false">salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional</guid>
       <pubDate>Wed, 16 Dec 2026 21:54:53 GMT</pubDate>
-      <description>Teams using Page Designer can now configure category dynamic pages without requiring subcategories.</description>
+      <description>In Page Designer, select the parent category, then click its checkmark again to remove the subcategories while keeping the parent assigned.</description>
       <source url="https://ideas.salesforce.com/">Salesforce IdeaExchange</source>
       <category>sfcc</category>
       <category>ideaexchange</category>

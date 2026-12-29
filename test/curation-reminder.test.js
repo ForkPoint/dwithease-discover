@@ -49,13 +49,28 @@ test('reminderBody reports an empty queue even when nothing is stale', () => {
     assert.match(waiting, /- Fresh \(fresh\)/);
 });
 
-test('reminderBody lists stale candidates and bot PRs', () => {
+test('a rolling RSS PR with only fresh candidates does not trigger a reminder', () => {
     const body = reminderBody({
-        candidates: [{ id: 'old', title: 'Old post', harvestedAt: '2026-11-01T00:00:00Z' }],
+        candidates: [{ id: 'fresh', title: 'Fresh', harvestedAt: '2026-11-09T00:00:00Z' }],
         devItems: [{ type: 'article', url: 'https://queued' }],
-        stalePrs: '- #12 data: harvest RSS sources',
+        rssPrNumber: '24',
     }, NOW);
-    assert.match(body, /waited longer than 3 days/);
-    assert.match(body, /- Old post \(old\)/);
-    assert.match(body, /- #12 data: harvest RSS sources/);
+    assert.equal(body, '');
+});
+
+test('a stale bot PR does not mark new candidates overdue', () => {
+    const body = reminderBody({
+        candidates: [
+            { id: 'old', title: 'Old post', harvestedAt: '2026-11-07T00:00:00Z' },
+            { id: 'new', title: 'New post', publishedAt: '2026-10-12T00:00:00Z', harvestedAt: '2026-11-09T00:00:00Z' },
+        ],
+        devItems: [{ type: 'article', url: 'https://queued' }],
+        stalePrs: '- #12 data: harvest ideas',
+        rssPrNumber: '24',
+    }, NOW);
+    assert.match(body, /1 of 2 candidates have waited at least 3 days/);
+    assert.match(body, /#24/);
+    assert.match(body, /- Old post \(old\).*harvested 2026-11-07/);
+    assert.doesNotMatch(body, /New post/);
+    assert.match(body, /- #12 data: harvest ideas/);
 });

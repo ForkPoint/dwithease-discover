@@ -663,22 +663,27 @@ function latestFirst(entries, source) {
     return [...entries].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 
-function releaseSourceNames(sources) {
-    return new Set(sources.filter(({ type }) => type === 'github-releases').map(({ name }) => name));
+// Next.js publishes tutorials and releases on the same RSS feed.
+export function releaseSeries(item, sources = RSS_SOURCES) {
+    const name = item.source?.name;
+    if (name === 'Next.js' && (NEXT_RELEASE_TITLE.test(item.title) || item.tags?.includes('framework-updates'))) return name;
+    return sources.some(source => source.type === 'github-releases' && source.name === name) ? name : undefined;
 }
 
 // Keeps only the newest pending candidate from each release source, so a release that
 // arrives while an older one still waits for review replaces it.
 export function keepLatestReleases(candidates, sources = RSS_SOURCES, known = []) {
-    const releaseSources = releaseSourceNames(sources);
     const newest = new Map();
     for (const candidate of [...known, ...candidates]) {
-        const name = candidate.source?.name;
-        if (!releaseSources.has(name)) continue;
+        const name = releaseSeries(candidate, sources);
+        if (!name) continue;
         const current = newest.get(name);
         if (!current || Date.parse(candidate.publishedAt) > Date.parse(current.publishedAt)) newest.set(name, candidate);
     }
-    return candidates.filter((candidate) => !releaseSources.has(candidate.source?.name) || newest.get(candidate.source.name) === candidate);
+    return candidates.filter(candidate => {
+        const name = releaseSeries(candidate, sources);
+        return !name || newest.get(name) === candidate;
+    });
 }
 
 // Failed fetches and feeds with no parsable entries are pushed to `failures`
@@ -815,11 +820,10 @@ export async function runHarvestCli(
     pending.candidates = keepLatestReleases(pending.candidates, sources, known);
     const room = Math.max(0, Math.min(DAILY_CANDIDATE_LIMIT, MAX_PENDING_CANDIDATES - pending.candidates.length));
     const fresh = interleaveBySource(mergeCandidates(pending.candidates,
-        keepLatestReleases(newCandidates, sources, known), knownUrls).additions);
+        keepLatestReleases(newCandidates, sources, [...known, ...pending.candidates]), knownUrls).additions);
     // A newer release replaces the pending one from its source, so it does not need free room.
-    const releaseSources = releaseSourceNames(sources);
-    const waitingReleases = new Set(pending.candidates.map(({ source }) => source?.name).filter((name) => releaseSources.has(name)));
-    const replacements = fresh.filter(({ source }) => waitingReleases.has(source?.name));
+    const waitingReleases = new Set(pending.candidates.map(item => releaseSeries(item, sources)).filter(Boolean));
+    const replacements = fresh.filter(item => waitingReleases.has(releaseSeries(item, sources)));
     const others = fresh.filter((candidate) => !replacements.includes(candidate));
     const picked = [...replacements, ...others.slice(0, room)];
     const candidates = keepLatestReleases([...picked, ...pending.candidates], sources);
