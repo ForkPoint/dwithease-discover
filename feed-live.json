@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-28T18:33:56.887Z",
+  "updatedAt": "2026-12-29T16:13:41.579Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -127,6 +127,49 @@
       }
     },
     {
+      "id": "b2c-developer-tooling-releases-b2c-cli-2-19-0",
+      "type": "article",
+      "title": "B2C CLI 2.19.0",
+      "summary": "B2C CLI 2.19.0 adds the b2c-agentic plugin, which checks your Agentic Commerce Search discovery questionnaire before submission.",
+      "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.19.0",
+      "source": {
+        "name": "B2C Developer Tooling Releases",
+        "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases",
+        "icon": "https://discover.dwithease.com/assets/sources/github.svg"
+      },
+      "publishedAt": "2026-12-23T02:02:14.000Z",
+      "tags": [
+        "developer-tools",
+        "release-notes",
+        "sfcc",
+        "framework-updates"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional",
+      "type": "article",
+      "title": "Page Designer: Category Dynamic Pages - Subcategories should be optional",
+      "summary": "Teams using Page Designer can now configure category dynamic pages without requiring subcategories.",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=commerce.b2c_rn_25_10_category_assignments.htm&type=5",
+      "source": {
+        "name": "Salesforce IdeaExchange",
+        "url": "https://ideas.salesforce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/salesforce.svg"
+      },
+      "publishedAt": "2026-12-16T21:54:53.463Z",
+      "tags": [
+        "sfcc",
+        "ideaexchange",
+        "commerce"
+      ],
+      "cta": {
+        "label": "View idea"
+      }
+    },
+    {
       "id": "search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts",
       "type": "news",
       "title": "Google Will Turn On Image Fixes In Merchant Center Accounts",
@@ -142,6 +185,26 @@
         "seo",
         "ai-search",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "rhino-inquisitor-node-js-and-sfcc-where-it-runs-and-what-to-do-about-cves",
+      "type": "article",
+      "title": "Node.js and SFCC: Where It Runs, and What to Do About CVEs",
+      "summary": "When a Node.js CVE lands, identify which SFRA build tools or Managed Runtime services use the affected version before planning an upgrade.",
+      "url": "https://rhino-inquisitor.com/nodejs-and-sfcc-where-it-runs-cves-and-upgrades/",
+      "source": {
+        "name": "Rhino Inquisitor",
+        "url": "https://rhino-inquisitor.com/archive/",
+        "icon": "https://discover.dwithease.com/assets/sources/rhino-inquisitor.svg"
+      },
+      "publishedAt": "2026-12-14T09:36:00.000Z",
+      "tags": [
+        "sfcc",
+        "developer-tools"
       ],
       "cta": {
         "label": "Read update"

@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-28T18:33:56.887Z</updated>
+  <updated>2026-12-29T16:13:41.579Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -67,6 +67,37 @@
     <category term="ecommerce"/>
   </entry>
   <entry>
+    <id>https://discover.dwithease.com/#b2c-developer-tooling-releases-b2c-cli-2-19-0</id>
+    <title>B2C CLI 2.19.0</title>
+    <link href="https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.19.0" rel="alternate"/>
+    <published>2026-12-23T02:02:14.000Z</published>
+    <updated>2026-12-23T02:02:14.000Z</updated>
+    <summary>B2C CLI 2.19.0 adds the b2c-agentic plugin, which checks your Agentic Commerce Search discovery questionnaire before submission.</summary>
+    <author>
+      <name>B2C Developer Tooling Releases</name>
+      <uri>https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases</uri>
+    </author>
+    <category term="developer-tools"/>
+    <category term="release-notes"/>
+    <category term="sfcc"/>
+    <category term="framework-updates"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#salesforce-idea-page-designer-category-dynamic-pages-subcategories-should-be-optional</id>
+    <title>Page Designer: Category Dynamic Pages - Subcategories should be optional</title>
+    <link href="https://help.salesforce.com/s/articleView?language=en_US&amp;id=commerce.b2c_rn_25_10_category_assignments.htm&amp;type=5" rel="alternate"/>
+    <published>2026-12-16T21:54:53.463Z</published>
+    <updated>2026-12-16T21:54:53.463Z</updated>
+    <summary>Teams using Page Designer can now configure category dynamic pages without requiring subcategories.</summary>
+    <author>
+      <name>Salesforce IdeaExchange</name>
+      <uri>https://ideas.salesforce.com/</uri>
+    </author>
+    <category term="sfcc"/>
+    <category term="ideaexchange"/>
+    <category term="commerce"/>
+  </entry>
+  <entry>
     <id>https://discover.dwithease.com/#search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts</id>
     <title>Google Will Turn On Image Fixes In Merchant Center Accounts</title>
     <link href="https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/" rel="alternate"/>
@@ -80,6 +111,20 @@
     <category term="seo"/>
     <category term="ai-search"/>
     <category term="ecommerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#rhino-inquisitor-node-js-and-sfcc-where-it-runs-and-what-to-do-about-cves</id>
+    <title>Node.js and SFCC: Where It Runs, and What to Do About CVEs</title>
+    <link href="https://rhino-inquisitor.com/nodejs-and-sfcc-where-it-runs-cves-and-upgrades/" rel="alternate"/>
+    <published>2026-12-14T09:36:00.000Z</published>
+    <updated>2026-12-14T09:36:00.000Z</updated>
+    <summary>When a Node.js CVE lands, identify which SFRA build tools or Managed Runtime services use the affected version before planning an upgrade.</summary>
+    <author>
+      <name>Rhino Inquisitor</name>
+      <uri>https://rhino-inquisitor.com/archive/</uri>
+    </author>
+    <category term="sfcc"/>
+    <category term="developer-tools"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication</id>
