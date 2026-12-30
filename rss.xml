@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 20:49:34 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 15:49:44 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -52,6 +52,17 @@
       <category>ecommerce</category>
     </item>
     <item>
+      <title>Storefront Next Extensibility Explained: Extensions, Apps, and UI Targets</title>
+      <link>https://rhino-inquisitor.com/storefront-next-extensibility-explained/</link>
+      <guid isPermaLink="false">rhino-inquisitor-storefront-next-extensibility-explained-extensions-apps-and-ui-targets</guid>
+      <pubDate>Mon, 28 Dec 2026 15:19:58 GMT</pubDate>
+      <description>Decide when to edit a Storefront Next page directly, reuse a component through a UI target, or package an integration as a Commerce App.</description>
+      <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
+      <category>sfcc</category>
+      <category>developer-tools</category>
+      <category>storefront-next</category>
+    </item>
+    <item>
       <title>B2C CLI 2.19.0</title>
       <link>https://github.com/SalesforceCommerceCloud/b2c-developer-tooling/releases/tag/%40salesforce/b2c-cli%402.19.0</link>
       <guid isPermaLink="false">b2c-developer-tooling-releases-b2c-cli-2-19-0</guid>
@@ -62,6 +73,16 @@
       <category>release-notes</category>
       <category>sfcc</category>
       <category>framework-updates</category>
+    </item>
+    <item>
+      <title>Large SFCC Code Deploys: 413s, Batching, and the b2c CLI</title>
+      <link>https://rhino-inquisitor.com/large-sfcc-code-deploys-413-batching-b2c-cli/</link>
+      <guid isPermaLink="false">rhino-inquisitor-large-sfcc-code-deploys-413s-batching-and-the-b2c-cli</guid>
+      <pubDate>Tue, 22 Dec 2026 10:09:12 GMT</pubDate>
+      <description>If large SFCC uploads fail with HTTP 413, check how the B2C CLI splits archives and retries extraction on a fresh code version.</description>
+      <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
+      <category>sfcc</category>
+      <category>developer-tools</category>
     </item>
     <item>
       <title>How to assign a Page Designer page to a parent category only</title>
@@ -116,6 +137,17 @@
       <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
       <category>sfcc</category>
       <category>developer-tools</category>
+    </item>
+    <item>
+      <title>Google Explains Where Structured Data Fits In AI Mode</title>
+      <link>https://www.searchenginejournal.com/google-shows-how-structured-data-reaches-ai-mode-answers/600308/</link>
+      <guid isPermaLink="false">search-engine-journal-google-explains-where-structured-data-fits-in-ai-mode</guid>
+      <pubDate>Fri, 04 Dec 2026 17:08:08 GMT</pubDate>
+      <description>Check how Google indexes your product markup when investigating AI search visibility. AI Mode uses indexed data at query time.</description>
+      <source url="https://www.searchenginejournal.com/">Search Engine Journal</source>
+      <category>seo</category>
+      <category>ai-search</category>
+      <category>ecommerce</category>
     </item>
     <item>
       <title>Next.js 16.5</title>
