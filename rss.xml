@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 15:49:44 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:59:13 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -117,6 +117,16 @@
       <category>developer-tools</category>
     </item>
     <item>
+      <title>Ecommerce’s Bot Traffic Dilemma</title>
+      <link>https://www.practicalecommerce.com/ecommerces-bot-traffic-dilemma</link>
+      <guid isPermaLink="false">practical-ecommerce-ecommerce-s-bot-traffic-dilemma</guid>
+      <pubDate>Sun, 13 Dec 2026 13:59:16 GMT</pubDate>
+      <description>Review bot rules to distinguish shopping agents that help customers discover products from traffic that strains the storefront.</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
+    </item>
+    <item>
       <title>B2C Commerce 27.1: Fraud Constants, Stock, and Replication</title>
       <link>https://rhino-inquisitor.com/b2c-commerce-cloud-27-1-release/</link>
       <guid isPermaLink="false">rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication</guid>
@@ -129,6 +139,16 @@
       <category>framework-updates</category>
     </item>
     <item>
+      <title>Track Google AI Traffic to Your Store</title>
+      <link>https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store</link>
+      <guid isPermaLink="false">practical-ecommerce-track-google-ai-traffic-to-your-store</guid>
+      <pubDate>Mon, 07 Dec 2026 14:38:53 GMT</pubDate>
+      <description>Use Search Console’s Generative AI report to see how many clicks AI Overviews and AI Mode send to your store.</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
+    </item>
+    <item>
       <title>SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs</title>
       <link>https://rhino-inquisitor.com/sfcc-seo-setup-done-right/</link>
       <guid isPermaLink="false">rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls</guid>
@@ -137,6 +157,16 @@
       <source url="https://rhino-inquisitor.com/archive/">Rhino Inquisitor</source>
       <category>sfcc</category>
       <category>developer-tools</category>
+    </item>
+    <item>
+      <title>AI Agents Blur Ecommerce Authorization</title>
+      <link>https://www.practicalecommerce.com/ai-agents-blur-ecommerce-authorization</link>
+      <guid isPermaLink="false">practical-ecommerce-ai-agents-blur-ecommerce-authorization</guid>
+      <pubDate>Sun, 06 Dec 2026 12:51:43 GMT</pubDate>
+      <description>Before a shopping agent checks out, verify which purchases the shopper authorized as well as who signed in.</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
     </item>
     <item>
       <title>Google Explains Where Structured Data Fits In AI Mode</title>

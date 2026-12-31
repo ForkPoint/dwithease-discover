@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-30T15:49:44.745Z</updated>
+  <updated>2026-12-31T15:59:13.725Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -156,6 +156,20 @@
     <category term="developer-tools"/>
   </entry>
   <entry>
+    <id>https://discover.dwithease.com/#practical-ecommerce-ecommerce-s-bot-traffic-dilemma</id>
+    <title>Ecommerce’s Bot Traffic Dilemma</title>
+    <link href="https://www.practicalecommerce.com/ecommerces-bot-traffic-dilemma" rel="alternate"/>
+    <published>2026-12-13T13:59:16.000Z</published>
+    <updated>2026-12-13T13:59:16.000Z</updated>
+    <summary>Review bot rules to distinguish shopping agents that help customers discover products from traffic that strains the storefront.</summary>
+    <author>
+      <name>Practical Ecommerce</name>
+      <uri>https://www.practicalecommerce.com/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="strategy"/>
+  </entry>
+  <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication</id>
     <title>B2C Commerce 27.1: Fraud Constants, Stock, and Replication</title>
     <link href="https://rhino-inquisitor.com/b2c-commerce-cloud-27-1-release/" rel="alternate"/>
@@ -172,6 +186,20 @@
     <category term="framework-updates"/>
   </entry>
   <entry>
+    <id>https://discover.dwithease.com/#practical-ecommerce-track-google-ai-traffic-to-your-store</id>
+    <title>Track Google AI Traffic to Your Store</title>
+    <link href="https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store" rel="alternate"/>
+    <published>2026-12-07T14:38:53.000Z</published>
+    <updated>2026-12-07T14:38:53.000Z</updated>
+    <summary>Use Search Console’s Generative AI report to see how many clicks AI Overviews and AI Mode send to your store.</summary>
+    <author>
+      <name>Practical Ecommerce</name>
+      <uri>https://www.practicalecommerce.com/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="strategy"/>
+  </entry>
+  <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls</id>
     <title>SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs</title>
     <link href="https://rhino-inquisitor.com/sfcc-seo-setup-done-right/" rel="alternate"/>
@@ -184,6 +212,20 @@
     </author>
     <category term="sfcc"/>
     <category term="developer-tools"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#practical-ecommerce-ai-agents-blur-ecommerce-authorization</id>
+    <title>AI Agents Blur Ecommerce Authorization</title>
+    <link href="https://www.practicalecommerce.com/ai-agents-blur-ecommerce-authorization" rel="alternate"/>
+    <published>2026-12-06T12:51:43.000Z</published>
+    <updated>2026-12-06T12:51:43.000Z</updated>
+    <summary>Before a shopping agent checks out, verify which purchases the shopper authorized as well as who signed in.</summary>
+    <author>
+      <name>Practical Ecommerce</name>
+      <uri>https://www.practicalecommerce.com/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="strategy"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#search-engine-journal-google-explains-where-structured-data-fits-in-ai-mode</id>

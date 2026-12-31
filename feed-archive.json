@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-30T15:49:44.745Z",
+  "updatedAt": "2026-12-31T15:59:13.725Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -252,6 +252,26 @@
       }
     },
     {
+      "id": "practical-ecommerce-ecommerce-s-bot-traffic-dilemma",
+      "type": "article",
+      "title": "Ecommerce’s Bot Traffic Dilemma",
+      "summary": "Review bot rules to distinguish shopping agents that help customers discover products from traffic that strains the storefront.",
+      "url": "https://www.practicalecommerce.com/ecommerces-bot-traffic-dilemma",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-13T13:59:16.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "rhino-inquisitor-b2c-commerce-27-1-fraud-constants-stock-and-replication",
       "type": "article",
       "title": "B2C Commerce 27.1: Fraud Constants, Stock, and Replication",
@@ -274,6 +294,26 @@
       }
     },
     {
+      "id": "practical-ecommerce-track-google-ai-traffic-to-your-store",
+      "type": "article",
+      "title": "Track Google AI Traffic to Your Store",
+      "summary": "Use Search Console’s Generative AI report to see how many clicks AI Overviews and AI Mode send to your store.",
+      "url": "https://www.practicalecommerce.com/track-google-ai-traffic-to-your-store",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-07T14:38:53.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "rhino-inquisitor-sfcc-seo-setup-done-right-sitemaps-hostnames-and-seo-urls",
       "type": "article",
       "title": "SFCC SEO Setup Done Right: Sitemaps, Hostnames, and SEO URLs",
@@ -288,6 +328,26 @@
       "tags": [
         "sfcc",
         "developer-tools"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "practical-ecommerce-ai-agents-blur-ecommerce-authorization",
+      "type": "article",
+      "title": "AI Agents Blur Ecommerce Authorization",
+      "summary": "Before a shopping agent checks out, verify which purchases the shopper authorized as well as who signed in.",
+      "url": "https://www.practicalecommerce.com/ai-agents-blur-ecommerce-authorization",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-06T12:51:43.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
       ],
       "cta": {
         "label": "Read update"
