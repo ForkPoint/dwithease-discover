@@ -5,7 +5,7 @@
     <link>https://discover.dwithease.com/</link>
     <description>Commerce news, technical articles, and useful tools for teams that build online stores.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 15:59:13 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:22:22 GMT</lastBuildDate>
     <atom:link href="https://discover.dwithease.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>See How AI Shopping Agents Read Your Store</title>
@@ -96,6 +96,27 @@
       <category>commerce</category>
     </item>
     <item>
+      <title>The ROI of Good UX: Revenue, Savings, and How to Evaluate the Investment</title>
+      <link>https://baymard.com/blog/roi-of-good-ux</link>
+      <guid isPermaLink="false">baymard-institute-the-roi-of-good-ux-revenue-savings-and-how-to-evaluate-the-investment</guid>
+      <pubDate>Wed, 16 Dec 2026 09:55:19 GMT</pubDate>
+      <description>Estimate the revenue and cost impact of fixing checkout friction to make the case for UX work.</description>
+      <source url="https://baymard.com/blog">Baymard Institute</source>
+      <category>ecommerce</category>
+      <category>ux</category>
+      <category>research</category>
+    </item>
+    <item>
+      <title>The UX of Trust in Recommerce</title>
+      <link>https://www.practicalecommerce.com/the-ux-of-trust-in-recommerce</link>
+      <guid isPermaLink="false">practical-ecommerce-the-ux-of-trust-in-recommerce</guid>
+      <pubDate>Tue, 15 Dec 2026 21:27:40 GMT</pubDate>
+      <description>Show condition and wear clearly on used product pages so shoppers can judge the individual item before buying.</description>
+      <source url="https://www.practicalecommerce.com/">Practical Ecommerce</source>
+      <category>ecommerce</category>
+      <category>strategy</category>
+    </item>
+    <item>
       <title>Google Will Turn On Image Fixes In Merchant Center Accounts</title>
       <link>https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/</link>
       <guid isPermaLink="false">search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts</guid>
@@ -105,6 +126,17 @@
       <category>seo</category>
       <category>ai-search</category>
       <category>ecommerce</category>
+    </item>
+    <item>
+      <title>5 Best-in-Class Checkout Page Design Examples (and the UX Standards Behind Them)</title>
+      <link>https://baymard.com/blog/checkout-page-design-examples</link>
+      <guid isPermaLink="false">baymard-institute-5-best-in-class-checkout-page-design-examples-and-the-ux-standards-behind-them</guid>
+      <pubDate>Tue, 15 Dec 2026 15:07:16 GMT</pubDate>
+      <description>Compare your checkout against five examples to identify friction that could cost you orders.</description>
+      <source url="https://baymard.com/blog">Baymard Institute</source>
+      <category>ecommerce</category>
+      <category>ux</category>
+      <category>research</category>
     </item>
     <item>
       <title>Node.js and SFCC: Where It Runs, and What to Do About CVEs</title>

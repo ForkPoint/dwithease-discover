@@ -5,7 +5,7 @@
   <subtitle>Commerce news, technical articles, and useful tools for teams that build online stores.</subtitle>
   <link href="https://discover.dwithease.com/" rel="alternate" type="text/html"/>
   <link href="https://discover.dwithease.com/atom.xml" rel="self" type="application/atom+xml"/>
-  <updated>2026-12-31T15:59:13.725Z</updated>
+  <updated>2027-01-01T16:22:22.206Z</updated>
   <entry>
     <id>https://discover.dwithease.com/#promotion-agentic-storefront-audit</id>
     <title>See How AI Shopping Agents Read Your Store</title>
@@ -127,6 +127,35 @@
     <category term="commerce"/>
   </entry>
   <entry>
+    <id>https://discover.dwithease.com/#baymard-institute-the-roi-of-good-ux-revenue-savings-and-how-to-evaluate-the-investment</id>
+    <title>The ROI of Good UX: Revenue, Savings, and How to Evaluate the Investment</title>
+    <link href="https://baymard.com/blog/roi-of-good-ux" rel="alternate"/>
+    <published>2026-12-16T09:55:19.000Z</published>
+    <updated>2026-12-16T09:55:19.000Z</updated>
+    <summary>Estimate the revenue and cost impact of fixing checkout friction to make the case for UX work.</summary>
+    <author>
+      <name>Baymard Institute</name>
+      <uri>https://baymard.com/blog</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="ux"/>
+    <category term="research"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#practical-ecommerce-the-ux-of-trust-in-recommerce</id>
+    <title>The UX of Trust in Recommerce</title>
+    <link href="https://www.practicalecommerce.com/the-ux-of-trust-in-recommerce" rel="alternate"/>
+    <published>2026-12-15T21:27:40.000Z</published>
+    <updated>2026-12-15T21:27:40.000Z</updated>
+    <summary>Show condition and wear clearly on used product pages so shoppers can judge the individual item before buying.</summary>
+    <author>
+      <name>Practical Ecommerce</name>
+      <uri>https://www.practicalecommerce.com/</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="strategy"/>
+  </entry>
+  <entry>
     <id>https://discover.dwithease.com/#search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts</id>
     <title>Google Will Turn On Image Fixes In Merchant Center Accounts</title>
     <link href="https://www.searchenginejournal.com/google-merchant-center-automatic-image-improvements/601677/" rel="alternate"/>
@@ -140,6 +169,21 @@
     <category term="seo"/>
     <category term="ai-search"/>
     <category term="ecommerce"/>
+  </entry>
+  <entry>
+    <id>https://discover.dwithease.com/#baymard-institute-5-best-in-class-checkout-page-design-examples-and-the-ux-standards-behind-them</id>
+    <title>5 Best-in-Class Checkout Page Design Examples (and the UX Standards Behind Them)</title>
+    <link href="https://baymard.com/blog/checkout-page-design-examples" rel="alternate"/>
+    <published>2026-12-15T15:07:16.000Z</published>
+    <updated>2026-12-15T15:07:16.000Z</updated>
+    <summary>Compare your checkout against five examples to identify friction that could cost you orders.</summary>
+    <author>
+      <name>Baymard Institute</name>
+      <uri>https://baymard.com/blog</uri>
+    </author>
+    <category term="ecommerce"/>
+    <category term="ux"/>
+    <category term="research"/>
   </entry>
   <entry>
     <id>https://discover.dwithease.com/#rhino-inquisitor-node-js-and-sfcc-where-it-runs-and-what-to-do-about-cves</id>

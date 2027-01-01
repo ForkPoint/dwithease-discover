@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-31T15:59:13.725Z",
+  "updatedAt": "2027-01-01T16:22:22.206Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -211,6 +211,47 @@
       }
     },
     {
+      "id": "baymard-institute-the-roi-of-good-ux-revenue-savings-and-how-to-evaluate-the-investment",
+      "type": "article",
+      "title": "The ROI of Good UX: Revenue, Savings, and How to Evaluate the Investment",
+      "summary": "Estimate the revenue and cost impact of fixing checkout friction to make the case for UX work.",
+      "url": "https://baymard.com/blog/roi-of-good-ux",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/baymard.svg"
+      },
+      "publishedAt": "2026-12-16T09:55:19.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "practical-ecommerce-the-ux-of-trust-in-recommerce",
+      "type": "article",
+      "title": "The UX of Trust in Recommerce",
+      "summary": "Show condition and wear clearly on used product pages so shoppers can judge the individual item before buying.",
+      "url": "https://www.practicalecommerce.com/the-ux-of-trust-in-recommerce",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/",
+        "icon": "https://discover.dwithease.com/assets/sources/practical-ecommerce.svg"
+      },
+      "publishedAt": "2026-12-15T21:27:40.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
       "id": "search-engine-journal-google-will-turn-on-image-fixes-in-merchant-center-accounts",
       "type": "news",
       "title": "Google Will Turn On Image Fixes In Merchant Center Accounts",
@@ -226,6 +267,27 @@
         "seo",
         "ai-search",
         "ecommerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      }
+    },
+    {
+      "id": "baymard-institute-5-best-in-class-checkout-page-design-examples-and-the-ux-standards-behind-them",
+      "type": "article",
+      "title": "5 Best-in-Class Checkout Page Design Examples (and the UX Standards Behind Them)",
+      "summary": "Compare your checkout against five examples to identify friction that could cost you orders.",
+      "url": "https://baymard.com/blog/checkout-page-design-examples",
+      "source": {
+        "name": "Baymard Institute",
+        "url": "https://baymard.com/blog",
+        "icon": "https://discover.dwithease.com/assets/sources/baymard.svg"
+      },
+      "publishedAt": "2026-12-15T15:07:16.000Z",
+      "tags": [
+        "ecommerce",
+        "ux",
+        "research"
       ],
       "cta": {
         "label": "Read update"
