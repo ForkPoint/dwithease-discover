@@ -1,4 +1,105 @@
 {
-  "harvestedAt": "2026-12-18T10:25:59.587Z",
-  "candidates": []
+  "harvestedAt": "2027-01-01T15:17:14.048Z",
+  "candidates": [
+    {
+      "id": "web-performance-calendar-next-js-fast-on-paper-slow-in-the-field",
+      "type": "article",
+      "title": "Next.js: fast on paper, slow in the field",
+      "summary": "Only 35% of Next.js sites have good Core Web Vitals. For comparison, 53% of all sites do. If you look at the top 100k sites only, the gap is 24% against 42%. That number surprised me enough to dig into it. Next.js ships with an impressive list of performance f",
+      "url": "https://calendar.perfplanet.com/2026/next-js-fast-on-paper-slow-in-the-field/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-31T23:15:42.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2027-01-01T15:17:14.048Z"
+    },
+    {
+      "id": "practical-ecommerce-3-approaches-to-ai-inbox-optimization",
+      "type": "article",
+      "title": "3 Approaches to AI Inbox Optimization",
+      "summary": "How does a recipient's AI assistant find, interpret, and act on promotional emails?",
+      "url": "https://www.practicalecommerce.com/3-approaches-to-ai-inbox-optimization",
+      "source": {
+        "name": "Practical Ecommerce",
+        "url": "https://www.practicalecommerce.com/"
+      },
+      "publishedAt": "2026-12-31T12:10:57.000Z",
+      "tags": [
+        "ecommerce",
+        "strategy"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2027-01-01T15:17:14.048Z"
+    },
+    {
+      "id": "web-performance-calendar-client-performance-in-the-age-of-ai",
+      "type": "article",
+      "title": "Client performance in the age of AI",
+      "summary": "Keeping websites and apps loading and running smoothly is a perennial challenge and is essential for creating a great experience for our users and keeping them coming back. AI has changed the way we work, and it can feel like everything is new, performance pro",
+      "url": "https://calendar.perfplanet.com/2026/client-performance-in-the-age-of-ai/",
+      "source": {
+        "name": "Web Performance Calendar",
+        "url": "https://calendar.perfplanet.com/"
+      },
+      "publishedAt": "2026-12-31T23:00:52.000Z",
+      "tags": [
+        "performance",
+        "core-web-vitals"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2027-01-01T15:17:14.048Z"
+    },
+    {
+      "id": "retail-technology-innovation-hub-ai-shopping-agents-land-in-the-uk-but-challenges-remain-for-retaile",
+      "type": "news",
+      "title": "AI shopping agents land in the UK but challenges remain for retailers, Omnisend research",
+      "summary": "AI assistants are becoming more accessible to British shoppers, as OpenAI expands Dots to the UK following the recent launch of Meta’s Muse. Research from e-commerce marketing platform Omnisend (involving 1,000 Brits) suggests shoppers welcome help finding pro",
+      "url": "https://retailtechinnovationhub.com/home/2026/12/31/ai-shopping-agents-land-in-the-uk-but-challenges-remain-for-retailers-omnisend-research",
+      "source": {
+        "name": "Retail Technology Innovation Hub",
+        "url": "https://retailtechinnovationhub.com/"
+      },
+      "publishedAt": "2026-12-31T06:44:31.000Z",
+      "tags": [
+        "retail",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-31T14:50:59.899Z"
+    },
+    {
+      "id": "retail-technology-innovation-hub-rtih-adds-carrefour-to-retailers-of-the-year-series-for-qr-codes-es",
+      "type": "news",
+      "title": "RTIH adds Carrefour to Retailers of the Year series for QR codes, ESLs and agentic commerce initiatives",
+      "summary": "New for 2026, RTIH's Retailers of the Year series is rounding up the most innovative&nbsp;retail companies over the past 12 months, both in the UK and from around the world.Many thanks to&nbsp;3D Cloud, which provides 3D product visualisation software trusted ",
+      "url": "https://retailtechinnovationhub.com/home/2026/12/31/rtih-adds-carrefour-to-retailers-of-the-year-series-for-qr-codes-esls-and-agentic-commerce-initiatives",
+      "source": {
+        "name": "Retail Technology Innovation Hub",
+        "url": "https://retailtechinnovationhub.com/"
+      },
+      "publishedAt": "2026-12-31T06:43:05.000Z",
+      "tags": [
+        "retail",
+        "agentic-commerce"
+      ],
+      "cta": {
+        "label": "Read update"
+      },
+      "harvestedAt": "2026-12-31T14:50:59.899Z"
+    }
+  ]
 }
