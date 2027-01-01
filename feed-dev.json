@@ -1,6 +1,6 @@
 {
   "locale": "en",
-  "updatedAt": "2026-12-29T20:49:34.069Z",
+  "updatedAt": "2027-01-01T23:47:48.042Z",
   "items": [
     {
       "id": "promotion-agentic-storefront-audit",
@@ -498,9 +498,9 @@
     },
     {
       "id": "google-search-central-generative-ai-performance-data-and-platform-properties-in-the-search-console-a",
-      "type": "news",
-      "title": "Generative AI performance data and platform properties in the Search Console API",
-      "summary": "Teams that automate storefront search reporting can now pull generative AI performance data and platform properties through the Search Console API.",
+      "type": "article",
+      "title": "How to measure AI search traffic by page with the Search Console API",
+      "summary": "Set scope to generativeAi and group by page in the Search Analytics API to compare clicks, impressions and click-through rates for your storefront URLs.",
       "url": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
       "source": {
         "name": "Google Search Central",
@@ -513,7 +513,7 @@
         "ai-search"
       ],
       "cta": {
-        "label": "Read update"
+        "label": "View API example"
       }
     },
     {
